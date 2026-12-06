@@ -4,15 +4,16 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DESIGN = ROOT / "docs/sprints"
-BPMN = {
-    "b": "http://www.omg.org/spec/BPMN/20100524/MODEL",
-    "d": "http://www.omg.org/spec/BPMN/20100524/DI",
-    "di": "http://www.omg.org/spec/DD/20100524/DI",
+BPMN_NAMESPACE_PATHS = {
+    "/spec/BPMN/20100524/MODEL": "b",
+    "/spec/BPMN/20100524/DI": "d",
+    "/spec/DD/20100524/DI": "di",
 }
 OWNERS = {
     "image-service": "Image",
@@ -43,28 +44,39 @@ def verify_rest(conception):
 
 
 def verify_bpmn(path):
-    root = ET.parse(path).getroot()
-    process = root.find("b:process", BPMN)
+    # OMG namespace URIs are XML identifiers. ElementTree never fetches them.
+    parser = ET.iterparse(path, events=("start-ns",))
+    namespaces = {}
+    for _, (_, uri) in parser:
+        parts = urlsplit(uri)
+        if (parts.scheme, parts.netloc, parts.query, parts.fragment) == ("http", "www.omg.org", "", ""):
+            if alias := BPMN_NAMESPACE_PATHS.get(parts.path):
+                namespaces[alias] = uri
+    assert set(namespaces) == set(BPMN_NAMESPACE_PATHS.values()), (path, "Missing BPMN namespaces")
+    root = parser.root
+    assert root.tag == f"{{{namespaces['b']}}}definitions", path
+    process = root.find("b:process", namespaces)
+    assert process is not None, (path, "Missing BPMN process")
     nodes = {
         element.get("id"): element
         for element in process
         if element.tag.rsplit("}", 1)[-1].endswith(("Event", "Task", "Gateway"))
     }
-    flows = process.findall("b:sequenceFlow", BPMN)
+    flows = process.findall("b:sequenceFlow", namespaces)
     flow_ids = [flow.get("id") for flow in flows]
-    lane_nodes = [ref.text for ref in process.findall(".//b:flowNodeRef", BPMN)]
+    lane_nodes = [ref.text for ref in process.findall(".//b:flowNodeRef", namespaces)]
     assert Counter(lane_nodes) == Counter(nodes.keys()), path
     assert len(set(flow_ids)) == len(flow_ids), path
     for node_id, node in nodes.items():
-        incoming = {ref.text for ref in node.findall("b:incoming", BPMN)}
-        outgoing = {ref.text for ref in node.findall("b:outgoing", BPMN)}
+        incoming = {ref.text for ref in node.findall("b:incoming", namespaces)}
+        outgoing = {ref.text for ref in node.findall("b:outgoing", namespaces)}
         assert incoming == {f.get("id") for f in flows if f.get("targetRef") == node_id}, path
         assert outgoing == {f.get("id") for f in flows if f.get("sourceRef") == node_id}, path
-    shapes = {item.get("bpmnElement") for item in root.findall(".//d:BPMNShape", BPMN)}
+    shapes = {item.get("bpmnElement") for item in root.findall(".//d:BPMNShape", namespaces)}
     assert set(nodes).issubset(shapes), path
-    edges = root.findall(".//d:BPMNEdge", BPMN)
+    edges = root.findall(".//d:BPMNEdge", namespaces)
     assert Counter(edge.get("bpmnElement") for edge in edges) == Counter(flow_ids), path
-    assert all(len(edge.findall("di:waypoint", BPMN)) >= 2 for edge in edges), path
+    assert all(len(edge.findall("di:waypoint", namespaces)) >= 2 for edge in edges), path
     reached = {node_id for node_id, node in nodes.items() if node.tag.endswith("startEvent")}
     while True:
         targets = reached | {f.get("targetRef") for f in flows if f.get("sourceRef") in reached}
