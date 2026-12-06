@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.utils import ImageReader
@@ -94,6 +95,7 @@ def setup_fonts():
     pdfmetrics.registerFont(TTFont("Georgia-Bold", str(base / "georgiab.ttf")))
     pdfmetrics.registerFont(TTFont("Georgia-Italic", str(base / "georgiai.ttf")))
     pdfmetrics.registerFontFamily("Georgia", normal="Georgia", bold="Georgia-Bold", italic="Georgia-Italic")
+    pdfmetrics.registerFont(TTFont("Arial", str(base / "arial.ttf")))
 
 
 def styles():
@@ -116,6 +118,8 @@ def styles():
                              textColor=NAVY),
         "td": ParagraphStyle("td", fontName="Georgia", fontSize=7.3, leading=9.5,
                              textColor=INK),
+        "tdnum": ParagraphStyle("tdnum", fontName="Arial", fontSize=7.6, leading=9.5,
+                                alignment=TA_RIGHT, textColor=INK),
         "ref": ParagraphStyle("ref", fontName="Georgia", fontSize=7.35, leading=10.6,
                               leftIndent=17, firstLineIndent=-17, textColor=INK, spaceAfter=5),
     }
@@ -132,8 +136,13 @@ def h(text: str, level: int, st, story):
 def table(rows, widths, st, *, header=True, highlight_last=False, compact=False):
     cooked = []
     for i, row in enumerate(rows):
-        cell_style = st["th"] if i == 0 and header else st["td"]
-        cooked.append([Paragraph(str(c), cell_style) for c in row])
+        cells = []
+        for c in row:
+            value = str(c).replace(" ↓", "").replace(" ↑", "")
+            numeric = re.match(r"^\s*(?:\[|[+\-−])?\d", value) is not None
+            cell_style = st["th"] if i == 0 and header else st["tdnum" if numeric else "td"]
+            cells.append(Paragraph(value, cell_style))
+        cooked.append(cells)
     t = Table(cooked, colWidths=widths, hAlign="LEFT", repeatRows=1 if header else 0)
     commands = [
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
