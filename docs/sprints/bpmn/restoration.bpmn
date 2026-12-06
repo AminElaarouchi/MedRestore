@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_restoration" targetNamespace="urn:medrestore:bpmn">
+  <bpmn:collaboration id="Collaboration_restoration">
+    <bpmn:participant id="Pool_restoration" name="Restaurer une image" processRef="Process_restoration"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_restoration" name="Restaurer une image" isExecutable="false">
+    <bpmn:laneSet id="Lanes_restoration">
+      <bpmn:lane id="Lane_0" name="Utilisateur">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choose</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Poll</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="API Gateway">
+        <bpmn:flowNodeRef>Route</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="restoration-service">
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Finish</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_3" name="RabbitMQ">
+        <bpmn:flowNodeRef>Queue</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_4" name="image-service">
+        <bpmn:flowNodeRef>Read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Store</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_5" name="ai-inference">
+        <bpmn:flowNodeRef>Infer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Success</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Début">
+      <bpmn:outgoing>Flow_Start_Choose</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Choose" name="Choisir image et version du modèle">
+      <bpmn:incoming>Flow_Start_Choose</bpmn:incoming>
+      <bpmn:outgoing>Flow_Choose_Route</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Route" name="Valider le jeton et router">
+      <bpmn:incoming>Flow_Choose_Route</bpmn:incoming>
+      <bpmn:outgoing>Flow_Route_Check</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Check" name="Vérifier image et modèle par REST">
+      <bpmn:incoming>Flow_Route_Check</bpmn:incoming>
+      <bpmn:outgoing>Flow_Check_Valid</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Valid" name="Acceptable ?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_Check_Valid</bpmn:incoming>
+      <bpmn:outgoing>Flow_Valid_Reject</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Valid_Create</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Reject" name="Demande rejetée">
+      <bpmn:incoming>Flow_Valid_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Create" name="Créer QUEUED et outbox ; répondre 202">
+      <bpmn:incoming>Flow_Valid_Create</bpmn:incoming>
+      <bpmn:outgoing>Flow_Create_Queue</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Queue" name="Publier et livrer le job">
+      <bpmn:incoming>Flow_Create_Queue</bpmn:incoming>
+      <bpmn:outgoing>Flow_Queue_Read</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Read" name="Fournir le PNG source au worker">
+      <bpmn:incoming>Flow_Queue_Read</bpmn:incoming>
+      <bpmn:outgoing>Flow_Read_Infer</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Infer" name="Inférer avec modèle et hash verrouillés">
+      <bpmn:incoming>Flow_Read_Infer</bpmn:incoming>
+      <bpmn:outgoing>Flow_Infer_Success</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Success" name="Succès ?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_Infer_Success</bpmn:incoming>
+      <bpmn:outgoing>Flow_Success_Fail</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Success_Store</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Fail" name="Persister FAILED après échec ou délai">
+      <bpmn:incoming>Flow_Success_Fail</bpmn:incoming>
+      <bpmn:outgoing>Flow_Fail_Poll</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Store" name="Stocker entrée canonique et sortie">
+      <bpmn:incoming>Flow_Success_Store</bpmn:incoming>
+      <bpmn:outgoing>Flow_Store_Finish</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Finish" name="Persister SUCCEEDED après stockage">
+      <bpmn:incoming>Flow_Store_Finish</bpmn:incoming>
+      <bpmn:outgoing>Flow_Finish_Poll</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Poll" name="Consulter l'état et la sortie éventuelle">
+      <bpmn:incoming>Flow_Fail_Poll</bpmn:incoming>
+      <bpmn:incoming>Flow_Finish_Poll</bpmn:incoming>
+      <bpmn:outgoing>Flow_Poll_Done</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Done" name="Job terminal">
+      <bpmn:incoming>Flow_Poll_Done</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_Choose" sourceRef="Start" targetRef="Choose"/>
+    <bpmn:sequenceFlow id="Flow_Choose_Route" sourceRef="Choose" targetRef="Route"/>
+    <bpmn:sequenceFlow id="Flow_Route_Check" sourceRef="Route" targetRef="Check"/>
+    <bpmn:sequenceFlow id="Flow_Check_Valid" sourceRef="Check" targetRef="Valid"/>
+    <bpmn:sequenceFlow id="Flow_Valid_Reject" sourceRef="Valid" targetRef="Reject" name="Non"/>
+    <bpmn:sequenceFlow id="Flow_Valid_Create" sourceRef="Valid" targetRef="Create" name="Oui"/>
+    <bpmn:sequenceFlow id="Flow_Create_Queue" sourceRef="Create" targetRef="Queue"/>
+    <bpmn:sequenceFlow id="Flow_Queue_Read" sourceRef="Queue" targetRef="Read"/>
+    <bpmn:sequenceFlow id="Flow_Read_Infer" sourceRef="Read" targetRef="Infer"/>
+    <bpmn:sequenceFlow id="Flow_Infer_Success" sourceRef="Infer" targetRef="Success"/>
+    <bpmn:sequenceFlow id="Flow_Success_Fail" sourceRef="Success" targetRef="Fail" name="Non"/>
+    <bpmn:sequenceFlow id="Flow_Success_Store" sourceRef="Success" targetRef="Store" name="Oui"/>
+    <bpmn:sequenceFlow id="Flow_Store_Finish" sourceRef="Store" targetRef="Finish"/>
+    <bpmn:sequenceFlow id="Flow_Fail_Poll" sourceRef="Fail" targetRef="Poll"/>
+    <bpmn:sequenceFlow id="Flow_Finish_Poll" sourceRef="Finish" targetRef="Poll"/>
+    <bpmn:sequenceFlow id="Flow_Poll_Done" sourceRef="Poll" targetRef="Done"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_restoration">
+    <bpmndi:BPMNPlane id="Plane_restoration" bpmnElement="Collaboration_restoration">
+      <bpmndi:BPMNShape id="Pool_restoration_di" bpmnElement="Pool_restoration" isHorizontal="true"><dc:Bounds x="45" y="65" width="90" height="900"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="75" y="65" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="75" y="215" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="75" y="365" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_3_di" bpmnElement="Lane_3" isHorizontal="true"><dc:Bounds x="75" y="515" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_4_di" bpmnElement="Lane_4" isHorizontal="true"><dc:Bounds x="75" y="665" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_5_di" bpmnElement="Lane_5" isHorizontal="true"><dc:Bounds x="75" y="815" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start"><dc:Bounds x="122" y="96" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="88" y="135" width="104" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Choose_di" bpmnElement="Choose"><dc:Bounds x="170" y="83" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Route_di" bpmnElement="Route"><dc:Bounds x="350" y="233" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check"><dc:Bounds x="530" y="383" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Valid_di" bpmnElement="Valid" isMarkerVisible="true"><dc:Bounds x="755" y="389" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="721" y="442" width="118" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject_di" bpmnElement="Reject"><dc:Bounds x="762" y="460" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="728" y="499" width="104" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Create_di" bpmnElement="Create"><dc:Bounds x="890" y="383" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Queue_di" bpmnElement="Queue"><dc:Bounds x="1080" y="533" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Read_di" bpmnElement="Read"><dc:Bounds x="1270" y="683" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Infer_di" bpmnElement="Infer"><dc:Bounds x="1460" y="833" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Success_di" bpmnElement="Success" isMarkerVisible="true"><dc:Bounds x="1685" y="839" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1651" y="892" width="118" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fail_di" bpmnElement="Fail"><dc:Bounds x="1910" y="383" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Store_di" bpmnElement="Store"><dc:Bounds x="1850" y="683" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Finish_di" bpmnElement="Finish"><dc:Bounds x="2090" y="383" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Poll_di" bpmnElement="Poll"><dc:Bounds x="2270" y="83" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done"><dc:Bounds x="2492" y="96" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="2458" y="135" width="104" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_Choose_di" bpmnElement="Flow_Start_Choose">
+        <di:waypoint x="158" y="114"/>
+        <di:waypoint x="170" y="114"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Choose_Route_di" bpmnElement="Flow_Choose_Route">
+        <di:waypoint x="310" y="114"/>
+        <di:waypoint x="330" y="114"/>
+        <di:waypoint x="330" y="264"/>
+        <di:waypoint x="350" y="264"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Route_Check_di" bpmnElement="Flow_Route_Check">
+        <di:waypoint x="490" y="264"/>
+        <di:waypoint x="510" y="264"/>
+        <di:waypoint x="510" y="414"/>
+        <di:waypoint x="530" y="414"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Check_Valid_di" bpmnElement="Flow_Check_Valid">
+        <di:waypoint x="670" y="414"/>
+        <di:waypoint x="755" y="414"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Valid_Reject_di" bpmnElement="Flow_Valid_Reject">
+        <di:waypoint x="780" y="439"/>
+        <di:waypoint x="780" y="460"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="785" y="444" width="30" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Valid_Create_di" bpmnElement="Flow_Valid_Create">
+        <di:waypoint x="805" y="414"/>
+        <di:waypoint x="890" y="414"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="807" y="395" width="34" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Create_Queue_di" bpmnElement="Flow_Create_Queue">
+        <di:waypoint x="1030" y="414"/>
+        <di:waypoint x="1055" y="414"/>
+        <di:waypoint x="1055" y="564"/>
+        <di:waypoint x="1080" y="564"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Queue_Read_di" bpmnElement="Flow_Queue_Read">
+        <di:waypoint x="1220" y="564"/>
+        <di:waypoint x="1245" y="564"/>
+        <di:waypoint x="1245" y="714"/>
+        <di:waypoint x="1270" y="714"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Read_Infer_di" bpmnElement="Flow_Read_Infer">
+        <di:waypoint x="1410" y="714"/>
+        <di:waypoint x="1435" y="714"/>
+        <di:waypoint x="1435" y="864"/>
+        <di:waypoint x="1460" y="864"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Infer_Success_di" bpmnElement="Flow_Infer_Success">
+        <di:waypoint x="1600" y="864"/>
+        <di:waypoint x="1685" y="864"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Success_Fail_di" bpmnElement="Flow_Success_Fail">
+        <di:waypoint x="1735" y="864"/>
+        <di:waypoint x="1823" y="864"/>
+        <di:waypoint x="1823" y="414"/>
+        <di:waypoint x="1910" y="414"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1737" y="845" width="34" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Success_Store_di" bpmnElement="Flow_Success_Store">
+        <di:waypoint x="1735" y="864"/>
+        <di:waypoint x="1793" y="864"/>
+        <di:waypoint x="1793" y="714"/>
+        <di:waypoint x="1850" y="714"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1737" y="845" width="34" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Store_Finish_di" bpmnElement="Flow_Store_Finish">
+        <di:waypoint x="1990" y="714"/>
+        <di:waypoint x="2040" y="714"/>
+        <di:waypoint x="2040" y="414"/>
+        <di:waypoint x="2090" y="414"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Fail_Poll_di" bpmnElement="Flow_Fail_Poll">
+        <di:waypoint x="2050" y="414"/>
+        <di:waypoint x="2160" y="414"/>
+        <di:waypoint x="2160" y="114"/>
+        <di:waypoint x="2270" y="114"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Finish_Poll_di" bpmnElement="Flow_Finish_Poll">
+        <di:waypoint x="2230" y="414"/>
+        <di:waypoint x="2250" y="414"/>
+        <di:waypoint x="2250" y="114"/>
+        <di:waypoint x="2270" y="114"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Poll_Done_di" bpmnElement="Flow_Poll_Done">
+        <di:waypoint x="2410" y="114"/>
+        <di:waypoint x="2492" y="114"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

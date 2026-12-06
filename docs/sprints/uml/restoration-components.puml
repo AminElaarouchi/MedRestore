@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+title restoration-service · Architecture interne
+[PredictionController] --> [PredictionService]
+[PredictionController] ..> [PredictionRequest / PredictionDto]
+[PredictionService] --> [PredictionMapper]
+[PredictionService] --> [PredictionRepository / OutboxRepository]
+[PredictionRepository / OutboxRepository] --> [Entités JPA]
+[Entités JPA] --> [PostgreSQL restoration_db]
+[OutboxPublisher] --> [PredictionRepository / OutboxRepository]
+[OutboxPublisher] --> [RabbitMQ]
+[RabbitMQ] --> [RestorationWorker]
+[RestorationWorker] --> [PredictionRepository / OutboxRepository]
+[PredictionService] --> [Clients Image et IA]
+[RestorationWorker] --> [Clients Image et IA]
+@enduml

@@ -4,7 +4,7 @@
 
 MedRestore Smart is an educational 2D MedMNIST denoising project. The required architectures are DnCNN-lite and U-Net-lite; the reported metrics are MSE, PSNR and SSIM. The comparisons also include a Gaussian filter, a convolutional autoencoder and the noisy input. Flutter and the older MedVision segmentation experiment are outside this repository's scope.
 
-The data audit, numerical tests, GPU training campaign and frozen test evaluation are complete. The FastAPI service, Spring Boot microservices, model-serving bundles, notebook and frontend are **not implemented**. Do not describe the existing checkpoints as approved for serving or the benchmark as clinical validation.
+The data audit, numerical tests, GPU training campaign and frozen test evaluation are complete. The [Spring Boot foundation](backend/README.md) and [design deliverables](docs/sprints/README.md) are available. The business endpoints, FastAPI service, model-serving bundles, notebook and frontend are pending. Existing checkpoints are awaiting serving approval. The benchmark is educational.
 
 ## Set up a development checkout
 

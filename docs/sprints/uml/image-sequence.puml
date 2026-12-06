@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+title image-service · Séquence
+actor "Utilisateur via Gateway" as U
+participant "ImageController" as C
+participant "ImageService" as S
+database "Volume PNG" as V
+database "image_db" as D
+participant "Producteur interne" as P
+U -> C: POST /api/data/import (file, clé UUID)
+C -> S: Importer pour ownerId
+alt Image valide et nouvelle requête
+  S -> V: Écrire PNG normalisé
+  S -> D: Enregistrer image et clé
+  S --> C: Image
+  C --> U: 201 + Location
+else Rejeu identique ou rejet
+  S --> C: Ressource existante ou Problem
+  C --> U: 201 ou 4xx
+end
+P -> C: POST /internal/v1/images/derived
+C -> S: Vérifier source, slot et propriétaire
+S -> D: Identifier le slot producteur
+S -> V: Enregistrer les octets si nouveau slot
+S --> P: 201 (même image si rejeu identique) ou 409
+@enduml

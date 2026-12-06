@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+title image-service · Cas d'utilisation
+left to right direction
+actor "Utilisateur" as A0
+actor "Restauration" as A1
+actor "Comparaison" as A2
+actor "Tâche de rétention" as A3
+rectangle "image-service" {
+  usecase "Importer une image" as UC1
+  usecase "Lire métadonnées et PNG" as UC2
+  usecase "Lire une source" as UC3
+  usecase "Stocker entrée canonique et restauration" as UC4
+  usecase "Lire les images du comparatif" as UC5
+  usecase "Stocker référence canonique et cartes" as UC6
+  usecase "Vérifier les références et expirer une image" as UC7
+}
+A0 --> UC1
+A0 --> UC2
+A1 --> UC3
+A1 --> UC4
+A2 --> UC5
+A2 --> UC6
+A3 --> UC7
+@enduml

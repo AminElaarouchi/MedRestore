@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+title restoration-service · Séquence
+actor "Utilisateur via Gateway" as U
+participant "Restauration API" as R
+database "restoration_db" as D
+participant "Outbox publisher" as O
+queue RabbitMQ as Q
+participant "Worker restauration" as W
+participant Image as I
+participant IA as AI
+U -> R: POST /api/predictions + clé
+R -> I: GET métadonnées source
+R -> AI: GET /internal/v1/models
+alt Entrée ou modèle invalide
+  R --> U: 4xx ou 503
+else Acceptée
+  R -> D: TX job QUEUED + clé + outbox
+  R --> U: 202 + Location
+  O -> D: Lire outbox due
+  O -> Q: restoration.requested.v1
+  Q --> O: Confirmation
+  O -> D: Marquer publié
+  Q -> W: Livrer le message
+  W -> D: Réclamer le job (bail)
+  W -> I: GET PNG source
+  W -> AI: POST /internal/v1/infer (version/hash)
+  alt Succès
+    W -> I: POST derived MODEL_INPUT et RESTORED
+    W -> D: Marquer SUCCEEDED et lier les sorties
+  else Échec définitif ou délai dépassé
+    W -> D: Marquer FAILED avec la cause
+  end
+  W --> Q: ACK après état terminal
+  U -> R: GET /api/predictions/{id}
+  R -> D: Lire état (ownerId)
+  R --> U: 200 Prediction
+end
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+skinparam shadowing false
+title ai-inference · Architecture interne
+[FastAPI routers] --> [Vérification du jeton de service]
+[FastAPI routers] ..> [DTO Pydantic / mapping PNG-base64]
+[FastAPI routers] --> [InferenceEngine]
+[FastAPI routers] --> [MetricsEngine]
+[InferenceEngine] --> [Prétraitement partagé ai.medrestore_ml]
+[MetricsEngine] --> [Prétraitement partagé ai.medrestore_ml]
+[MetricsEngine] --> [MSE / PSNR / SSIM et cartes]
+[InferenceEngine] --> [Registre en mémoire]
+[Registre en mémoire] --> [BundleLoader]
+[BundleLoader] --> [Bundles en lecture seule]
+@enduml

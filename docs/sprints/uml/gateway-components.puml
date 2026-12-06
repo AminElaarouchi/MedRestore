@@ -1,0 +1,10 @@
+@startuml
+skinparam shadowing false
+title API Gateway · Architecture interne
+[Client HTTPS] --> [Filtres Spring Security et corrélation]
+[Filtres Spring Security et corrélation] --> [Routeur Gateway MVC]
+[Filtres Spring Security et corrélation] --> [JWK OIDC]
+[Routeur Gateway MVC] --> [Clients REST privés]
+[Routeur Gateway MVC] --> [Mapper Problem]
+[Actuator] ..> [Routeur Gateway MVC]
+@enduml

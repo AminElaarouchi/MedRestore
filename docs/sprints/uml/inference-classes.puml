@@ -1,0 +1,111 @@
+@startuml
+skinparam shadowing false
+title ai-inference · Classes (conception cible)
+
+class InferenceRouter {
+  + list_models(): ModelList
+  + infer(request: InferRequest): InferResult
+}
+
+class MetricsRouter {
+  + calculate(request: MetricsRequest): MetricsResult
+}
+
+class ModelRegistry {
+  - bundles: dict[ModelKey, ModelBundle]
+  + list_models(): list[ModelBundle]
+  + resolve(model_id: str, model_version: str, sha256: str): ModelBundle
+}
+
+class ModelBundle {
+  - model_id: str
+  - model_version: str
+  - checkpoint_sha256: str
+  - preprocessing_version: str
+  - approved_for_serving: bool
+  - ready: bool
+  - model: nn.Module
+}
+
+class BundleLoader {
+  + load_approved(manifest: Path, checkpoint: Path): ModelBundle
+}
+
+class InferenceEngine {
+  + restore(request: InferRequest): InferResult
+}
+
+class MetricsEngine {
+  + calculate(request: MetricsRequest): MetricsResult
+}
+
+class PngPreprocessor {
+  + decode_source(png: bytes): Tensor
+  + canonicalize(image: Tensor): Tensor
+  + encode_png(image: Tensor): bytes
+}
+
+class DnCNN {
+  - net: nn.Sequential
+  + forward(image: Tensor): Tensor
+}
+
+class UNet {
+  - enc1, enc2, enc3: nn.Sequential
+  - bottleneck: nn.Sequential
+  - dec3, dec2, dec1: nn.Sequential
+  - head: Conv2d
+  + forward(image: Tensor): Tensor
+}
+
+class InferRequest {
+  - jobId: UUID
+  - modelId: str
+  - modelVersion: str
+  - checkpointSha256: str
+  - preprocessingVersion: str
+  - imagePngBase64: str
+}
+
+class InferResult {
+  - modelId: str
+  - modelVersion: str
+  - checkpointSha256: str
+  - preprocessingVersion: str
+  - canonicalInputPngBase64: str
+  - restoredPngBase64: str
+  - inferenceMs: float
+  - processingMs: float
+}
+
+class MetricsRequest {
+  - jobId: UUID
+  - preprocessingVersion: str
+  - metricConfigVersion: str
+  - referencePngBase64: str
+  - canonicalInputPngBase64: str
+  - restorations: list[MetricInput] [1..2]
+}
+
+class MetricsResult {
+  - metricConfig: MetricConfig
+  - canonicalReferencePngBase64: str
+  - noisyMetrics: Metric
+  - noisyErrorMapPngBase64: str
+  - items: list[MetricOutput] [1..2]
+}
+
+InferenceRouter --> InferenceEngine
+InferenceRouter ..> InferRequest
+InferenceRouter ..> InferResult
+MetricsRouter --> MetricsEngine
+MetricsRouter ..> MetricsRequest
+MetricsRouter ..> MetricsResult
+InferenceEngine --> ModelRegistry
+InferenceEngine --> PngPreprocessor
+MetricsEngine --> PngPreprocessor
+ModelRegistry "1" o-- "0..*" ModelBundle
+ModelRegistry --> BundleLoader
+BundleLoader ..> DnCNN
+BundleLoader ..> UNet
+@enduml

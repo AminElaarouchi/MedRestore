@@ -1,0 +1,116 @@
+@startuml
+skinparam shadowing false
+title image-service · Classes (conception cible)
+
+class ImageController {
+  + importImage(file: MultipartFile, key: UUID): ImageDto
+  + getMetadata(imageId: UUID): ImageDto
+  + getContent(imageId: UUID): PngContent
+  + storeDerived(request: DerivedRequest): ImageDto
+}
+
+class ImageService {
+  + importImage(ownerId: UUID, file: MultipartFile, key: UUID): ImageDto
+  + readOwned(ownerId: UUID, imageId: UUID): Image
+  + storeDerived(ownerId: UUID, request: DerivedRequest): ImageDto
+}
+
+class ImageNormalizer {
+  + validateAndNormalize(file: MultipartFile): PngContent
+}
+
+class ImageRepository {
+  + findOwned(ownerId: UUID, imageId: UUID): Image [0..1]
+  + findDerived(ownerId: UUID, producerId: UUID, slot: String): Image [0..1]
+  + save(image: Image): Image
+}
+
+class ImageMapper {
+  + toDto(image: Image): ImageDto
+}
+
+class ImageDto {
+  - imageId: UUID
+  - kind: ImageKind
+  - width: int
+  - height: int
+  - channels: int
+  - sourceMime: String
+  - storedMime: String
+  - storedBytes: long
+  - sha256: String
+  - contentPath: URI
+  - createdAt: Instant
+  - expiresAt: Instant
+  - preprocessingVersion: String [0..1]
+}
+
+class Image {
+  - imageId: UUID
+  - ownerId: UUID
+  - kind: ImageKind
+  - width: int
+  - height: int
+  - channels: int
+  - sourceMime: String
+  - storedBytes: long
+  - sha256: String
+  - objectKey: String
+  - sourceImageId: UUID [0..1]
+  - producerId: UUID [0..1]
+  - slot: String [0..1]
+  - preprocessingVersion: String [0..1]
+  - createdAt: Instant
+  - expiresAt: Instant
+  - deletedAt: Instant [0..1]
+  + expire(at: Instant): void
+}
+
+class ImportIdempotency {
+  - ownerId: UUID
+  - operation: String
+  - key: UUID
+  - requestHash: String
+  - resourceId: UUID
+  - expiresAt: Instant
+  + matches(hash: String): boolean
+}
+
+class PngStore {
+  + write(png: PngContent): String
+  + read(objectKey: String): PngContent
+  + delete(objectKey: String): void
+}
+
+class PngContent {
+  - bytes: byte[]
+  - width: int
+  - height: int
+  - channels: int
+  - sha256: String
+}
+
+class DerivedRequest {
+  - producerType: ProducerType
+  - kind: ImageKind
+  - sourceImageId: UUID
+  - producerId: UUID
+  - slot: String
+  - preprocessingVersion: String
+  - pngBase64: String
+}
+
+ImageController --> ImageService
+ImageController ..> DerivedRequest
+ImageService --> ImageNormalizer
+ImageService --> ImageRepository
+ImageService --> PngStore
+ImageService --> ImageMapper
+ImageService ..> ImportIdempotency
+ImageRepository ..> Image
+ImageMapper ..> ImageDto
+ImageNormalizer ..> PngContent
+PngStore ..> PngContent
+Image "0..1" <-- "0..*" Image : source
+Image "1" <-- "0..*" ImportIdempotency : résultat
+@enduml

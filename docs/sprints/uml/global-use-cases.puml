@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+title MedRestore Smart · Cas d'utilisation
+left to right direction
+actor "Utilisateur" as A0
+actor "Exploitant" as A1
+rectangle "MedRestore Smart" {
+  usecase "Importer et lire des images" as UC1
+  usecase "Choisir un modèle et restaurer" as UC2
+  usecase "Comparer avec ou sans référence" as UC3
+  usecase "Consulter les statuts et historiques" as UC4
+  usecase "Contrôler la santé" as UC5
+  usecase "Déployer des bundles approuvés" as UC6
+}
+A0 --> UC1
+A0 --> UC2
+A0 --> UC3
+A0 --> UC4
+A1 --> UC5
+A1 --> UC6
+@enduml
