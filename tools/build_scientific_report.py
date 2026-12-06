@@ -116,6 +116,8 @@ def styles():
                                   textColor=INK, spaceBefore=4, spaceAfter=8),
         "th": ParagraphStyle("th", fontName="Georgia-Bold", fontSize=7.3, leading=9.5,
                              textColor=NAVY),
+        "thright": ParagraphStyle("thright", fontName="Georgia-Bold", fontSize=7.3, leading=9.5,
+                                  alignment=TA_RIGHT, textColor=NAVY),
         "td": ParagraphStyle("td", fontName="Georgia", fontSize=7.3, leading=9.5,
                              textColor=INK),
         "tdnum": ParagraphStyle("tdnum", fontName="Arial", fontSize=7.6, leading=9.5,
@@ -134,13 +136,21 @@ def h(text: str, level: int, st, story):
 
 
 def table(rows, widths, st, *, header=True, highlight_last=False, compact=False):
+    body_rows = rows[1:] if header else rows
+    numeric_columns = [
+        sum(re.match(r"^\s*(?:\[|[+\-−])?\d", str(row[j])) is not None for row in body_rows)
+        > len(body_rows) / 2
+        for j in range(len(widths))
+    ]
     cooked = []
     for i, row in enumerate(rows):
         cells = []
-        for c in row:
+        for j, c in enumerate(row):
             value = str(c).replace(" ↓", "").replace(" ↑", "")
-            numeric = re.match(r"^\s*(?:\[|[+\-−])?\d", value) is not None
-            cell_style = st["th"] if i == 0 and header else st["tdnum" if numeric else "td"]
+            if i == 0 and header:
+                cell_style = st["thright" if numeric_columns[j] else "th"]
+            else:
+                cell_style = st["tdnum" if numeric_columns[j] else "td"]
             cells.append(Paragraph(value, cell_style))
         cooked.append(cells)
     t = Table(cooked, colWidths=widths, hAlign="LEFT", repeatRows=1 if header else 0)
