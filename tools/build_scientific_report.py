@@ -41,6 +41,7 @@ CAMPAIGN = ROOT / "docs" / "evidence" / "campaign"
 TEST = ROOT / "docs" / "evidence" / "test"
 FIGURES = ROOT / "docs" / "evidence" / "figures"
 OUT = ROOT / "output" / "pdf" / "MedRestore_Smart_Article_Scientifique.pdf"
+AUTHORS = "Amin EL Aarouchi; Youness Benbakka; Yassir Moulzim El Alaoui"
 EXPECTED_FREEZE_SHA = "2099a251d73367035955c9c158ff306dc95c7936c9d061be6faf954fa0fa7c69"
 NAVY = colors.HexColor("#21364a")
 BLUE = colors.HexColor("#2b6f97")
@@ -102,6 +103,8 @@ def styles():
     return {
         "title": ParagraphStyle("title", fontName="Georgia-Bold", fontSize=16.5, leading=20,
                                 alignment=TA_CENTER, textColor=NAVY, spaceAfter=12),
+        "authors": ParagraphStyle("authors", fontName="Georgia-Bold", fontSize=9, leading=13,
+                                  alignment=TA_CENTER, textColor=INK, spaceAfter=9),
         "subtitle": ParagraphStyle("subtitle", fontName="Georgia-Italic", fontSize=9,
                                    leading=12, alignment=TA_CENTER, textColor=INK, spaceAfter=9),
         "h1": ParagraphStyle("h1", fontName="Georgia-Bold", fontSize=11.2, leading=15,
@@ -217,7 +220,7 @@ def build():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=47, rightMargin=47,
                             topMargin=48, bottomMargin=49, title="MedRestore Smart : débruitage MedMNIST",
-                            author="Projet MedRestore Smart",
+                            author=AUTHORS,
                             subject="Article expérimental fondé sur les résultats MedRestore exécutés")
     W = A4[0] - 94
     story = []
@@ -226,7 +229,9 @@ def build():
     story.append(Spacer(1, 15))
     p("MedRestore Smart : comparaison de réseaux légers pour le débruitage de radiographies MedMNIST",
       st["title"], story)
-    p("Manuscrit expérimental du 5 décembre 2026<br/>Document de projet non publié et non évalué par les pairs",
+    p("Réalisé par<br/>Amin EL Aarouchi · Youness Benbakka · Yassir Moulzim El Alaoui",
+      st["authors"], story)
+    p("Manuscrit expérimental du 5 décembre 2026, mis à jour le 6 décembre 2026<br/>Document de projet non publié et non évalué par les pairs",
       st["subtitle"], story)
     h("Résumé", 1, st, story)
     p("Ce travail étudie le débruitage supervisé de PneumoniaMNIST 64 × 64 en niveaux de gris. Quatre méthodes "
