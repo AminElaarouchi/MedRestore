@@ -17,7 +17,7 @@ python -m pytest -q ai/tests
 python -m tools.validate_contracts
 ```
 
-The first command checks numerical primitives, dataset/model contracts and exact resume behavior. The second checks local OpenAPI structure and example consistency; it is **not** a full OpenAPI standards validator.
+The first command checks numerical primitives, model contracts and exact resume behavior. Two real-data tests skip until the official archive and audited manifest are placed in `data/`; with those files present, the executed local run passed all 10 tests. The second command checks local OpenAPI structure and example consistency; it is **not** a full OpenAPI standards validator.
 
 ## Data and evidence
 
