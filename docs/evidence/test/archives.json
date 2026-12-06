@@ -1,0 +1,18 @@
+{
+  "references.zip": {
+    "sha256": "f9d3fd183aad71709401dade307f6c391f108a963b4aafcf852cb05b21536a11",
+    "bytes": 1678994
+  },
+  "seed17.zip": {
+    "sha256": "5516dea86123108281c1eb6b8d7349d70e9fe53b1febf10930eec5dd05f2dfae",
+    "bytes": 27662694
+  },
+  "seed29.zip": {
+    "sha256": "7a14e0a737202b4802b75b8c9846feab856f801b1ae97a1e3d98bb358316b6de",
+    "bytes": 27583503
+  },
+  "seed43.zip": {
+    "sha256": "bc30c20135dbc9843725a34cc9114dd7b31da1236bbc10e07cee67b3f093145d",
+    "bytes": 27518671
+  }
+}

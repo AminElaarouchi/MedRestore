@@ -1,0 +1,92 @@
+[
+  {
+    "model": "autoencoder",
+    "seed": 17,
+    "bestEpoch": 100,
+    "bestValidationMse": 0.0008514119030604529,
+    "completedEpochs": 100,
+    "parameters": 106465,
+    "checkpointSha256": "dcfec6653357b7cdc1129931d0130c53fdaf42b41ffd6c27897192c8aa188305",
+    "approvedForServing": false
+  },
+  {
+    "model": "dncnn",
+    "seed": 17,
+    "bestEpoch": 100,
+    "bestValidationMse": 0.0007822290974373157,
+    "completedEpochs": 100,
+    "parameters": 65569,
+    "checkpointSha256": "8a4bb80bca432566383f2c93ae3325ba53580d0d9e1d41969294420d73585749",
+    "approvedForServing": false
+  },
+  {
+    "model": "unet",
+    "seed": 17,
+    "bestEpoch": 99,
+    "bestValidationMse": 0.0006283179111417758,
+    "completedEpochs": 100,
+    "parameters": 487009,
+    "checkpointSha256": "435f7e47db12493981aac34db9770eed2c097d62a202bd90b18a39345e172fa7",
+    "approvedForServing": false
+  },
+  {
+    "model": "autoencoder",
+    "seed": 29,
+    "bestEpoch": 100,
+    "bestValidationMse": 0.0008715238266934952,
+    "completedEpochs": 100,
+    "parameters": 106465,
+    "checkpointSha256": "3b79eaf8ddecf1abbb5f9da05f8be7d54462d458a7d92086a0583c106a910dcb",
+    "approvedForServing": false
+  },
+  {
+    "model": "dncnn",
+    "seed": 29,
+    "bestEpoch": 98,
+    "bestValidationMse": 0.0007658209430609736,
+    "completedEpochs": 100,
+    "parameters": 65569,
+    "checkpointSha256": "a5f4cdf8e16f21abdfc0c6d277177896c10abc5a76e8dfb9dfe4b83f6517a00f",
+    "approvedForServing": false
+  },
+  {
+    "model": "unet",
+    "seed": 29,
+    "bestEpoch": 100,
+    "bestValidationMse": 0.0006339206629208931,
+    "completedEpochs": 100,
+    "parameters": 487009,
+    "checkpointSha256": "828eda9142ab678ce2e88192c8c4d1b7026cd87c17a508e1cb7cc740ed2f93b9",
+    "approvedForServing": false
+  },
+  {
+    "model": "autoencoder",
+    "seed": 43,
+    "bestEpoch": 99,
+    "bestValidationMse": 0.0008694442429457062,
+    "completedEpochs": 100,
+    "parameters": 106465,
+    "checkpointSha256": "3c3887dbe886f3680fd5f32fa1e1b40d843cae2a863f8910960f69c77586158b",
+    "approvedForServing": false
+  },
+  {
+    "model": "dncnn",
+    "seed": 43,
+    "bestEpoch": 98,
+    "bestValidationMse": 0.0007649410079240568,
+    "completedEpochs": 100,
+    "parameters": 65569,
+    "checkpointSha256": "a08551bbc24fbae85b0c7a46f6ed6a43f2dc0984926ae5c676ed49a89e9c03e7",
+    "approvedForServing": false
+  },
+  {
+    "model": "unet",
+    "seed": 43,
+    "bestEpoch": 99,
+    "bestValidationMse": 0.0006384147040531501,
+    "completedEpochs": 100,
+    "parameters": 487009,
+    "checkpointSha256": "6d8d193e9d6cdb0ba3a9de3b4ac9788f1c78f5c9360f17a098e261cba6ad706c",
+    "approvedForServing": false
+  }
+]

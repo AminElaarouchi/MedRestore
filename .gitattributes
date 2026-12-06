@@ -1,0 +1,4 @@
+# Preserve the exact bytes of published experiment evidence across platforms.
+docs/evidence/** -text whitespace=cr-at-eol
+*.png binary
+*.pdf binary

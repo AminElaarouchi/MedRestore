@@ -1,0 +1,382 @@
+[
+  {
+    "model": "noisy",
+    "sigma": 15,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0034449145950738915,
+      "sampleStdAcrossRuns": 2.7307191126627913e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 24.629794338997524,
+      "sampleStdAcrossRuns": 0.0035220640451791903
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.6355489868319975,
+      "sampleStdAcrossRuns": 0.00012434080534089612
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "noisy",
+    "sigma": 25,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.009458393626200741,
+      "sampleStdAcrossRuns": 4.5093205808909845e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 20.24402657061452,
+      "sampleStdAcrossRuns": 0.002097305349439169
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.4336068073074459,
+      "sampleStdAcrossRuns": 0.0001941915581407869
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "noisy",
+    "sigma": 50,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.03470762797722287,
+      "sampleStdAcrossRuns": 6.395651442508091e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 14.599626723021997,
+      "sampleStdAcrossRuns": 0.0008471698142956126
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.20111306708894414,
+      "sampleStdAcrossRuns": 0.0001838104568103781
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "noisy",
+    "sigma": "all",
+    "runs": 3,
+    "imagesPerRun": 1872,
+    "mse": {
+      "meanAcrossRuns": 0.015870312066165834,
+      "sampleStdAcrossRuns": 1.8212686446710968e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 19.824482544211346,
+      "sampleStdAcrossRuns": 0.0008254385437686926
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.4234229537427958,
+      "sampleStdAcrossRuns": 0.00010466198134293886
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "gaussian",
+    "sigma": 15,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0008540261079267261,
+      "sampleStdAcrossRuns": 6.729367239253334e-07
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 31.02051909102478,
+      "sampleStdAcrossRuns": 0.004002362075380177
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8868973615470749,
+      "sampleStdAcrossRuns": 5.4694332036226505e-05
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "gaussian",
+    "sigma": 25,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0013753031057560864,
+      "sampleStdAcrossRuns": 2.478078927246687e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 28.753563834314964,
+      "sampleStdAcrossRuns": 0.009752557285888435
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.815016201678373,
+      "sampleStdAcrossRuns": 0.00028212820766405715
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "gaussian",
+    "sigma": 50,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.003659269880508031,
+      "sampleStdAcrossRuns": 2.836404976253423e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 24.402548692597822,
+      "sampleStdAcrossRuns": 0.0027308618331257192
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.6302722164671494,
+      "sampleStdAcrossRuns": 0.0003771878663475547
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "gaussian",
+    "sigma": "all",
+    "runs": 3,
+    "imagesPerRun": 1872,
+    "mse": {
+      "meanAcrossRuns": 0.0019628663647302813,
+      "sampleStdAcrossRuns": 1.245529910056727e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 28.05887720597919,
+      "sampleStdAcrossRuns": 0.003390878434904225
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.7773952598975326,
+      "sampleStdAcrossRuns": 0.00010489007568524509
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "autoencoder",
+    "sigma": 15,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0007102987693772806,
+      "sampleStdAcrossRuns": 1.118499289212834e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 31.823426102055617,
+      "sampleStdAcrossRuns": 0.06837782286877905
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.9078127887240365,
+      "sampleStdAcrossRuns": 0.0016627032506045972
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "autoencoder",
+    "sigma": 25,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0010219995362919,
+      "sampleStdAcrossRuns": 1.4088493743203816e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 30.134688830976227,
+      "sampleStdAcrossRuns": 0.05883080875625871
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8728452706818356,
+      "sampleStdAcrossRuns": 0.0015069139784941552
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "autoencoder",
+    "sigma": 50,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0022326107561217515,
+      "sampleStdAcrossRuns": 6.240509246426218e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 26.664269046500536,
+      "sampleStdAcrossRuns": 0.12780016160893773
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.7759295287563454,
+      "sampleStdAcrossRuns": 0.0015590463533780565
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "autoencoder",
+    "sigma": "all",
+    "runs": 3,
+    "imagesPerRun": 1872,
+    "mse": {
+      "meanAcrossRuns": 0.0013216363539303108,
+      "sampleStdAcrossRuns": 2.7889901859981335e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 29.540794659844128,
+      "sampleStdAcrossRuns": 0.07969382031941562
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8521958627207392,
+      "sampleStdAcrossRuns": 0.0015439468855043981
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "dncnn",
+    "sigma": 15,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0005592374887157655,
+      "sampleStdAcrossRuns": 7.480313762127456e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 32.68609994792567,
+      "sampleStdAcrossRuns": 0.05265171865561912
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.9200083409594053,
+      "sampleStdAcrossRuns": 0.0008579894412380922
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "dncnn",
+    "sigma": 25,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0009989061442303583,
+      "sampleStdAcrossRuns": 8.197226563190944e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 30.140590220534126,
+      "sampleStdAcrossRuns": 0.033343549542258426
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.870167865904827,
+      "sampleStdAcrossRuns": 0.0008958041941140363
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "dncnn",
+    "sigma": 50,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0032316276018722096,
+      "sampleStdAcrossRuns": 0.00019177855847597462
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 24.968538740204178,
+      "sampleStdAcrossRuns": 0.2751987630202838
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.6681321458778983,
+      "sampleStdAcrossRuns": 0.016864606370838274
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "dncnn",
+    "sigma": "all",
+    "runs": 3,
+    "imagesPerRun": 1872,
+    "mse": {
+      "meanAcrossRuns": 0.0015965904116061111,
+      "sampleStdAcrossRuns": 6.803733334054019e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 29.26507630288799,
+      "sampleStdAcrossRuns": 0.11500015868326716
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8194361175807102,
+      "sampleStdAcrossRuns": 0.00582925960536153
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "unet",
+    "sigma": 15,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0004867648527757189,
+      "sampleStdAcrossRuns": 3.949882631975938e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 33.31510637359676,
+      "sampleStdAcrossRuns": 0.03392454395178893
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.9346466257743019,
+      "sampleStdAcrossRuns": 0.0010393386286216134
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "unet",
+    "sigma": 25,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0007999538155544577,
+      "sampleStdAcrossRuns": 8.814057769435391e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 31.135668518949206,
+      "sampleStdAcrossRuns": 0.04581818383819164
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.9001248175473685,
+      "sampleStdAcrossRuns": 0.0017437115286168296
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "unet",
+    "sigma": 50,
+    "runs": 3,
+    "imagesPerRun": 624,
+    "mse": {
+      "meanAcrossRuns": 0.0020446552791848734,
+      "sampleStdAcrossRuns": 0.00015155813798802635
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 27.015547548444832,
+      "sampleStdAcrossRuns": 0.34194404906878034
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.7936471351820363,
+      "sampleStdAcrossRuns": 0.015667081469762697
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "model": "unet",
+    "sigma": "all",
+    "runs": 3,
+    "imagesPerRun": 1872,
+    "mse": {
+      "meanAcrossRuns": 0.0011104579825050166,
+      "sampleStdAcrossRuns": 4.843510499291497e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 30.488774146996935,
+      "sampleStdAcrossRuns": 0.10189060726332876
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8761395261679022,
+      "sampleStdAcrossRuns": 0.005125690867946051
+    },
+    "psnrInfiniteCount": 0
+  }
+]

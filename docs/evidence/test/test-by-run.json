@@ -1,0 +1,1322 @@
+[
+  {
+    "seed": 17,
+    "model": "noisy",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0034438402096949885,
+      "medianFinite": 0.0034476091677479812,
+      "stdAcrossImagesFinite": 9.476812565654624e-05
+    },
+    "psnrDb": {
+      "meanFinite": 24.631293851775155,
+      "medianFinite": 24.62481973543467,
+      "stdAcrossImagesFinite": 0.12399439342556724
+    },
+    "ssim": {
+      "meanFinite": 0.6356128806941259,
+      "medianFinite": 0.6382819123271419,
+      "stdAcrossImagesFinite": 0.09863700396925612
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "noisy",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.009458859172272713,
+      "medianFinite": 0.009495606031934832,
+      "stdAcrossImagesFinite": 0.00029393024005806785
+    },
+    "psnrDb": {
+      "meanFinite": 20.243826079705098,
+      "medianFinite": 20.224773124916688,
+      "stdAcrossImagesFinite": 0.1407534302100674
+    },
+    "ssim": {
+      "meanFinite": 0.43380934559638956,
+      "medianFinite": 0.42929975275683957,
+      "stdAcrossImagesFinite": 0.10669448385495575
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "noisy",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.034703022114073404,
+      "medianFinite": 0.03488494697051615,
+      "stdAcrossImagesFinite": 0.0014760225215288939
+    },
+    "psnrDb": {
+      "meanFinite": 14.600380028635685,
+      "medianFinite": 14.573619339569923,
+      "stdAcrossImagesFinite": 0.18923957377392725
+    },
+    "ssim": {
+      "meanFinite": 0.20111425820083348,
+      "medianFinite": 0.19145523995803526,
+      "stdAcrossImagesFinite": 0.07601480686440311
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "noisy",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0158685738320137,
+      "medianFinite": 0.009495606031934832,
+      "stdAcrossImagesFinite": 0.013570420137959116
+    },
+    "psnrDb": {
+      "meanFinite": 19.82516665337198,
+      "medianFinite": 20.224773124916688,
+      "stdAcrossImagesFinite": 4.108670806579284
+    },
+    "ssim": {
+      "meanFinite": 0.42351216149711624,
+      "medianFinite": 0.42538761021013377,
+      "stdAcrossImagesFinite": 0.20120039494211134
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "gaussian",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0008541134336661071,
+      "medianFinite": 0.0007679175377258746,
+      "stdAcrossImagesFinite": 0.00035343530462786344
+    },
+    "psnrDb": {
+      "meanFinite": 31.021074362350618,
+      "medianFinite": 31.146856860834966,
+      "stdAcrossImagesFinite": 1.6871545856882049
+    },
+    "ssim": {
+      "meanFinite": 0.8869412005700349,
+      "medianFinite": 0.8875916193023532,
+      "stdAcrossImagesFinite": 0.01550909538530778
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "gaussian",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0013725572146691917,
+      "medianFinite": 0.001287048175581507,
+      "stdAcrossImagesFinite": 0.0003696991385680089
+    },
+    "psnrDb": {
+      "meanFinite": 28.76468852055199,
+      "medianFinite": 28.904052034510602,
+      "stdAcrossImagesFinite": 1.0780566733243124
+    },
+    "ssim": {
+      "meanFinite": 0.8153321248274474,
+      "medianFinite": 0.8182948072413236,
+      "stdAcrossImagesFinite": 0.035704886925433825
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "gaussian",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.003659075276882843,
+      "medianFinite": 0.0035652960249663588,
+      "stdAcrossImagesFinite": 0.00048506328517010437
+    },
+    "psnrDb": {
+      "meanFinite": 24.401156652146625,
+      "medianFinite": 24.47904406099491,
+      "stdAcrossImagesFinite": 0.5398288274744135
+    },
+    "ssim": {
+      "meanFinite": 0.6300457785951202,
+      "medianFinite": 0.6326832266695881,
+      "stdAcrossImagesFinite": 0.07612769911105244
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "gaussian",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0019619153084060475,
+      "medianFinite": 0.0013665191873317953,
+      "stdAcrossImagesFinite": 0.0012847568217586234
+    },
+    "psnrDb": {
+      "meanFinite": 28.06230651168308,
+      "medianFinite": 28.643842687438443,
+      "stdAcrossImagesFinite": 2.9973197985528417
+    },
+    "ssim": {
+      "meanFinite": 0.7774397013308677,
+      "medianFinite": 0.8179480709771202,
+      "stdAcrossImagesFinite": 0.11897083692439438
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "autoencoder",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0006974025848123626,
+      "medianFinite": 0.0006404725646386004,
+      "stdAcrossImagesFinite": 0.0002772279065570623
+    },
+    "psnrDb": {
+      "meanFinite": 31.902243004171314,
+      "medianFinite": 31.93499470087165,
+      "stdAcrossImagesFinite": 1.720164894748155
+    },
+    "ssim": {
+      "meanFinite": 0.9096816133145009,
+      "medianFinite": 0.9133088790036284,
+      "stdAcrossImagesFinite": 0.018058731698853497
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "autoencoder",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.001006398913290099,
+      "medianFinite": 0.0009563779555940022,
+      "stdAcrossImagesFinite": 0.000326961523731124
+    },
+    "psnrDb": {
+      "meanFinite": 30.200150357114833,
+      "medianFinite": 30.193705430435227,
+      "stdAcrossImagesFinite": 1.4153216312664068
+    },
+    "ssim": {
+      "meanFinite": 0.8745775247370647,
+      "medianFinite": 0.8787282118396789,
+      "stdAcrossImagesFinite": 0.02328025055547444
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "autoencoder",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.002169650849519554,
+      "medianFinite": 0.0021067993680315266,
+      "stdAcrossImagesFinite": 0.0005719307463624615
+    },
+    "psnrDb": {
+      "meanFinite": 26.78770159280695,
+      "medianFinite": 26.7637683068531,
+      "stdAcrossImagesFinite": 1.1548930185193993
+    },
+    "ssim": {
+      "meanFinite": 0.777586321584974,
+      "medianFinite": 0.7836886155283287,
+      "stdAcrossImagesFinite": 0.03578313127713479
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "autoencoder",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.001291150782540672,
+      "medianFinite": 0.0010701187644175316,
+      "stdAcrossImagesFinite": 0.0007563612112913872
+    },
+    "psnrDb": {
+      "meanFinite": 29.630031651364366,
+      "medianFinite": 29.70568707678268,
+      "stdAcrossImagesFinite": 2.573110983584512
+    },
+    "ssim": {
+      "meanFinite": 0.8539484865455131,
+      "medianFinite": 0.8760061223984099,
+      "stdAcrossImagesFinite": 0.061944704412108934
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "dncnn",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0005678090435373259,
+      "medianFinite": 0.0005498392295030757,
+      "stdAcrossImagesFinite": 0.000157283087307172
+    },
+    "psnrDb": {
+      "meanFinite": 32.625432383966306,
+      "medianFinite": 32.597642777039056,
+      "stdAcrossImagesFinite": 1.215211772828626
+    },
+    "ssim": {
+      "meanFinite": 0.9190394552354408,
+      "medianFinite": 0.9213160637824842,
+      "stdAcrossImagesFinite": 0.016230575024673982
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "dncnn",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0010081209050686402,
+      "medianFinite": 0.0009816405499086887,
+      "stdAcrossImagesFinite": 0.00025119684663954935
+    },
+    "psnrDb": {
+      "meanFinite": 30.10354558090822,
+      "medianFinite": 30.080475099417406,
+      "stdAcrossImagesFinite": 1.1108052627332337
+    },
+    "ssim": {
+      "meanFinite": 0.8698923238695068,
+      "medianFinite": 0.8732716315948368,
+      "stdAcrossImagesFinite": 0.023862702703706336
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "dncnn",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0034135121408594383,
+      "medianFinite": 0.003380319843930219,
+      "stdAcrossImagesFinite": 0.0004772916514317161
+    },
+    "psnrDb": {
+      "meanFinite": 24.709914367670162,
+      "medianFinite": 24.710422845070635,
+      "stdAcrossImagesFinite": 0.602439629857856
+    },
+    "ssim": {
+      "meanFinite": 0.6502993952694459,
+      "medianFinite": 0.6567507466355045,
+      "stdAcrossImagesFinite": 0.07086261015054883
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "dncnn",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0016631473631551349,
+      "medianFinite": 0.0009914362114331024,
+      "stdAcrossImagesFinite": 0.0012920587829874826
+    },
+    "psnrDb": {
+      "meanFinite": 29.146297444181563,
+      "medianFinite": 30.037352629921948,
+      "stdAcrossImagesFinite": 3.453296020626034
+    },
+    "ssim": {
+      "meanFinite": 0.8130770581247978,
+      "medianFinite": 0.8727752177755286,
+      "stdAcrossImagesFinite": 0.12490922198545072
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "unet",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0004832425267586924,
+      "medianFinite": 0.00046060447003556324,
+      "stdAcrossImagesFinite": 0.00014417816411530147
+    },
+    "psnrDb": {
+      "meanFinite": 33.34870959617883,
+      "medianFinite": 33.36672169825087,
+      "stdAcrossImagesFinite": 1.290339705322546
+    },
+    "ssim": {
+      "meanFinite": 0.9355766165515692,
+      "medianFinite": 0.9370967725324014,
+      "stdAcrossImagesFinite": 0.01302861050215493
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "unet",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0007908345093306537,
+      "medianFinite": 0.0007693442726355248,
+      "stdAcrossImagesFinite": 0.00021655385465074408
+    },
+    "psnrDb": {
+      "meanFinite": 31.184340253930706,
+      "medianFinite": 31.138792809395675,
+      "stdAcrossImagesFinite": 1.2096074239960857
+    },
+    "ssim": {
+      "meanFinite": 0.9014458911678513,
+      "medianFinite": 0.9039448366534619,
+      "stdAcrossImagesFinite": 0.020526148794690096
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "unet",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.002199207000135241,
+      "medianFinite": 0.002165171598663975,
+      "stdAcrossImagesFinite": 0.00046585969861545113
+    },
+    "psnrDb": {
+      "meanFinite": 26.674810613860043,
+      "medianFinite": 26.6450771198739,
+      "stdAcrossImagesFinite": 0.9247557224092556
+    },
+    "ssim": {
+      "meanFinite": 0.7785759371512864,
+      "medianFinite": 0.7840131602962157,
+      "stdAcrossImagesFinite": 0.048960411870360605
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 17,
+    "model": "unet",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0011577613454081957,
+      "medianFinite": 0.0007846741637831602,
+      "stdAcrossImagesFinite": 0.0008080693380442619
+    },
+    "psnrDb": {
+      "meanFinite": 30.402620154656525,
+      "medianFinite": 31.053106690724746,
+      "stdAcrossImagesFinite": 3.0094513954627846
+    },
+    "ssim": {
+      "meanFinite": 0.8718661482902356,
+      "medianFinite": 0.9029170851221184,
+      "stdAcrossImagesFinite": 0.07444290397257017
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "noisy",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0034428844742033235,
+      "medianFinite": 0.003444892739571319,
+      "stdAcrossImagesFinite": 9.052151288988101e-05
+    },
+    "psnrDb": {
+      "meanFinite": 24.632318499408296,
+      "medianFinite": 24.628242957765906,
+      "stdAcrossImagesFinite": 0.11665120302306105
+    },
+    "ssim": {
+      "meanFinite": 0.6356283898747076,
+      "medianFinite": 0.6367736318650388,
+      "stdAcrossImagesFinite": 0.09846712018359469
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "noisy",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.009462652113816555,
+      "medianFinite": 0.009493484702398115,
+      "stdAcrossImagesFinite": 0.0002912709719548879
+    },
+    "psnrDb": {
+      "meanFinite": 20.24203671026444,
+      "medianFinite": 20.225743451250196,
+      "stdAcrossImagesFinite": 0.13911868118213797
+    },
+    "ssim": {
+      "meanFinite": 0.43342220724202046,
+      "medianFinite": 0.4314553500850097,
+      "stdAcrossImagesFinite": 0.1069581562343592
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "noisy",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.03470493152124907,
+      "medianFinite": 0.03482221756656094,
+      "stdAcrossImagesFinite": 0.0014152194457872685
+    },
+    "psnrDb": {
+      "meanFinite": 14.599790528061371,
+      "medianFinite": 14.581435754474878,
+      "stdAcrossImagesFinite": 0.18055546465359693
+    },
+    "ssim": {
+      "meanFinite": 0.20129627909533623,
+      "medianFinite": 0.1924777377758009,
+      "stdAcrossImagesFinite": 0.07571359877258821
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "noisy",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.015870156036422983,
+      "medianFinite": 0.009493484702398115,
+      "stdAcrossImagesFinite": 0.013568810210261741
+    },
+    "psnrDb": {
+      "meanFinite": 19.824715245911367,
+      "medianFinite": 20.225743451250196,
+      "stdAcrossImagesFinite": 4.1090390742557155
+    },
+    "ssim": {
+      "meanFinite": 0.4234489587373548,
+      "medianFinite": 0.42668254988276666,
+      "stdAcrossImagesFinite": 0.20111336747966832
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "gaussian",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0008533137713729126,
+      "medianFinite": 0.0007696559015763168,
+      "stdAcrossImagesFinite": 0.0003526336127359067
+    },
+    "psnrDb": {
+      "meanFinite": 31.02421482389479,
+      "medianFinite": 31.13704000600294,
+      "stdAcrossImagesFinite": 1.6847228537170524
+    },
+    "ssim": {
+      "meanFinite": 0.8869148130275348,
+      "medianFinite": 0.8880373415363173,
+      "stdAcrossImagesFinite": 0.015572322429847317
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "gaussian",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0013773731429533697,
+      "medianFinite": 0.0012965209444684737,
+      "stdAcrossImagesFinite": 0.00036723079735450433
+    },
+    "psnrDb": {
+      "meanFinite": 28.746487096693574,
+      "medianFinite": 28.872204681069398,
+      "stdAcrossImagesFinite": 1.0659031616381218
+    },
+    "ssim": {
+      "meanFinite": 0.8147893870104491,
+      "medianFinite": 0.8177957430683959,
+      "stdAcrossImagesFinite": 0.03594222166428929
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "gaussian",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0036565357886247374,
+      "medianFinite": 0.0035529998227845057,
+      "stdAcrossImagesFinite": 0.0004985504020861402
+    },
+    "psnrDb": {
+      "meanFinite": 24.4056950748147,
+      "medianFinite": 24.49404826502665,
+      "stdAcrossImagesFinite": 0.5501288506939157
+    },
+    "ssim": {
+      "meanFinite": 0.6307076389166504,
+      "medianFinite": 0.6348017030996278,
+      "stdAcrossImagesFinite": 0.07600280128053319
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "gaussian",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0019624075676503397,
+      "medianFinite": 0.0013773098087274125,
+      "stdAcrossImagesFinite": 0.001284547414837942
+    },
+    "psnrDb": {
+      "meanFinite": 28.05879899846769,
+      "medianFinite": 28.609683648499264,
+      "stdAcrossImagesFinite": 2.9938189998359603
+    },
+    "ssim": {
+      "meanFinite": 0.7774706129848782,
+      "medianFinite": 0.8177117038986041,
+      "stdAcrossImagesFinite": 0.11863229001359936
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "autoencoder",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0007173554532696374,
+      "medianFinite": 0.0006663997170559399,
+      "stdAcrossImagesFinite": 0.0002847547771669835
+    },
+    "psnrDb": {
+      "meanFinite": 31.779961961668253,
+      "medianFinite": 31.76265196136214,
+      "stdAcrossImagesFinite": 1.722558912275568
+    },
+    "ssim": {
+      "meanFinite": 0.9064973212003563,
+      "medianFinite": 0.9098185952897819,
+      "stdAcrossImagesFinite": 0.01868005966497096
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "autoencoder",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.001025805967797226,
+      "medianFinite": 0.0009722729088571702,
+      "stdAcrossImagesFinite": 0.0003319074519353507
+    },
+    "psnrDb": {
+      "meanFinite": 30.117679248066796,
+      "medianFinite": 30.12212409705925,
+      "stdAcrossImagesFinite": 1.4206041352387064
+    },
+    "ssim": {
+      "meanFinite": 0.8721214870934366,
+      "medianFinite": 0.876241515845946,
+      "stdAcrossImagesFinite": 0.023388268823308564
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "autoencoder",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.002294445827376089,
+      "medianFinite": 0.0022409162041041905,
+      "stdAcrossImagesFinite": 0.0005774630617623863
+    },
+    "psnrDb": {
+      "meanFinite": 26.532508600202757,
+      "medianFinite": 26.495743834020242,
+      "stdAcrossImagesFinite": 1.1090998671942636
+    },
+    "ssim": {
+      "meanFinite": 0.7744912932860212,
+      "medianFinite": 0.7805250191694418,
+      "stdAcrossImagesFinite": 0.03573561118969054
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "autoencoder",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0013458690828143177,
+      "medianFinite": 0.0011050230830690119,
+      "stdAcrossImagesFinite": 0.0008004121954574209
+    },
+    "psnrDb": {
+      "meanFinite": 29.476716603312603,
+      "medianFinite": 29.566286502033364,
+      "stdAcrossImagesFinite": 2.6204046054671806
+    },
+    "ssim": {
+      "meanFinite": 0.8510367005266047,
+      "medianFinite": 0.8736543348555124,
+      "stdAcrossImagesFinite": 0.06205545287470008
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "dncnn",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0005558744409163081,
+      "medianFinite": 0.0005332515588956171,
+      "stdAcrossImagesFinite": 0.0001515595094592403
+    },
+    "psnrDb": {
+      "meanFinite": 32.713000292878455,
+      "medianFinite": 32.73067875013733,
+      "stdAcrossImagesFinite": 1.198532544223823
+    },
+    "ssim": {
+      "meanFinite": 0.9206719240505361,
+      "medianFinite": 0.923001993280044,
+      "stdAcrossImagesFinite": 0.015491855521978026
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "dncnn",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0009924250881860803,
+      "medianFinite": 0.0009711803302816225,
+      "stdAcrossImagesFinite": 0.0002442285802065593
+    },
+    "psnrDb": {
+      "meanFinite": 30.168198975419052,
+      "medianFinite": 30.12700168471905,
+      "stdAcrossImagesFinite": 1.0961951752129382
+    },
+    "ssim": {
+      "meanFinite": 0.8711690734252312,
+      "medianFinite": 0.8751514238491145,
+      "stdAcrossImagesFinite": 0.023979551957299852
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "dncnn",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.003250081522207928,
+      "medianFinite": 0.0031899708795895803,
+      "stdAcrossImagesFinite": 0.0005234017503683962
+    },
+    "psnrDb": {
+      "meanFinite": 24.937946471822688,
+      "medianFinite": 24.962132841153444,
+      "stdAcrossImagesFinite": 0.7062795189120483
+    },
+    "ssim": {
+      "meanFinite": 0.6702728513004172,
+      "medianFinite": 0.677090228448132,
+      "stdAcrossImagesFinite": 0.06436664053820801
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "dncnn",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.001599460350436772,
+      "medianFinite": 0.0009757346182958478,
+      "stdAcrossImagesFinite": 0.0012299974104919274
+    },
+    "psnrDb": {
+      "meanFinite": 29.27304858004006,
+      "medianFinite": 30.106683506863853,
+      "stdAcrossImagesFinite": 3.3943397583936714
+    },
+    "ssim": {
+      "meanFinite": 0.8207046162587283,
+      "medianFinite": 0.8739799555836137,
+      "stdAcrossImagesFinite": 0.1156545443500974
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "unet",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0004860167355331005,
+      "medianFinite": 0.0004616989258938869,
+      "stdAcrossImagesFinite": 0.0001410474710556883
+    },
+    "psnrDb": {
+      "meanFinite": 33.315740136015854,
+      "medianFinite": 33.356411427497854,
+      "stdAcrossImagesFinite": 1.2649092166057079
+    },
+    "ssim": {
+      "meanFinite": 0.9348385646674597,
+      "medianFinite": 0.9365726531047062,
+      "stdAcrossImagesFinite": 0.013263681545351314
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "unet",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0008005998635687148,
+      "medianFinite": 0.0007736845504133026,
+      "stdAcrossImagesFinite": 0.00021856513919672578
+    },
+    "psnrDb": {
+      "meanFinite": 31.129293793700764,
+      "medianFinite": 31.1143608871597,
+      "stdAcrossImagesFinite": 1.2010575589444186
+    },
+    "ssim": {
+      "meanFinite": 0.9007801847085397,
+      "medianFinite": 0.9036656488174125,
+      "stdAcrossImagesFinite": 0.020868239819343614
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "unet",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.001896279535771267,
+      "medianFinite": 0.0018528161494377163,
+      "stdAcrossImagesFinite": 0.0004727267181591082
+    },
+    "psnrDb": {
+      "meanFinite": 27.35868606160998,
+      "medianFinite": 27.32167673618298,
+      "stdAcrossImagesFinite": 1.105182989904894
+    },
+    "ssim": {
+      "meanFinite": 0.8098488569878304,
+      "medianFinite": 0.8124370563070966,
+      "stdAcrossImagesFinite": 0.03529446016734631
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 29,
+    "model": "unet",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0010609653782910275,
+      "medianFinite": 0.0007896245584630911,
+      "stdAcrossImagesFinite": 0.0006800101822711897
+    },
+    "psnrDb": {
+      "meanFinite": 30.601239997108866,
+      "medianFinite": 31.02579598181318,
+      "stdAcrossImagesFinite": 2.7340733877109202
+    },
+    "ssim": {
+      "meanFinite": 0.8818225354546099,
+      "medianFinite": 0.9025982234441647,
+      "stdAcrossImagesFinite": 0.05833069463718809
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "noisy",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.003448019101323363,
+      "medianFinite": 0.003456451169622261,
+      "stdAcrossImagesFinite": 8.858793874297871e-05
+    },
+    "psnrDb": {
+      "meanFinite": 24.625770665809117,
+      "medianFinite": 24.613695768454814,
+      "stdAcrossImagesFinite": 0.1136117442919641
+    },
+    "ssim": {
+      "meanFinite": 0.6354056899271588,
+      "medianFinite": 0.6363843832544795,
+      "stdAcrossImagesFinite": 0.09840451827355584
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "noisy",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.009453669592512957,
+      "medianFinite": 0.009486011239667434,
+      "stdAcrossImagesFinite": 0.0002961635862722015
+    },
+    "psnrDb": {
+      "meanFinite": 20.24621692187402,
+      "medianFinite": 20.22916365264338,
+      "stdAcrossImagesFinite": 0.14046033083337972
+    },
+    "ssim": {
+      "meanFinite": 0.43358886908392763,
+      "medianFinite": 0.4318691792920544,
+      "stdAcrossImagesFinite": 0.10678589758697872
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "noisy",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.034714930296346126,
+      "medianFinite": 0.03482669676326413,
+      "stdAcrossImagesFinite": 0.0014467263858411047
+    },
+    "psnrDb": {
+      "meanFinite": 14.59870961236893,
+      "medianFinite": 14.580877154791377,
+      "stdAcrossImagesFinite": 0.1847193506970231
+    },
+    "ssim": {
+      "meanFinite": 0.20092866397066267,
+      "medianFinite": 0.1935499538343463,
+      "stdAcrossImagesFinite": 0.07502201832412717
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "noisy",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.015872206330060815,
+      "medianFinite": 0.009486011239667434,
+      "stdAcrossImagesFinite": 0.013574422842780588
+    },
+    "psnrDb": {
+      "meanFinite": 19.823565733350687,
+      "medianFinite": 20.22916365264338,
+      "stdAcrossImagesFinite": 4.107135485832334
+    },
+    "ssim": {
+      "meanFinite": 0.4233077409939164,
+      "medianFinite": 0.42746048561349836,
+      "stdAcrossImagesFinite": 0.20104616037760975
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "gaussian",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0008546511187411584,
+      "medianFinite": 0.0007672830161476354,
+      "stdAcrossImagesFinite": 0.0003521215049288493
+    },
+    "psnrDb": {
+      "meanFinite": 31.016268086828934,
+      "medianFinite": 31.150444754725672,
+      "stdAcrossImagesFinite": 1.6831165712948315
+    },
+    "ssim": {
+      "meanFinite": 0.8868360710436551,
+      "medianFinite": 0.8877841089822349,
+      "stdAcrossImagesFinite": 0.015500053139927692
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "gaussian",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0013759789596456983,
+      "medianFinite": 0.00128680225153787,
+      "stdAcrossImagesFinite": 0.00036561998404999234
+    },
+    "psnrDb": {
+      "meanFinite": 28.749515885699328,
+      "medianFinite": 28.904882210716167,
+      "stdAcrossImagesFinite": 1.0597599009869054
+    },
+    "ssim": {
+      "meanFinite": 0.8149270931972226,
+      "medianFinite": 0.8188000070518326,
+      "stdAcrossImagesFinite": 0.03606447511472145
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "gaussian",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.003662198576016513,
+      "medianFinite": 0.003570058691368704,
+      "stdAcrossImagesFinite": 0.0005113116328540739
+    },
+    "psnrDb": {
+      "meanFinite": 24.40079435083215,
+      "medianFinite": 24.47324649125654,
+      "stdAcrossImagesFinite": 0.5637066944878133
+    },
+    "ssim": {
+      "meanFinite": 0.6300632318896775,
+      "medianFinite": 0.6360063047275896,
+      "stdAcrossImagesFinite": 0.07488040549951905
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "gaussian",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0019642762181344563,
+      "medianFinite": 0.0013796883260044214,
+      "stdAcrossImagesFinite": 0.0012883334159301454
+    },
+    "psnrDb": {
+      "meanFinite": 28.055526107786804,
+      "medianFinite": 28.602190307513037,
+      "stdAcrossImagesFinite": 2.9932377548578635
+    },
+    "ssim": {
+      "meanFinite": 0.7772754653768519,
+      "medianFinite": 0.8186689266422663,
+      "stdAcrossImagesFinite": 0.11865999918576353
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "autoencoder",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.000716138270049842,
+      "medianFinite": 0.0006719170511341791,
+      "stdAcrossImagesFinite": 0.0002845155866007506
+    },
+    "psnrDb": {
+      "meanFinite": 31.788073340327283,
+      "medianFinite": 31.726848962259545,
+      "stdAcrossImagesFinite": 1.7250259127580392
+    },
+    "ssim": {
+      "meanFinite": 0.907259431657252,
+      "medianFinite": 0.9104759031547862,
+      "stdAcrossImagesFinite": 0.01809566777225115
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "autoencoder",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0010337937277883752,
+      "medianFinite": 0.0009909293450836216,
+      "stdAcrossImagesFinite": 0.00033646192526047406
+    },
+    "psnrDb": {
+      "meanFinite": 30.086236887747056,
+      "medianFinite": 30.03957350491047,
+      "stdAcrossImagesFinite": 1.4260090650809563
+    },
+    "ssim": {
+      "meanFinite": 0.8718368002150054,
+      "medianFinite": 0.8758304306184138,
+      "stdAcrossImagesFinite": 0.023776426338186947
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "autoencoder",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0022337355914696113,
+      "medianFinite": 0.0021808074869040755,
+      "stdAcrossImagesFinite": 0.0006084366730714277
+    },
+    "psnrDb": {
+      "meanFinite": 26.672596946491897,
+      "medianFinite": 26.613826885936156,
+      "stdAcrossImagesFinite": 1.200138878576321
+    },
+    "ssim": {
+      "meanFinite": 0.775710971398041,
+      "medianFinite": 0.7813667001334789,
+      "stdAcrossImagesFinite": 0.035046202614381246
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "autoencoder",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0013278891964359429,
+      "medianFinite": 0.0010877689770761247,
+      "stdAcrossImagesFinite": 0.0007843553538449605
+    },
+    "psnrDb": {
+      "meanFinite": 29.515635724855414,
+      "medianFinite": 29.634633432864934,
+      "stdAcrossImagesFinite": 2.5834071481820082
+    },
+    "ssim": {
+      "meanFinite": 0.8516024010900994,
+      "medianFinite": 0.87321466545,
+      "stdAcrossImagesFinite": 0.061610748573688465
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "dncnn",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0005540289816936626,
+      "medianFinite": 0.0005350406093810073,
+      "stdAcrossImagesFinite": 0.00014767646486110175
+    },
+    "psnrDb": {
+      "meanFinite": 32.719867166932254,
+      "medianFinite": 32.71613256677364,
+      "stdAcrossImagesFinite": 1.1694259439604076
+    },
+    "ssim": {
+      "meanFinite": 0.9203136435922391,
+      "medianFinite": 0.9225230268444593,
+      "stdAcrossImagesFinite": 0.016198573440575376
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "dncnn",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0009961724394363543,
+      "medianFinite": 0.0009791963277345252,
+      "stdAcrossImagesFinite": 0.00024487938550077874
+    },
+    "psnrDb": {
+      "meanFinite": 30.150026105275103,
+      "medianFinite": 30.09130274206673,
+      "stdAcrossImagesFinite": 1.0858127711579526
+    },
+    "ssim": {
+      "meanFinite": 0.869442200419743,
+      "medianFinite": 0.8727388659993063,
+      "stdAcrossImagesFinite": 0.02446816533780553
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "dncnn",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.003031289142549263,
+      "medianFinite": 0.0029829291168060362,
+      "stdAcrossImagesFinite": 0.000564212205548767
+    },
+    "psnrDb": {
+      "meanFinite": 25.257755381119686,
+      "medianFinite": 25.25357087877375,
+      "stdAcrossImagesFinite": 0.8009724587811128
+    },
+    "ssim": {
+      "meanFinite": 0.6838241910638317,
+      "medianFinite": 0.6888302562280549,
+      "stdAcrossImagesFinite": 0.057275235593025844
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "dncnn",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0015271635212264266,
+      "medianFinite": 0.0009809253051710882,
+      "stdAcrossImagesFinite": 0.0011389243332049998
+    },
+    "psnrDb": {
+      "meanFinite": 29.375882884442348,
+      "medianFinite": 30.08364100916583,
+      "stdAcrossImagesFinite": 3.2623409812416733
+    },
+    "ssim": {
+      "meanFinite": 0.8245266783586046,
+      "medianFinite": 0.8721000966629975,
+      "stdAcrossImagesFinite": 0.10821471598997734
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "unet",
+    "sigma": 15,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0004910352960353637,
+      "medianFinite": 0.0004736046532583621,
+      "stdAcrossImagesFinite": 0.00014674564794937058
+    },
+    "psnrDb": {
+      "meanFinite": 33.2808693885956,
+      "medianFinite": 33.24584051518366,
+      "stdAcrossImagesFinite": 1.2978261426792796
+    },
+    "ssim": {
+      "meanFinite": 0.9335246961038763,
+      "medianFinite": 0.9358009897121012,
+      "stdAcrossImagesFinite": 0.014250902786415724
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "unet",
+    "sigma": 25,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.0008084270737640046,
+      "medianFinite": 0.000785066515883314,
+      "stdAcrossImagesFinite": 0.00022527961010885726
+    },
+    "psnrDb": {
+      "meanFinite": 31.09337150921615,
+      "medianFinite": 31.05093556680705,
+      "stdAcrossImagesFinite": 1.2243307172319375
+    },
+    "ssim": {
+      "meanFinite": 0.8981483767657145,
+      "medianFinite": 0.9019774203031076,
+      "stdAcrossImagesFinite": 0.02213057712356635
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "unet",
+    "sigma": 50,
+    "n": 624,
+    "mse": {
+      "meanFinite": 0.002038479301648112,
+      "medianFinite": 0.00198966443194925,
+      "stdAcrossImagesFinite": 0.0004535337521165457
+    },
+    "psnrDb": {
+      "meanFinite": 27.013145969864482,
+      "medianFinite": 27.012201900753183,
+      "stdAcrossImagesFinite": 0.9621612738566839
+    },
+    "ssim": {
+      "meanFinite": 0.7925166114069925,
+      "medianFinite": 0.7955829355206551,
+      "stdAcrossImagesFinite": 0.039847925566856825
+    },
+    "psnrInfiniteCount": 0
+  },
+  {
+    "seed": 43,
+    "model": "unet",
+    "sigma": "all",
+    "n": 1872,
+    "mse": {
+      "meanFinite": 0.0011126472238158266,
+      "medianFinite": 0.0008063004613610149,
+      "stdAcrossImagesFinite": 0.0007335062774172499
+    },
+    "psnrDb": {
+      "meanFinite": 30.46246228922541,
+      "medianFinite": 30.93503146619097,
+      "stdAcrossImagesFinite": 2.8488793592889694
+    },
+    "ssim": {
+      "meanFinite": 0.8747298947588612,
+      "medianFinite": 0.9003297408958845,
+      "stdAcrossImagesFinite": 0.06594185764806133
+    },
+    "psnrInfiniteCount": 0
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "test-evaluation-v1",
+  "freezeSha256": "2099a251d73367035955c9c158ff306dc95c7936c9d061be6faf954fa0fa7c69",
+  "evaluationSourceSha256": "1ba74fc7d59fe00ee99f0644a5b0d7790538696c80e5ede6d6e8c9f13f5d901d",
+  "finalProtocolSha256": "147eff97314c70467a3b37d0fd9265baa25d13b2901147ff9c5845725182d54a",
+  "device": "cuda",
+  "batchSize": 64,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "sigmas": [
+    15,
+    25,
+    50
+  ],
+  "expectedMetricRows": 28080,
+  "gaussianSigma": 1.0,
+  "noTrainingOrTuning": true,
+  "benchmarkWarmups": 10,
+  "benchmarkMeasurements": 100,
+  "bootstrapResamples": 1000,
+  "bootstrapSeed": 20261204,
+  "pngStorage": "Lossless PNG members in ZIP_DEFLATED archives"
+}

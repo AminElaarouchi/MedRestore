@@ -1,0 +1,87 @@
+[
+  {
+    "model": "noisy",
+    "runs": 3,
+    "pairsPerRun": 1032,
+    "mse": {
+      "meanAcrossRuns": 0.006460345938121996,
+      "sampleStdAcrossRuns": 5.406273497220156e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 22.432499929917494,
+      "sampleStdAcrossRuns": 0.0029398246690965006
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.518654160842965,
+      "sampleStdAcrossRuns": 0.0001424715068705443
+    }
+  },
+  {
+    "model": "gaussian",
+    "runs": 3,
+    "pairsPerRun": 1032,
+    "mse": {
+      "meanAcrossRuns": 0.001101017274505799,
+      "sampleStdAcrossRuns": 1.7068539065229173e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 29.96790189824691,
+      "sampleStdAcrossRuns": 0.007009022397480678
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8451700265141002,
+      "sampleStdAcrossRuns": 0.00023177762969516706
+    }
+  },
+  {
+    "model": "autoencoder",
+    "runs": 3,
+    "pairsPerRun": 1032,
+    "mse": {
+      "meanAcrossRuns": 0.0008654071776668025,
+      "sampleStdAcrossRuns": 1.0999970650117346e-05
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 31.019805859331154,
+      "sampleStdAcrossRuns": 0.05697561480911871
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8849156999011027,
+      "sampleStdAcrossRuns": 0.001455134569593389
+    }
+  },
+  {
+    "model": "dncnn",
+    "runs": 3,
+    "pairsPerRun": 1032,
+    "mse": {
+      "meanAcrossRuns": 0.0007722680932630357,
+      "sampleStdAcrossRuns": 9.71069222094195e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 31.4638612939996,
+      "sampleStdAcrossRuns": 0.05369454894840389
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.8897353167896865,
+      "sampleStdAcrossRuns": 0.0010286582802514549
+    }
+  },
+  {
+    "model": "unet",
+    "runs": 3,
+    "pairsPerRun": 1032,
+    "mse": {
+      "meanAcrossRuns": 0.0006348055791074504,
+      "sampleStdAcrossRuns": 5.067262363055732e-06
+    },
+    "psnrDb": {
+      "meanAcrossRuns": 32.294119520703674,
+      "sampleStdAcrossRuns": 0.032475819641195815
+    },
+    "ssim": {
+      "meanAcrossRuns": 0.9134623296465506,
+      "sampleStdAcrossRuns": 0.001273709680147375
+    }
+  }
+]

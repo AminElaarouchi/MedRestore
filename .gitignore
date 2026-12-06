@@ -1,0 +1,39 @@
+# Configuration locale et secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Données, modèles et sorties d'expériences
+/data/
+/checkpoints/
+/runs/
+ai/data/
+ai/checkpoints/
+ai/runs/
+ai/reports/
+*.pt
+*.pth
+*.ckpt
+*.npz
+wandb/
+
+# Environnements et fichiers générés
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+tmp/
+**/target/
+pgdata/
+images/
+infrastructure/volumes/
+*.log
+*.tmp
+.idea/
+.vscode/

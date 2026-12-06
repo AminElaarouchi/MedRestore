@@ -1,0 +1,272 @@
+[
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 15,
+    "metric": "mse",
+    "meanDifference": -7.247263594004668e-05,
+    "medianSourceDifference": -7.126666025887479e-05,
+    "sourceClusterBootstrap95Percentiles": [
+      -7.474642731266348e-05,
+      -7.01718969353272e-05
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 15,
+    "metric": "psnrDb",
+    "meanDifference": 0.6290064256710912,
+    "medianSourceDifference": 0.6277626618086376,
+    "sourceClusterBootstrap95Percentiles": [
+      0.6109570857796981,
+      0.6451409866609008
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 15,
+    "metric": "ssim",
+    "meanDifference": 0.014638284814896417,
+    "medianSourceDifference": 0.01386411707612491,
+    "sourceClusterBootstrap95Percentiles": [
+      0.014267394421233814,
+      0.014997070610585108
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 25,
+    "metric": "mse",
+    "meanDifference": -0.00019895232867590067,
+    "medianSourceDifference": -0.00019214614971805715,
+    "sourceClusterBootstrap95Percentiles": [
+      -0.00020329928961044516,
+      -0.00019481304631014645
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 25,
+    "metric": "psnrDb",
+    "meanDifference": 0.9950782984150839,
+    "medianSourceDifference": 0.9980731783934248,
+    "sourceClusterBootstrap95Percentiles": [
+      0.9763902506103396,
+      1.0133538604896
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 25,
+    "metric": "ssim",
+    "meanDifference": 0.02995695164254149,
+    "medianSourceDifference": 0.02948302487982133,
+    "sourceClusterBootstrap95Percentiles": [
+      0.02939641829827841,
+      0.03050667214974724
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 50,
+    "metric": "mse",
+    "meanDifference": -0.0011869723226873364,
+    "medianSourceDifference": -0.0011725539506039346,
+    "sourceClusterBootstrap95Percentiles": [
+      -0.0011981706674386566,
+      -0.0011765832822122758
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 50,
+    "metric": "psnrDb",
+    "meanDifference": 2.047008808240656,
+    "medianSourceDifference": 2.0352558425587577,
+    "sourceClusterBootstrap95Percentiles": [
+      2.019233984016854,
+      2.0741362665916077
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-dncnn",
+    "sigma": 50,
+    "metric": "ssim",
+    "meanDifference": 0.12551498930413812,
+    "medianSourceDifference": 0.12177402257193745,
+    "sourceClusterBootstrap95Percentiles": [
+      0.12301581208727652,
+      0.12806346524147835
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 15,
+    "metric": "mse",
+    "meanDifference": -0.0003672612551510072,
+    "medianSourceDifference": -0.00030619858748237854,
+    "sourceClusterBootstrap95Percentiles": [
+      -0.0003866109622293497,
+      -0.0003491302626016473
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 15,
+    "metric": "psnrDb",
+    "meanDifference": 2.29458728257198,
+    "medianSourceDifference": 2.184912756669217,
+    "sourceClusterBootstrap95Percentiles": [
+      2.243158596108069,
+      2.353809640690447
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 15,
+    "metric": "ssim",
+    "meanDifference": 0.047749264227226765,
+    "medianSourceDifference": 0.04755255060257392,
+    "sourceClusterBootstrap95Percentiles": [
+      0.04696031095128806,
+      0.04857177901429771
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 25,
+    "metric": "mse",
+    "meanDifference": -0.0005753492902016286,
+    "medianSourceDifference": -0.0005152690671856978,
+    "sourceClusterBootstrap95Percentiles": [
+      -0.0005920475712228088,
+      -0.0005597362497063255
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 25,
+    "metric": "psnrDb",
+    "meanDifference": 2.3821046846342444,
+    "medianSourceDifference": 2.3675938329292534,
+    "sourceClusterBootstrap95Percentiles": [
+      2.340258129397435,
+      2.4237222894154136
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 25,
+    "metric": "ssim",
+    "meanDifference": 0.08510861586899537,
+    "medianSourceDifference": 0.08207018785820547,
+    "sourceClusterBootstrap95Percentiles": [
+      0.08307262452904775,
+      0.0872332925101835
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 50,
+    "metric": "mse",
+    "meanDifference": -0.0016146146013231576,
+    "medianSourceDifference": -0.0016094746211393054,
+    "sourceClusterBootstrap95Percentiles": [
+      -0.001633789802733056,
+      -0.0015968719042082737
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 50,
+    "metric": "psnrDb",
+    "meanDifference": 2.6129988558470085,
+    "medianSourceDifference": 2.570758075760443,
+    "sourceClusterBootstrap95Percentiles": [
+      2.5700896694849,
+      2.658986532662054
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  },
+  {
+    "difference": "unet-minus-gaussian",
+    "sigma": 50,
+    "metric": "ssim",
+    "meanDifference": 0.16337491871488705,
+    "medianSourceDifference": 0.16101220116183274,
+    "sourceClusterBootstrap95Percentiles": [
+      0.15931981362130493,
+      0.16746509932234643
+    ],
+    "sources": 624,
+    "resamples": 1000,
+    "bootstrapSeed": 20261204,
+    "note": "Resample sources retaining all three run realizations; patient independence not established; descriptive benchmark interval"
+  }
+]
