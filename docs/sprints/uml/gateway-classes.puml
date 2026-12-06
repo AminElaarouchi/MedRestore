@@ -1,0 +1,63 @@
+@startuml
+skinparam shadowing false
+title API Gateway · Classes (conception cible)
+
+class GatewayApplication {
+  {static} + main(args: String[]): void
+}
+
+class GatewaySecurity {
+  + gatewayFilterChain(http: HttpSecurity, decoders: ObjectProvider): SecurityFilterChain
+}
+
+class SecurityFilterChain {
+  + authorize(request: HttpRequest): AuthorizationDecision
+}
+
+class JwtDecoder {
+  + decode(token: String): Jwt
+}
+
+class RouteLocator {
+  + match(path: String): Route [0..1]
+}
+
+class Route {
+  - id: String
+  - uri: URI
+  - pathPatterns: List<String>
+  + matches(path: String): boolean
+}
+
+class CorrelationFilter {
+  + resolve(rawHeader: String [0..1]): UUID
+  + propagate(request: HttpRequest, id: UUID): HttpRequest
+}
+
+class OwnerIdentityResolver {
+  + resolve(issuer: URI, subject: String): UUID
+}
+
+class GatewayProblemMapper {
+  + toProblem(status: int, code: String, correlationId: UUID): Problem
+}
+
+class Problem {
+  - type: URI
+  - title: String
+  - status: int
+  - detail: String
+  - code: String
+  - correlationId: UUID
+}
+
+GatewayApplication ..> GatewaySecurity
+GatewayApplication ..> RouteLocator
+GatewaySecurity --> SecurityFilterChain
+SecurityFilterChain --> JwtDecoder
+SecurityFilterChain ..> OwnerIdentityResolver
+SecurityFilterChain ..> GatewayProblemMapper
+RouteLocator "1" o-- "1..*" Route
+RouteLocator ..> CorrelationFilter
+GatewayProblemMapper ..> Problem
+@enduml

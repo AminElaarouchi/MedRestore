@@ -1,0 +1,13 @@
+@startuml
+skinparam shadowing false
+title image-service · Architecture interne
+[ImageController] --> [ImageService]
+[ImageController] ..> [ImageDto / DerivedRequest]
+[ImageService] --> [ImageMapper]
+[ImageService] --> [Validation et normalisation PNG]
+[ImageService] --> [ImageRepository et ImportIdempotencyRepository]
+[ImageRepository et ImportIdempotencyRepository] --> [Entités JPA]
+[Entités JPA] --> [PostgreSQL image_db]
+[ImageService] --> [PngStore]
+[PngStore] --> [Volume privé]
+@enduml

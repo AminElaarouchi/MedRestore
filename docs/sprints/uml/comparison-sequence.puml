@@ -1,0 +1,42 @@
+@startuml
+skinparam shadowing false
+title comparison-service · Séquence
+actor "Utilisateur via Gateway" as U
+participant "Comparaison API" as C
+participant Restauration as R
+participant Image as I
+database "comparison_db" as D
+participant "Outbox publisher" as O
+queue RabbitMQ as Q
+participant "Worker comparaison" as W
+participant IA as AI
+U -> C: POST /api/comparisons + clé
+C -> R: Lire 1 à 2 prédictions SUCCEEDED
+opt Référence spécifiée
+  C -> I: Vérifier référence et dimensions
+end
+alt Prérequis invalides
+  C --> U: 404 / 409 / 422
+else Acceptée
+  C -> D: TX observation QUEUED, items, clé et outbox
+  C --> U: 202 + Location
+  O -> Q: comparison.requested.v1 (publisher confirm)
+  O -> D: Marquer publié
+  Q -> W: Livrer le message
+  W -> D: Réclamer le job
+  alt Sans référence
+    W -> D: SUCCEEDED / UNAVAILABLE_NO_REFERENCE
+  else Avec référence et calcul réussi
+    W -> I: Lire référence + images canoniques
+    W -> AI: POST /internal/v1/metrics
+    W -> I: Stocker référence canonique et cartes
+    W -> D: SUCCEEDED / AVAILABLE
+  else Échec définitif
+    W -> D: FAILED / FAILED
+  end
+  W --> Q: ACK après état terminal
+  U -> C: GET /api/observations/{id}
+  C -> D: Lire état (ownerId)
+  C --> U: 200 Observation
+end
+@enduml

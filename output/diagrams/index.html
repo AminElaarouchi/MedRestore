@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagrammes MedRestore Smart</title>
+<style>
+:root {color-scheme:light;font:16px/1.5 system-ui,sans-serif;color:#142943;background:#f3f7fa}
+body {margin:0 auto;max-width:92rem;padding:2rem clamp(1rem,4vw,3rem)}
+h1,h2,h3 {line-height:1.2}
+h1 {margin:0;font-size:clamp(1.8rem,4vw,2.8rem)}
+header p {margin:.45rem 0 1rem;color:#4a5e74}
+nav {display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:.8rem 0 1rem;border-bottom:1px solid #bdcddd}
+a {color:#15528b;text-underline-offset:.22em}
+section {margin:2.1rem 0}
+.grid {display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr))}
+figure {min-width:0;margin:0;border:1px solid #c9d9e5;border-radius:.6rem;background:white}
+figure a {display:block;padding:.8rem;border-radius:inherit}
+figure img {display:block;width:100%;height:17rem;object-fit:contain}
+figcaption {padding:.2rem 1rem .85rem;font-weight:600}
+footer {padding:1rem 0;border-top:1px solid #bdcddd}
+@media (max-width: 700px) {figure img {height:auto;max-height:21rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Diagrammes MedRestore Smart</h1>
+<p>Sprints 1 et 2 · Chaque image s’ouvre en taille réelle.</p>
+<nav aria-label="Sections">
+<a href="#section-0">Vue d’ensemble</a>
+<a href="#section-1">Processus BPMN</a>
+<a href="#section-2">api-gateway</a>
+<a href="#section-3">image-service</a>
+<a href="#section-4">restoration-service</a>
+<a href="#section-5">comparison-service</a>
+<a href="#section-6">ai-inference</a>
+</nav>
+</header>
+<main>
+<section id="section-0"><h2>Vue d’ensemble</h2>
+<div class="grid">
+<figure>
+<a href="architecture.png" aria-label="Ouvrir Architecture microservices"><img loading="lazy" src="architecture.png" alt="Architecture microservices"></a>
+<figcaption>Architecture microservices · <a href="architecture.drawio" style="display:inline;padding:0">Fichier draw.io modifiable</a></figcaption>
+</figure>
+<figure>
+<a href="uml/global-use-cases.png" aria-label="Ouvrir Cas d’utilisation global"><img loading="lazy" src="uml/global-use-cases.png" alt="Cas d’utilisation global"></a>
+<figcaption>Cas d’utilisation global</figcaption>
+</figure>
+</div>
+</section>
+<section id="section-1"><h2>Processus BPMN</h2>
+<div class="grid">
+<figure>
+<a href="bpmn/import.png" aria-label="Ouvrir Importer une image"><img loading="lazy" src="bpmn/import.png" alt="Importer une image"></a>
+<figcaption>Importer une image</figcaption>
+</figure>
+<figure>
+<a href="bpmn/restoration.png" aria-label="Ouvrir Restaurer une image"><img loading="lazy" src="bpmn/restoration.png" alt="Restaurer une image"></a>
+<figcaption>Restaurer une image</figcaption>
+</figure>
+<figure>
+<a href="bpmn/comparison.png" aria-label="Ouvrir Comparer des restaurations"><img loading="lazy" src="bpmn/comparison.png" alt="Comparer des restaurations"></a>
+<figcaption>Comparer des restaurations</figcaption>
+</figure>
+</div>
+</section>
+<section id="section-2"><h2>api-gateway</h2>
+<div class="grid">
+<figure>
+<a href="uml/gateway-use-cases.png" aria-label="Ouvrir Cas d’utilisation"><img loading="lazy" src="uml/gateway-use-cases.png" alt="Cas d’utilisation"></a>
+<figcaption>Cas d’utilisation</figcaption>
+</figure>
+<figure>
+<a href="uml/gateway-classes.png" aria-label="Ouvrir Classes"><img loading="lazy" src="uml/gateway-classes.png" alt="Classes"></a>
+<figcaption>Classes</figcaption>
+</figure>
+<figure>
+<a href="uml/gateway-sequence.png" aria-label="Ouvrir Séquence"><img loading="lazy" src="uml/gateway-sequence.png" alt="Séquence"></a>
+<figcaption>Séquence</figcaption>
+</figure>
+<figure>
+<a href="uml/gateway-components.png" aria-label="Ouvrir Architecture interne"><img loading="lazy" src="uml/gateway-components.png" alt="Architecture interne"></a>
+<figcaption>Architecture interne</figcaption>
+</figure>
+</div>
+</section>
+<section id="section-3"><h2>image-service</h2>
+<div class="grid">
+<figure>
+<a href="uml/image-use-cases.png" aria-label="Ouvrir Cas d’utilisation"><img loading="lazy" src="uml/image-use-cases.png" alt="Cas d’utilisation"></a>
+<figcaption>Cas d’utilisation</figcaption>
+</figure>
+<figure>
+<a href="uml/image-classes.png" aria-label="Ouvrir Classes"><img loading="lazy" src="uml/image-classes.png" alt="Classes"></a>
+<figcaption>Classes</figcaption>
+</figure>
+<figure>
+<a href="uml/image-sequence.png" aria-label="Ouvrir Séquence"><img loading="lazy" src="uml/image-sequence.png" alt="Séquence"></a>
+<figcaption>Séquence</figcaption>
+</figure>
+<figure>
+<a href="uml/image-components.png" aria-label="Ouvrir Architecture interne"><img loading="lazy" src="uml/image-components.png" alt="Architecture interne"></a>
+<figcaption>Architecture interne</figcaption>
+</figure>
+</div>
+</section>
+<section id="section-4"><h2>restoration-service</h2>
+<div class="grid">
+<figure>
+<a href="uml/restoration-use-cases.png" aria-label="Ouvrir Cas d’utilisation"><img loading="lazy" src="uml/restoration-use-cases.png" alt="Cas d’utilisation"></a>
+<figcaption>Cas d’utilisation</figcaption>
+</figure>
+<figure>
+<a href="uml/restoration-classes.png" aria-label="Ouvrir Classes"><img loading="lazy" src="uml/restoration-classes.png" alt="Classes"></a>
+<figcaption>Classes</figcaption>
+</figure>
+<figure>
+<a href="uml/restoration-sequence.png" aria-label="Ouvrir Séquence"><img loading="lazy" src="uml/restoration-sequence.png" alt="Séquence"></a>
+<figcaption>Séquence</figcaption>
+</figure>
+<figure>
+<a href="uml/restoration-components.png" aria-label="Ouvrir Architecture interne"><img loading="lazy" src="uml/restoration-components.png" alt="Architecture interne"></a>
+<figcaption>Architecture interne</figcaption>
+</figure>
+</div>
+</section>
+<section id="section-5"><h2>comparison-service</h2>
+<div class="grid">
+<figure>
+<a href="uml/comparison-use-cases.png" aria-label="Ouvrir Cas d’utilisation"><img loading="lazy" src="uml/comparison-use-cases.png" alt="Cas d’utilisation"></a>
+<figcaption>Cas d’utilisation</figcaption>
+</figure>
+<figure>
+<a href="uml/comparison-classes.png" aria-label="Ouvrir Classes"><img loading="lazy" src="uml/comparison-classes.png" alt="Classes"></a>
+<figcaption>Classes</figcaption>
+</figure>
+<figure>
+<a href="uml/comparison-sequence.png" aria-label="Ouvrir Séquence"><img loading="lazy" src="uml/comparison-sequence.png" alt="Séquence"></a>
+<figcaption>Séquence</figcaption>
+</figure>
+<figure>
+<a href="uml/comparison-components.png" aria-label="Ouvrir Architecture interne"><img loading="lazy" src="uml/comparison-components.png" alt="Architecture interne"></a>
+<figcaption>Architecture interne</figcaption>
+</figure>
+</div>
+</section>
+<section id="section-6"><h2>ai-inference</h2>
+<div class="grid">
+<figure>
+<a href="uml/inference-use-cases.png" aria-label="Ouvrir Cas d’utilisation"><img loading="lazy" src="uml/inference-use-cases.png" alt="Cas d’utilisation"></a>
+<figcaption>Cas d’utilisation</figcaption>
+</figure>
+<figure>
+<a href="uml/inference-classes.png" aria-label="Ouvrir Classes"><img loading="lazy" src="uml/inference-classes.png" alt="Classes"></a>
+<figcaption>Classes</figcaption>
+</figure>
+<figure>
+<a href="uml/inference-sequence.png" aria-label="Ouvrir Séquence"><img loading="lazy" src="uml/inference-sequence.png" alt="Séquence"></a>
+<figcaption>Séquence</figcaption>
+</figure>
+<figure>
+<a href="uml/inference-components.png" aria-label="Ouvrir Architecture interne"><img loading="lazy" src="uml/inference-components.png" alt="Architecture interne"></a>
+<figcaption>Architecture interne</figcaption>
+</figure>
+</div>
+</section>
+</main>
+<footer><a href="../../docs/sprints/README.md">Index des livrables et fichiers sources</a></footer>
+</body>
+</html>

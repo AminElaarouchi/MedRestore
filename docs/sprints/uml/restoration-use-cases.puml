@@ -1,0 +1,23 @@
+@startuml
+skinparam shadowing false
+title restoration-service · Cas d'utilisation
+left to right direction
+actor "Utilisateur" as A0
+actor "Comparaison" as A1
+actor "Image" as A2
+actor "Worker restauration" as A3
+rectangle "restoration-service" {
+  usecase "Choisir un modèle disponible" as UC1
+  usecase "Demander une restauration" as UC2
+  usecase "Consulter état et historique" as UC3
+  usecase "Lire une prédiction du propriétaire" as UC4
+  usecase "Vérifier les références d'image" as UC5
+  usecase "Traiter une restauration acceptée" as UC6
+}
+A0 --> UC1
+A0 --> UC2
+A0 --> UC3
+A1 --> UC4
+A2 --> UC5
+A3 --> UC6
+@enduml

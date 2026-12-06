@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_import" targetNamespace="urn:medrestore:bpmn">
+  <bpmn:collaboration id="Collaboration_import">
+    <bpmn:participant id="Pool_import" name="Importer une image" processRef="Process_import"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process_import" name="Importer une image" isExecutable="false">
+    <bpmn:laneSet id="Lanes_import">
+      <bpmn:lane id="Lane_0" name="Utilisateur">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Show</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1" name="API Gateway">
+        <bpmn:flowNodeRef>Auth</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_2" name="image-service">
+        <bpmn:flowNodeRef>Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Decision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Save</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Début">
+      <bpmn:outgoing>Flow_Start_Send</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Send" name="Sélectionner et déposer le fichier">
+      <bpmn:incoming>Flow_Start_Send</bpmn:incoming>
+      <bpmn:outgoing>Flow_Send_Auth</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Auth" name="Vérifier le jeton et transmettre le multipart">
+      <bpmn:incoming>Flow_Send_Auth</bpmn:incoming>
+      <bpmn:outgoing>Flow_Auth_Valid</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Valid" name="Valider, vérifier la clé et préparer le PNG">
+      <bpmn:incoming>Flow_Auth_Valid</bpmn:incoming>
+      <bpmn:outgoing>Flow_Valid_Decision</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Decision" name="Demande valide ?" gatewayDirection="Diverging">
+      <bpmn:incoming>Flow_Valid_Decision</bpmn:incoming>
+      <bpmn:outgoing>Flow_Decision_Reject</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Decision_Save</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Reject" name="Rejet 4xx">
+      <bpmn:incoming>Flow_Decision_Reject</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Save" name="Enregistrer le PNG et ses métadonnées">
+      <bpmn:incoming>Flow_Decision_Save</bpmn:incoming>
+      <bpmn:outgoing>Flow_Save_Show</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Show" name="Recevoir l'identifiant et afficher l'image">
+      <bpmn:incoming>Flow_Save_Show</bpmn:incoming>
+      <bpmn:outgoing>Flow_Show_Done</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Done" name="Image disponible">
+      <bpmn:incoming>Flow_Show_Done</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_Send" sourceRef="Start" targetRef="Send"/>
+    <bpmn:sequenceFlow id="Flow_Send_Auth" sourceRef="Send" targetRef="Auth"/>
+    <bpmn:sequenceFlow id="Flow_Auth_Valid" sourceRef="Auth" targetRef="Valid"/>
+    <bpmn:sequenceFlow id="Flow_Valid_Decision" sourceRef="Valid" targetRef="Decision"/>
+    <bpmn:sequenceFlow id="Flow_Decision_Reject" sourceRef="Decision" targetRef="Reject" name="Non"/>
+    <bpmn:sequenceFlow id="Flow_Decision_Save" sourceRef="Decision" targetRef="Save" name="Oui"/>
+    <bpmn:sequenceFlow id="Flow_Save_Show" sourceRef="Save" targetRef="Show"/>
+    <bpmn:sequenceFlow id="Flow_Show_Done" sourceRef="Show" targetRef="Done"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_import">
+    <bpmndi:BPMNPlane id="Plane_import" bpmnElement="Collaboration_import">
+      <bpmndi:BPMNShape id="Pool_import_di" bpmnElement="Pool_import" isHorizontal="true"><dc:Bounds x="45" y="65" width="90" height="450"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0_di" bpmnElement="Lane_0" isHorizontal="true"><dc:Bounds x="75" y="65" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1_di" bpmnElement="Lane_1" isHorizontal="true"><dc:Bounds x="75" y="215" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_2_di" bpmnElement="Lane_2" isHorizontal="true"><dc:Bounds x="75" y="365" width="60" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start"><dc:Bounds x="122" y="96" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="88" y="135" width="104" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Send_di" bpmnElement="Send"><dc:Bounds x="170" y="83" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Auth_di" bpmnElement="Auth"><dc:Bounds x="360" y="233" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Valid_di" bpmnElement="Valid"><dc:Bounds x="550" y="383" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Decision_di" bpmnElement="Decision" isMarkerVisible="true"><dc:Bounds x="785" y="389" width="50" height="50"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="751" y="442" width="118" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Reject_di" bpmnElement="Reject"><dc:Bounds x="792" y="460" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="758" y="499" width="104" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Save_di" bpmnElement="Save"><dc:Bounds x="920" y="383" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Show_di" bpmnElement="Show"><dc:Bounds x="1110" y="83" width="140" height="62"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done"><dc:Bounds x="1332" y="96" width="36" height="36"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="1298" y="135" width="104" height="18"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_Send_di" bpmnElement="Flow_Start_Send">
+        <di:waypoint x="158" y="114"/>
+        <di:waypoint x="170" y="114"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Send_Auth_di" bpmnElement="Flow_Send_Auth">
+        <di:waypoint x="310" y="114"/>
+        <di:waypoint x="335" y="114"/>
+        <di:waypoint x="335" y="264"/>
+        <di:waypoint x="360" y="264"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Auth_Valid_di" bpmnElement="Flow_Auth_Valid">
+        <di:waypoint x="500" y="264"/>
+        <di:waypoint x="525" y="264"/>
+        <di:waypoint x="525" y="414"/>
+        <di:waypoint x="550" y="414"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Valid_Decision_di" bpmnElement="Flow_Valid_Decision">
+        <di:waypoint x="690" y="414"/>
+        <di:waypoint x="785" y="414"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decision_Reject_di" bpmnElement="Flow_Decision_Reject">
+        <di:waypoint x="810" y="439"/>
+        <di:waypoint x="810" y="460"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="815" y="444" width="30" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Decision_Save_di" bpmnElement="Flow_Decision_Save">
+        <di:waypoint x="835" y="414"/>
+        <di:waypoint x="920" y="414"/>
+        <bpmndi:BPMNLabel><dc:Bounds x="837" y="395" width="34" height="14"/></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Save_Show_di" bpmnElement="Flow_Save_Show">
+        <di:waypoint x="1060" y="414"/>
+        <di:waypoint x="1085" y="414"/>
+        <di:waypoint x="1085" y="114"/>
+        <di:waypoint x="1110" y="114"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Show_Done_di" bpmnElement="Flow_Show_Done">
+        <di:waypoint x="1250" y="114"/>
+        <di:waypoint x="1332" y="114"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

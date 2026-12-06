@@ -1,0 +1,18 @@
+@startuml
+skinparam shadowing false
+title ai-inference · Cas d'utilisation
+left to right direction
+actor "Restauration" as A0
+actor "Comparaison" as A1
+actor "Exploitant" as A2
+rectangle "ai-inference" {
+  usecase "Lister les modèles disponibles" as UC1
+  usecase "Exécuter une inférence versionnée" as UC2
+  usecase "Calculer métriques et cartes" as UC3
+  usecase "Vérifier la santé et charger les bundles approuvés" as UC4
+}
+A0 --> UC1
+A0 --> UC2
+A1 --> UC3
+A2 --> UC4
+@enduml

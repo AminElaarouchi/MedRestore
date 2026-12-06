@@ -1,0 +1,18 @@
+@startuml
+skinparam shadowing false
+title API Gateway · Cas d'utilisation
+left to right direction
+actor "Utilisateur" as A0
+actor "Fournisseur OIDC" as A1
+actor "Exploitant" as A2
+rectangle "API Gateway" {
+  usecase "Accéder aux opérations publiques" as UC1
+  usecase "S'authentifier via Bearer" as UC2
+  usecase "Publier les clés de validation" as UC3
+  usecase "Consulter la santé du point d'entrée" as UC4
+}
+A0 --> UC1
+A0 --> UC2
+A1 --> UC3
+A2 --> UC4
+@enduml

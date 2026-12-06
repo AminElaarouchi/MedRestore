@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+title ai-inference · Séquence
+actor Exploitant as E
+participant Restauration as R
+participant Comparaison as C
+participant FastAPI as F
+participant "ModelRegistry" as M
+participant "Moteurs numériques" as N
+E -> F: Démarrer avec bundles approuvés
+F -> M: Charger et vérifier manifeste/hash
+E -> F: GET /health/ready
+F --> E: 200 UP ou 503 DOWN
+R -> F: GET /internal/v1/models
+F -> M: Lister les entrées disponibles
+F --> R: ModelList
+R -> F: POST /internal/v1/infer
+F -> M: Vérifier version, hash et disponibilité
+alt Bundle prêt et slot libre
+  F -> N: Prétraiter et restaurer
+  N --> F: PNG canonique, PNG restauré et temps
+  F --> R: 200 InferResult
+else Requête incompatible, occupé ou indisponible
+  F --> R: 422 / 429 / 503
+end
+C -> F: POST /internal/v1/metrics
+F -> N: Vérifier les PNG et calculer cartes et mesures
+N --> F: Résultats numériques
+F --> C: 200 MetricsResult
+@enduml

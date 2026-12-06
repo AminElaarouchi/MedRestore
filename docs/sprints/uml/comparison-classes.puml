@@ -1,0 +1,146 @@
+@startuml
+skinparam shadowing false
+title comparison-service · Classes (conception cible)
+
+class ComparisonController {
+  + create(request: ComparisonRequest, key: UUID): ObservationDto
+  + get(observationId: UUID): ObservationDto
+  + list(limit: int, cursor: String): ObservationPage
+}
+
+class ComparisonRequest {
+  - restorationIds: List<UUID> [1..2]
+  - referenceImageId: UUID [0..1]
+  - alignmentAsserted: boolean
+}
+
+class ComparisonService {
+  + enqueue(ownerId: UUID, request: ComparisonRequest, key: UUID): ObservationDto
+  + requireCompatible(jobs: List<PredictionDto>, request: ComparisonRequest): void
+  + references(ownerId: UUID, imageId: UUID): boolean
+}
+
+class ObservationRepository {
+  + findOwned(ownerId: UUID, id: UUID): Observation [0..1]
+  + claim(id: UUID, leaseUntil: Instant): boolean
+  + saveIfLeaseMatches(observation: Observation, lease: Instant): boolean
+}
+
+class ObservationMapper {
+  + toDto(observation: Observation): ObservationDto
+}
+
+class ObservationDto {
+  - observationId: UUID
+  - status: JobStatus
+  - metricsStatus: MetricsStatus
+  - inputImageId: UUID
+  - canonicalInputImageId: UUID
+  - referenceImageId: UUID [0..1]
+  - canonicalReferenceImageId: UUID [0..1]
+  - noisyMetrics: Metric [0..1]
+  - noisyErrorMapImageId: UUID [0..1]
+  - metricConfig: MetricConfig
+  - items: List<ObservationItemDto> [1..2]
+  - createdAt: Instant
+  - completedAt: Instant [0..1]
+  - failure: Failure [0..1]
+}
+
+class Observation {
+  - observationId: UUID
+  - ownerId: UUID
+  - inputImageId: UUID
+  - canonicalInputImageId: UUID
+  - referenceImageId: UUID [0..1]
+  - canonicalReferenceImageId: UUID [0..1]
+  - noisyErrorMapImageId: UUID [0..1]
+  - alignmentAsserted: boolean
+  - status: JobStatus
+  - metricsStatus: MetricsStatus
+  - metricConfig: MetricConfig
+  - createdAt: Instant
+  - startedAt: Instant [0..1]
+  - completedAt: Instant [0..1]
+  - deadlineAt: Instant
+  - leaseUntil: Instant [0..1]
+  - failure: Failure [0..1]
+  + succeedWithoutReference(): void
+  + succeedWithMetrics(result: MetricsResult): void
+  + fail(failure: Failure): void
+}
+
+class ObservationItem {
+  - position: short
+  - restorationId: UUID
+  - modelId: String
+  - modelVersion: String
+  - restoredImageId: UUID
+  - inferenceMs: double
+  - errorMapImageId: UUID [0..1]
+}
+
+class Metric {
+  - mse: double
+  - psnrDb: Double [0..1]
+  - psnrInfinite: boolean
+  - ssim: double
+}
+
+class ComparisonWorker {
+  + process(event: OutboxEvent): void
+}
+
+class PredictionClient {
+  + findOwned(ownerId: UUID, restorationId: UUID): PredictionDto
+}
+
+class ImageClient {
+  + findOwned(ownerId: UUID, imageId: UUID): ImageDto
+  + readPng(ownerId: UUID, imageId: UUID): byte[]
+  + storeDerived(ownerId: UUID, request: DerivedRequest): UUID
+}
+
+class MetricsClient {
+  + calculate(request: MetricsRequest): MetricsResult
+}
+
+class OutboxEvent {
+  - eventId: UUID
+  - jobId: UUID
+  - eventType: String
+  - payload: JsonObject
+  - createdAt: Instant
+  - attempts: int
+  - publishedAt: Instant [0..1]
+  - nextAttemptAt: Instant
+}
+
+class RequestIdempotency {
+  - ownerId: UUID
+  - operation: String
+  - key: UUID
+  - requestHash: String
+  - resourceId: UUID
+  - expiresAt: Instant
+}
+
+ComparisonController --> ComparisonService
+ComparisonController ..> ComparisonRequest
+ComparisonService --> ObservationMapper
+ComparisonService --> ObservationRepository
+ComparisonService --> PredictionClient
+ComparisonService --> ImageClient
+ComparisonService ..> RequestIdempotency
+ComparisonWorker --> ObservationRepository
+ComparisonWorker --> ImageClient
+ComparisonWorker --> MetricsClient
+ComparisonWorker ..> OutboxEvent
+ObservationMapper ..> ObservationDto
+ObservationRepository ..> Observation
+Observation "1" *-- "1..2" ObservationItem
+Observation "1" *-- "0..1" Metric : image bruitée
+ObservationItem "1" *-- "0..1" Metric : restauration
+Observation "1" *-- "1" OutboxEvent
+Observation "1" <-- "0..*" RequestIdempotency
+@enduml

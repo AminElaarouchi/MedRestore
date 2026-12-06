@@ -1,0 +1,128 @@
+@startuml
+skinparam shadowing false
+title restoration-service · Classes (conception cible)
+
+class PredictionController {
+  + create(request: PredictionRequest, key: UUID): PredictionDto
+  + get(restorationId: UUID): PredictionDto
+  + list(limit: int, cursor: String): PredictionPage
+  + listModels(): ModelList
+}
+
+class PredictionRequest {
+  - imageId: UUID
+  - modelId: String
+  - modelVersion: String
+}
+
+class PredictionService {
+  + enqueue(ownerId: UUID, request: PredictionRequest, key: UUID): PredictionDto
+  + findOwned(ownerId: UUID, id: UUID): PredictionDto
+  + references(ownerId: UUID, imageId: UUID): boolean
+}
+
+class PredictionRepository {
+  + findOwned(ownerId: UUID, id: UUID): Prediction [0..1]
+  + claim(id: UUID, leaseUntil: Instant): boolean
+  + saveIfLeaseMatches(prediction: Prediction, lease: Instant): boolean
+}
+
+class PredictionMapper {
+  + toDto(prediction: Prediction): PredictionDto
+}
+
+class PredictionDto {
+  - restorationId: UUID
+  - imageId: UUID
+  - modelId: String
+  - modelVersion: String
+  - checkpointSha256: String
+  - preprocessingVersion: String
+  - status: JobStatus
+  - canonicalInputImageId: UUID [0..1]
+  - restoredImageId: UUID [0..1]
+  - inferenceMs: double [0..1]
+  - processingMs: double [0..1]
+  - createdAt: Instant
+  - startedAt: Instant [0..1]
+  - completedAt: Instant [0..1]
+  - failure: Failure [0..1]
+}
+
+class Prediction {
+  - restorationId: UUID
+  - ownerId: UUID
+  - imageId: UUID
+  - modelId: String
+  - modelVersion: String
+  - checkpointSha256: String
+  - preprocessingVersion: String
+  - canonicalInputImageId: UUID [0..1]
+  - canonicalInputSha256: String [0..1]
+  - restoredImageId: UUID [0..1]
+  - inferenceMs: double [0..1]
+  - processingMs: double [0..1]
+  - createdAt: Instant
+  - startedAt: Instant [0..1]
+  - completedAt: Instant [0..1]
+  - deadlineAt: Instant
+  - leaseUntil: Instant [0..1]
+  - status: JobStatus
+  - failure: Failure [0..1]
+  + start(leaseUntil: Instant): void
+  + succeed(result: InferResult, inputId: UUID, outputId: UUID): void
+  + fail(failure: Failure): void
+}
+
+class RestorationWorker {
+  + process(event: OutboxEvent): void
+}
+
+class ImageClient {
+  + findOwned(ownerId: UUID, imageId: UUID): ImageDto
+  + readPng(ownerId: UUID, imageId: UUID): byte[]
+  + storeDerived(ownerId: UUID, request: DerivedRequest): UUID
+}
+
+class InferenceClient {
+  + listModels(): ModelList
+  + infer(request: InferRequest): InferResult
+}
+
+class OutboxEvent {
+  - eventId: UUID
+  - jobId: UUID
+  - eventType: String
+  - payload: JsonObject
+  - createdAt: Instant
+  - attempts: int
+  - nextAttemptAt: Instant
+  - publishedAt: Instant [0..1]
+  + markPublished(at: Instant): void
+}
+
+class RequestIdempotency {
+  - ownerId: UUID
+  - operation: String
+  - key: UUID
+  - requestHash: String
+  - resourceId: UUID
+  - expiresAt: Instant
+}
+
+PredictionController --> PredictionService
+PredictionController ..> PredictionRequest
+PredictionService --> PredictionRepository
+PredictionService --> PredictionMapper
+PredictionService --> ImageClient
+PredictionService --> InferenceClient
+PredictionService ..> RequestIdempotency
+PredictionMapper ..> PredictionDto
+RestorationWorker --> PredictionRepository
+RestorationWorker --> ImageClient
+RestorationWorker --> InferenceClient
+RestorationWorker ..> OutboxEvent
+PredictionRepository ..> Prediction
+Prediction "1" *-- "1" OutboxEvent
+Prediction "1" <-- "0..*" RequestIdempotency
+@enduml

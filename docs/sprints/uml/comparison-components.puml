@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+title comparison-service · Architecture interne
+[ComparisonController] --> [ComparisonService]
+[ComparisonController] ..> [ComparisonRequest / ObservationDto]
+[ComparisonService] --> [ObservationMapper]
+[ComparisonService] --> [ObservationRepository / OutboxRepository]
+[ObservationRepository / OutboxRepository] --> [Entités JPA]
+[Entités JPA] --> [PostgreSQL comparison_db]
+[OutboxPublisher] --> [ObservationRepository / OutboxRepository]
+[OutboxPublisher] --> [RabbitMQ]
+[RabbitMQ] --> [ComparisonWorker]
+[ComparisonWorker] --> [ObservationRepository / OutboxRepository]
+[ComparisonService] --> [Clients Restauration et Image]
+[ComparisonWorker] --> [Clients Image et IA]
+@enduml

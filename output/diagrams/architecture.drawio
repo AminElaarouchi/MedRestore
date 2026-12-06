@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="medrestore" name="Architecture MedRestore">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="978" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="border" value="" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#E0E6EB;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="14" y="14" width="1022" height="950" as="geometry" />
+        </mxCell>
+        <mxCell id="name" value="MedRestore Smart" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=28;fontStyle=1;fontColor=#182534;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="22" width="650" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Architecture cible des microservices" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Segoe UI;fontSize=17;fontStyle=0;fontColor=#46566A;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="200" y="56" width="650" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="transport" value="HTTPS · Bearer" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=13;fontStyle=0;fontColor=#46566A;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="537" y="166" width="128" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;Application Web / Mobile&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;Interface utilisateur&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#EEF1F5;strokeColor=#77899E;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="335" y="96" width="380" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;API Gateway&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;Spring Cloud Gateway&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#E1EBFE;strokeColor=#3E72D9;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="335" y="199" width="380" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="image" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;image-service&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;Spring Boot · REST / JPA&lt;br&gt;Import, validation et stockage&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#E3F4E9;strokeColor=#3C9A68;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="50" y="345" width="278" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="restoration" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;restoration-service&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;Spring Boot · REST / JPA&lt;br&gt;Orchestration de la restauration&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#E3F4E9;strokeColor=#3C9A68;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="386" y="345" width="278" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="comparison" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;comparison-service&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;Spring Boot · REST / JPA&lt;br&gt;Comparaison et historique&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#E3F4E9;strokeColor=#3C9A68;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="722" y="345" width="278" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="image_db" value="&lt;span style=&quot;font-size:16px;font-weight:700&quot;&gt;image_db&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#46566A&quot;&gt;PostgreSQL&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#EBEFF3;strokeColor=#7D8FA2;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=13;" vertex="1" parent="1">
+          <mxGeometry x="109" y="506" width="160" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="restoration_db" value="&lt;span style=&quot;font-size:16px;font-weight:700&quot;&gt;restoration_db&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#46566A&quot;&gt;PostgreSQL&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#EBEFF3;strokeColor=#7D8FA2;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=13;" vertex="1" parent="1">
+          <mxGeometry x="445" y="506" width="160" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="comparison_db" value="&lt;span style=&quot;font-size:16px;font-weight:700&quot;&gt;comparison_db&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#46566A&quot;&gt;PostgreSQL&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#EBEFF3;strokeColor=#7D8FA2;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=13;" vertex="1" parent="1">
+          <mxGeometry x="781" y="506" width="160" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="png" value="&lt;span style=&quot;font-size:15px;font-weight:700&quot;&gt;Volume PNG privé&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#EEF1F5;strokeColor=#77899E;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="87" y="597" width="204" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;RabbitMQ&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;Files de restauration et de comparaison&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#FFF1DC;strokeColor=#CF801F;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="372" y="645" width="298" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="&lt;span style=&quot;font-size:20px;font-weight:700&quot;&gt;ai-inference&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#46566A&quot;&gt;FastAPI · PyTorch · DnCNN et U-Net&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F0EAFA;strokeColor=#8260B6;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="722" y="645" width="278" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="bundles" value="&lt;span style=&quot;font-size:15px;font-weight:700&quot;&gt;Bundles en lecture seule&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#EEF1F5;strokeColor=#77899E;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;" vertex="1" parent="1">
+          <mxGeometry x="747" y="747" width="228" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" value="&lt;span style=&quot;font-size:15px;font-weight:400&quot;&gt;Découverte · DNS Compose&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#7F8DA0;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;dashed=1;dashPattern=5 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="818" width="292" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="&lt;span style=&quot;font-size:15px;font-weight:400&quot;&gt;Configuration · Env / secrets&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#7F8DA0;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;dashed=1;dashPattern=5 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="379" y="818" width="292" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" value="&lt;span style=&quot;font-size:15px;font-weight:400&quot;&gt;Sécurité · OIDC / JWT&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#7F8DA0;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;dashed=1;dashPattern=5 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="708" y="818" width="292" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="monitoring" value="&lt;span style=&quot;font-size:15px;font-weight:400&quot;&gt;Monitoring · Prometheus&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#7F8DA0;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;dashed=1;dashPattern=5 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="872" width="292" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="tracing" value="&lt;span style=&quot;font-size:15px;font-weight:400&quot;&gt;Traçage · OpenTelemetry&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#7F8DA0;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;dashed=1;dashPattern=5 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="379" y="872" width="292" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="compose" value="&lt;span style=&quot;font-size:15px;font-weight:400&quot;&gt;Déploiement · Docker Compose&lt;/span&gt;" style="whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#7F8DA0;strokeWidth=2;fontFamily=Segoe UI;fontColor=#182534;align=center;verticalAlign=middle;rounded=1;arcSize=15;dashed=1;dashPattern=5 4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="708" y="872" width="292" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="edge0" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#5B6E86;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1" source="web" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#5B6E86;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1" source="gateway" target="image">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="308" />
+              <mxPoint x="189" y="308" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge2" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#5B6E86;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1" source="gateway" target="restoration">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#5B6E86;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=block;endFill=1;" edge="1" parent="1" source="gateway" target="comparison">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="525" y="308" />
+              <mxPoint x="861" y="308" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#697B90;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=none;endFill=1;" edge="1" parent="1" source="image" target="image_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#697B90;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=none;endFill=1;" edge="1" parent="1" source="restoration" target="restoration_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#697B90;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=none;endFill=1;" edge="1" parent="1" source="comparison" target="comparison_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#697B90;strokeWidth=2;exitX=0.06835;exitY=1.00000;entryX=0.00000;entryY=0.48837;startArrow=none;endArrow=none;endFill=1;" edge="1" parent="1" source="image" target="png">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="69" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge8" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#BB7118;strokeWidth=2;exitX=0.11871;exitY=1.00000;entryX=0.15772;entryY=0.00000;startArrow=block;endArrow=block;endFill=1;dashed=1;dashPattern=7 6;" edge="1" parent="1" source="restoration" target="broker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#BB7118;strokeWidth=2;exitX=0.08273;exitY=1.00000;entryX=0.91611;entryY=0.00000;startArrow=block;endArrow=block;endFill=1;dashed=1;dashPattern=7 6;" edge="1" parent="1" source="comparison" target="broker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="745" y="601" />
+              <mxPoint x="645" y="601" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge10" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#7955A6;strokeWidth=2;exitX=0.89209;exitY=1.00000;entryX=0.19065;entryY=0.00000;startArrow=none;endArrow=block;endFill=1;jumpStyle=gap;jumpSize=7;" edge="1" parent="1" source="restoration" target="ai">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="634" y="623" />
+              <mxPoint x="775" y="623" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge11" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#7955A6;strokeWidth=2;exitX=0.92446;exitY=1.00000;entryX=0.92446;entryY=0.00000;startArrow=none;endArrow=block;endFill=1;jumpStyle=gap;jumpSize=7;" edge="1" parent="1" source="comparison" target="ai">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#697B90;strokeWidth=2;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;startArrow=none;endArrow=none;endFill=1;" edge="1" parent="1" source="ai" target="bundles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-line-0" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#5B6E86;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="216" y="941" as="sourcePoint" />
+            <mxPoint x="249" y="941" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-0" value="REST / HTTPS" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=13;fontStyle=0;fontColor=#46566A;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="254" y="930" width="175" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-line-1" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#BB7118;dashed=1;dashPattern=7 6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="941" as="sourcePoint" />
+            <mxPoint x="473" y="941" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-1" value="AMQP asynchrone" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=13;fontStyle=0;fontColor=#46566A;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="478" y="930" width="175" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-line-2" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#7955A6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="697" y="941" as="sourcePoint" />
+            <mxPoint x="730" y="941" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-2" value="REST IA" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Segoe UI;fontSize=13;fontStyle=0;fontColor=#46566A;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="735" y="930" width="175" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

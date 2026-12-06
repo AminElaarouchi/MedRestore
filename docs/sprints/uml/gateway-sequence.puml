@@ -1,0 +1,17 @@
+@startuml
+skinparam shadowing false
+title API Gateway · Séquence
+actor Utilisateur as U
+participant "API Gateway" as G
+participant "OIDC / JWKS" as O
+participant "Service propriétaire" as S
+U -> G: Requête /api/* + Bearer
+G -> O: Récupérer les clés si nécessaire
+alt Jeton invalide
+  G --> U: 401 Problem
+else Jeton valide et route connue
+  G -> S: Appel REST + Bearer + corrélation
+  S --> G: Réponse métier ou Problem
+  G --> U: Réponse + corrélation
+end
+@enduml
