@@ -1,0 +1,160 @@
+name: medrestore
+
+x-jwt: &jwt
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://localhost:4730/auth/realms/medrestore
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/auth/realms/medrestore/protocol/openid-connect/certs
+  SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUDIENCES: medrestore-api
+
+x-services: &services
+  <<: *jwt
+  SERVER_ADDRESS: 0.0.0.0
+  IMAGE_SERVICE_URL: http://image-service:8081
+  RESTORATION_SERVICE_URL: http://restoration-service:8082
+  COMPARISON_SERVICE_URL: http://comparison-service:8083
+  AI_SERVICE_URL: http://inference:8000
+  IMAGE_SERVICE_TOKEN: ${IMAGE_SERVICE_TOKEN:-local-image-service}
+  RESTORATION_SERVICE_TOKEN: ${RESTORATION_SERVICE_TOKEN:-local-restoration-service}
+  COMPARISON_SERVICE_TOKEN: ${COMPARISON_SERVICE_TOKEN:-local-comparison-service}
+  HISTORY_CURSOR_KEY: ${HISTORY_CURSOR_KEY:-local-demo-history-cursor-key}
+  RABBITMQ_HOST: rabbitmq
+  RABBITMQ_USER: medrestore
+  RABBITMQ_PASSWORD: rabbit-local-dev
+
+x-job-dependencies: &job-dependencies
+  postgres:
+    condition: service_healthy
+  rabbitmq:
+    condition: service_healthy
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:4730:80"
+    depends_on:
+      - api-gateway
+      - keycloak
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        SERVICE: api-gateway
+    environment:
+      <<: *jwt
+      SERVER_ADDRESS: 0.0.0.0
+      IMAGE_SERVICE_URL: http://image-service:8081
+      RESTORATION_SERVICE_URL: http://restoration-service:8082
+      COMPARISON_SERVICE_URL: http://comparison-service:8083
+    depends_on:
+      - image-service
+      - restoration-service
+      - comparison-service
+
+  image-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        SERVICE: image-service
+    environment:
+      <<: *services
+      DATABASE_URL: jdbc:postgresql://postgres:5432/image_db
+      DATABASE_USER: med_image
+      DATABASE_PASSWORD: image-local-dev
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  restoration-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        SERVICE: restoration-service
+    environment:
+      <<: *services
+      DATABASE_URL: jdbc:postgresql://postgres:5432/restoration_db
+      DATABASE_USER: med_restore
+      DATABASE_PASSWORD: restore-local-dev
+    depends_on: *job-dependencies
+
+  comparison-service:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        SERVICE: comparison-service
+    environment:
+      <<: *services
+      DATABASE_URL: jdbc:postgresql://postgres:5432/comparison_db
+      DATABASE_USER: med_compare
+      DATABASE_PASSWORD: compare-local-dev
+    depends_on: *job-dependencies
+
+  inference:
+    build:
+      context: .
+      dockerfile: ai/serving/Dockerfile
+      args:
+        INSTALL_TORCH: ${INSTALL_TORCH:-false}
+    environment:
+      FIXTURE_MODE: ${FIXTURE_MODE:-true}
+      MODEL_DIR: /models
+      RESTORATION_TOKEN: ${RESTORATION_SERVICE_TOKEN:-local-restoration-service}
+      COMPARISON_TOKEN: ${COMPARISON_SERVICE_TOKEN:-local-comparison-service}
+    volumes:
+      - ./checkpoints:/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres-local-dev
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/10-medrestore.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4.1-alpine
+    hostname: rabbitmq
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: medrestore
+      RABBITMQ_DEFAULT_PASS: rabbit-local-dev
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  keycloak:
+    build:
+      context: .
+      dockerfile: infrastructure/keycloak/Dockerfile
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: http://localhost:4730/auth
+      KC_PROXY_HEADERS: xforwarded
+    volumes:
+      - identity-data:/opt/keycloak/data
+      - ./infrastructure/keycloak/medrestore-realm.json:/opt/keycloak/data/import/medrestore-realm.json:ro
+
+volumes:
+  postgres-data:
+  rabbit-data:
+  identity-data:

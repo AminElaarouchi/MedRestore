@@ -1,6 +1,10 @@
 # MedRestore Smart
 
-Projet pédagogique de restauration d'images 2D de **MedMNIST** par débruitage supervisé. Le périmètre impose **DnCNN-lite** et **U-Net-lite**, avec évaluation par **PSNR, SSIM et MSE**. Le frontend reste à choisir; **Flutter est exclu**.
+Projet pédagogique de restauration d'images 2D de **MedMNIST** par débruitage supervisé. Le périmètre impose **DnCNN-lite** et **U-Net-lite**, avec évaluation par **PSNR, SSIM et MSE**. Le frontend utilise React.
+
+## Démo locale
+
+Lancer `docker compose up --build -d` puis ouvrir [localhost:4730](http://localhost:4730). La [procédure de démonstration](docs/LOCAL_DEMO.md) présente les identifiants, les modèles de test et le passage aux checkpoints évalués.
 
 ## État initial vérifié le 3 décembre 2026
 
@@ -24,7 +28,7 @@ Le [cadrage détaillé initial](README_MEDRESTORE_SMART.md) reste utile pour les
 3. Récupérer l'image restaurée et comparer une ou deux restaurations sur la même entrée.
 4. Calculer PSNR, SSIM, MSE et cartes d'erreur absolue seulement avec une référence compatible. Sans référence, afficher la comparaison visuelle et la latence, avec métriques explicitement indisponibles.
 
-Les [livrables des sprints 1 et 2](docs/sprints/README.md) détaillent l'architecture et la conception. Le [socle Spring Boot](backend/README.md) regroupe la gateway et les modules `image-service`, `restoration-service` et `comparison-service`. Les traitements métier et le service FastAPI/PyTorch restent à implémenter. Chaque service possède ses données et seul `image-service` lit ou écrit les images.
+Les [livrables des sprints 1 et 2](docs/sprints/README.md) détaillent l'architecture et la conception. Le [socle Spring Boot](backend/README.md) regroupe la gateway et les modules `image-service`, `restoration-service` et `comparison-service`. La démo relie les traitements Spring au service FastAPI et au frontend React. Elle démarre avec des modèles de test déterministes en attendant les poids approuvés. Chaque service possède ses données et seul `image-service` lit ou écrit les images.
 
 L'archive officielle 64×64 est dans `data/` (ignoré par Git), avec un manifeste audité et les exclusions de doublons appliquées. Après les 10 tests du socle, le pilote, les essais de taux et les [neuf entraînements GPU de 100 époques](docs/CAMPAIGN_RESULTS.md), l'[évaluation finale gelée](docs/TEST_RESULTS.md) est terminée : **28 080 lignes test** aux bruits 15/25/50, PNG et hashes conservés, comparaisons appariées et latences mesurées. U-Net obtient les meilleures moyennes des trois métriques à chaque bruit. Les poids restent non approuvés pour le service en attente des bundles documentés et du notebook exécuté.
 

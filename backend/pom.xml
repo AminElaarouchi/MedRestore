@@ -18,6 +18,7 @@
     <spring-cloud.version>2025.0.3</spring-cloud.version>
   </properties>
   <modules>
+    <module>demo-support</module>
     <module>api-gateway</module>
     <module>image-service</module>
     <module>restoration-service</module>

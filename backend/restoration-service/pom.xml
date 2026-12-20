@@ -11,6 +11,11 @@
   <artifactId>restoration-service</artifactId>
   <dependencies>
     <dependency>
+      <groupId>ma.medrestore</groupId>
+      <artifactId>demo-support</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>

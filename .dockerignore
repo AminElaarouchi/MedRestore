@@ -1,0 +1,15 @@
+.git
+**/target
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.venv
+output
+runs
+data
+checkpoints
+**/*.pt
+.env
+.env.*
+secrets

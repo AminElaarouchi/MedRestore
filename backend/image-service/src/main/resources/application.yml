@@ -1,6 +1,18 @@
 spring:
   application:
     name: image-service
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/image_db}
+    username: ${DATABASE_USER:med_image}
+    password: ${DATABASE_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
 
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
@@ -11,7 +23,19 @@ management:
     web:
       exposure:
         include: health
+  health:
+    rabbit:
+      enabled: false
   endpoint:
     health:
       probes:
         enabled: true
+
+demo:
+  image-url: ${IMAGE_SERVICE_URL:http://localhost:8081}
+  restoration-url: ${RESTORATION_SERVICE_URL:http://localhost:8082}
+  comparison-url: ${COMPARISON_SERVICE_URL:http://localhost:8083}
+  ai-url: ${AI_SERVICE_URL:http://localhost:8000}
+  image-token: ${IMAGE_SERVICE_TOKEN:}
+  restoration-token: ${RESTORATION_SERVICE_TOKEN:}
+  comparison-token: ${COMPARISON_SERVICE_TOKEN:}

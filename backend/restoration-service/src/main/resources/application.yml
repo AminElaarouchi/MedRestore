@@ -1,6 +1,26 @@
 spring:
   application:
     name: restoration-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/restoration_db}
+    username: ${DATABASE_USER:med_restore}
+    password: ${DATABASE_PASSWORD:}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:medrestore-jobs.sql
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 1
+        default-requeue-rejected: false
 
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
@@ -15,3 +35,15 @@ management:
     health:
       probes:
         enabled: true
+
+demo:
+  image-url: ${IMAGE_SERVICE_URL:http://localhost:8081}
+  restoration-url: ${RESTORATION_SERVICE_URL:http://localhost:8082}
+  comparison-url: ${COMPARISON_SERVICE_URL:http://localhost:8083}
+  ai-url: ${AI_SERVICE_URL:http://localhost:8000}
+  image-token: ${IMAGE_SERVICE_TOKEN:}
+  restoration-token: ${RESTORATION_SERVICE_TOKEN:}
+  comparison-token: ${COMPARISON_SERVICE_TOKEN:}
+  queue: restoration.requests.v1
+  event: restoration.requested.v1
+  cursor-key: ${HISTORY_CURSOR_KEY}

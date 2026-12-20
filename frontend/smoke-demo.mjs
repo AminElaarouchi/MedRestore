@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined })
+try {
+  const page = await browser.newPage({ baseURL: 'http://localhost:4730' })
+  await page.goto('/')
+  await page.locator('#username').fill('demo')
+  await page.locator('#password').fill('medrestore-demo')
+  await page.locator('#kc-login').click()
+  await page.getByRole('heading', { name: 'Restoration workspace' }).waitFor()
+  await page.getByRole('button', { name: 'Use sample pair' }).click()
+  await page.getByRole('button', { name: 'Run restoration' }).click()
+  await page.getByRole('img', { name: 'DnCNN-lite restored output' }).waitFor({ timeout: 45_000 })
+  await page.getByRole('img', { name: 'U-Net-lite restored output' }).waitFor({ timeout: 45_000 })
+  await page.getByRole('checkbox', { name: 'The reference is aligned with the noisy image.' }).check()
+  await page.getByRole('button', { name: 'Compare results' }).click()
+  await page.getByRole('heading', { name: 'Absolute error maps' }).waitFor({ timeout: 45_000 })
+  assert.equal(await page.getByRole('columnheader', { name: 'PSNR (dB)' }).count(), 1)
+  await page.getByRole('button', { name: 'Remove reference' }).click()
+  await page.getByRole('button', { name: 'Compare results' }).click()
+  await page.getByText('PSNR, SSIM, MSE and error maps require a clean reference.').waitFor({ timeout: 30_000 })
+  await page.reload()
+  await page.getByRole('button', { name: 'History' }).click()
+  await page.getByRole('button', { name: 'DnCNN-lite', exact: false }).first().click()
+  await page.getByRole('img', { name: 'DnCNN-lite restored output' }).waitFor()
+  await page.getByRole('button', { name: 'Compare both models' }).click()
+  await page.getByRole('heading', { name: 'Restoration workspace' }).waitFor()
+  await page.getByRole('button', { name: 'Compare results' }).click()
+  await page.getByText('PSNR, SSIM, MSE and error maps require a clean reference.').waitFor({ timeout: 30_000 })
+  await page.getByRole('button', { name: 'History' }).click()
+  await page.getByRole('button', { name: 'Comparisons', exact: true }).click()
+  await page.getByRole('button', { name: 'DnCNN-lite + U-Net-lite', exact: false }).first().click()
+  await page.getByRole('heading', { name: 'Comparison', exact: true }).waitFor()
+  console.log('PASS: sign in, sample upload, both restorations, both comparison modes, and persisted history')
+} finally {
+  await browser.close()
+}
