@@ -45,6 +45,11 @@ pipeline {
         npm_config_cache        = '/var/cache/npm'
         PIP_CACHE_DIR           = '/var/cache/pip'
         VENV_DIR                = "${WORKSPACE}/.ci-venv"
+        BUILD_IMAGES            = "${params.BUILD_IMAGES == false ? 'false' : 'true'}"
+        DEPLOY_STACK            = "${params.DEPLOY_STACK == false ? 'false' : 'true'}"
+        RUN_ML_TESTS            = "${params.RUN_ML_TESTS == true ? 'true' : 'false'}"
+        INSTALL_TORCH           = "${params.INSTALL_TORCH == true ? 'true' : 'false'}"
+        FIXTURE_MODE            = "${params.FIXTURE_MODE == false ? 'false' : 'true'}"
     }
 
     stages {
@@ -133,7 +138,7 @@ pipeline {
 
         stage('Build Docker Images') {
             when {
-                expression { params.BUILD_IMAGES }
+                expression { env.BUILD_IMAGES == 'true' }
             }
             steps {
                 sh '''
@@ -146,7 +151,7 @@ pipeline {
 
         stage('Deploy Stack') {
             when {
-                expression { params.DEPLOY_STACK }
+                expression { env.DEPLOY_STACK == 'true' }
             }
             steps {
                 sh '''
@@ -159,7 +164,7 @@ pipeline {
 
         stage('Post-Deploy Verification') {
             when {
-                expression { params.DEPLOY_STACK }
+                expression { env.DEPLOY_STACK == 'true' }
             }
             steps {
                 sh '''
