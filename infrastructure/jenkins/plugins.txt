@@ -1,0 +1,13 @@
+# Core pipeline, SCM & GitHub webhook integration
+workflow-aggregator:latest
+git:latest
+github:latest
+github-branch-source:latest
+docker-workflow:latest
+credentials-binding:latest
+timestamper:latest
+junit:latest
+
+# Declarative Configuration as Code & pre-seeded MedRestore pipeline
+configuration-as-code:latest
+job-dsl:latest

@@ -1,0 +1,67 @@
+jenkins:
+  systemMessage: "MedRestore Smart — Jenkins CI/CD Controller (Docker)"
+  numExecutors: 2
+  mode: NORMAL
+  scmCheckoutRetryCount: 2
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_USER:-admin}"
+          name: "MedRestore Admin"
+          password: "${JENKINS_ADMIN_PASSWORD:-medrestore-jenkins}"
+
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+  remotingSecurity:
+    enabled: true
+
+  markupFormatter: "plainText"
+
+security:
+  globalJobDslSecurityConfiguration:
+    useScriptSecurity: false
+
+unclassified:
+  location:
+    url: "${JENKINS_PUBLIC_URL:-http://localhost:8085/}"
+  gitHubConfiguration:
+    apiRateLimitChecker: ThrottleForNormalize
+
+jobs:
+  - script: |
+      pipelineJob('MedRestore-CI-CD') {
+        displayName('MedRestore Smart CI/CD')
+        description('Pipeline CI/CD complet : validation contrats, build Maven JDK 21, build React/Vite, tests Python IA, build images Docker, déploiement Compose et vérifications post-déploiement.')
+
+        properties {
+          disableConcurrentBuilds()
+          githubProjectUrl('https://github.com/AminElaarouchi/MedRestore/')
+          pipelineTriggers {
+            triggers {
+              githubPush()
+            }
+          }
+        }
+
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/AminElaarouchi/MedRestore.git')
+                }
+                branch('*/main')
+                extensions {
+                  cleanBeforeCheckout()
+                }
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }

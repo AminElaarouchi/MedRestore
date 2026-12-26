@@ -1,0 +1,38 @@
+name: medrestore-jenkins
+
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: infrastructure/jenkins/Dockerfile
+    container_name: medrestore-jenkins
+    # Root user is used locally so Jenkins can communicate with Docker Desktop's
+    # /var/run/docker.sock. Keep the published port strictly bound to 127.0.0.1.
+    user: "0:0"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8085:8080"
+    environment:
+      JENKINS_ADMIN_USER: ${JENKINS_ADMIN_USER:-admin}
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:-medrestore-jenkins}
+      JENKINS_PUBLIC_URL: ${JENKINS_PUBLIC_URL:-http://localhost:8085/}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - jenkins-home:/var/jenkins_home
+      - jenkins-m2:/var/cache/m2
+      - jenkins-npm:/var/cache/npm
+      # Reuse the existing volume for pip cache (preserves all Docker volumes)
+      - jenkins-uv:/var/cache/pip
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/login >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  jenkins-home:
+  jenkins-m2:
+  jenkins-npm:
+  jenkins-uv:
