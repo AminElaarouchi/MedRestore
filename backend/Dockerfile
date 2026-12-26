@@ -1,4 +1,4 @@
-FROM maven:3.9.11-eclipse-temurin-21 AS build
+FROM maven:3.9.11-eclipse-temurin-21-alpine AS build
 WORKDIR /build
 COPY backend .
 RUN --mount=type=cache,target=/root/.m2,sharing=locked mvn -B package -DskipTests
