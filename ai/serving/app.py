@@ -15,8 +15,9 @@ from uuid import UUID, uuid4
 import numpy as np
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from PIL import Image, ImageFilter
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, ConfigDict, Field
 
 from ai.medrestore_ml.metrics import error_map, metric_set
@@ -90,6 +91,39 @@ def registry():
 
 models, engines = registry()
 
+HTTP_REQUESTS = Counter(
+    "medrestore_http_requests_total",
+    "Total HTTP requests handled by MedRestore inference service",
+    ["method", "path", "status"],
+)
+HTTP_DURATION = Histogram(
+    "medrestore_http_request_duration_seconds",
+    "HTTP request latency in seconds",
+    ["method", "path"],
+)
+MODELS_AVAILABLE = Gauge(
+    "medrestore_models_available",
+    "Availability of each model in the inference registry (1=available, 0=unavailable)",
+    ["model_id", "model_version"],
+)
+INFERENCE_REQUESTS = Counter(
+    "medrestore_inference_total",
+    "Total restoration inference executions",
+    ["model_id", "outcome"],
+)
+INFERENCE_DURATION = Histogram(
+    "medrestore_inference_duration_seconds",
+    "Model forward inference duration in seconds",
+    ["model_id"],
+)
+METRICS_REQUESTS = Counter(
+    "medrestore_metrics_requests_total",
+    "Total comparison metrics computations",
+    ["outcome"],
+)
+for _entry in models.values():
+    MODELS_AVAILABLE.labels(_entry["modelId"], _entry["modelVersion"]).set(1 if _entry["available"] else 0)
+
 
 def problem(request, status, code, detail):
     return JSONResponse(dict(type=f"urn:medrestore:problem:{code.lower()}", title=code,
@@ -123,7 +157,21 @@ class ProtocolMiddleware:
 
         path = request.url.path
         if not path.startswith("/internal/"):
-            return await self.application(scope, receive, with_correlation)
+            start = time.perf_counter()
+            status_code = 500
+
+            async def track_status(message):
+                nonlocal status_code
+                if message["type"] == "http.response.start":
+                    status_code = message["status"]
+                await with_correlation(message)
+
+            try:
+                return await self.application(scope, receive, track_status)
+            finally:
+                if path != "/metrics":
+                    HTTP_REQUESTS.labels(request.method, path, str(status_code)).inc()
+                    HTTP_DURATION.labels(request.method, path).observe(time.perf_counter() - start)
         token = os.getenv("COMPARISON_TOKEN" if path.endswith("/metrics") else "RESTORATION_TOKEN", "")
         provided = request.headers.get("Authorization", "").encode()
         if not token or not secrets.compare_digest(provided, f"Bearer {token}".encode()):
@@ -176,6 +224,11 @@ def live():
 @app.get("/health/ready")
 def ready():
     return JSONResponse({"status": "UP" if engines else "DOWN"}, 200 if engines else 503)
+
+
+@app.get("/metrics")
+def prometheus_metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
 @app.get("/internal/v1/models")
@@ -239,12 +292,16 @@ def infer(body: Infer, request: Request):
         pixels = read_pixels(body.imagePngBase64)
         forward_start = time.perf_counter()
         restored = engines[body.modelId](pixels)
-        inference_ms = (time.perf_counter() - forward_start) * 1000
+        forward_elapsed = time.perf_counter() - forward_start
+        inference_ms = forward_elapsed * 1000
+        INFERENCE_DURATION.labels(body.modelId).observe(forward_elapsed)
+        INFERENCE_REQUESTS.labels(body.modelId, "ok").inc()
         result = body.model_dump(exclude={"jobId", "imagePngBase64"})
         result.update(canonicalInputPngBase64=encode_pixels(pixels), restoredPngBase64=encode_pixels(restored),
                       inferenceMs=inference_ms, processingMs=(time.perf_counter() - start) * 1000)
         return result
     except (ValueError, OSError, binascii.Error):
+        INFERENCE_REQUESTS.labels(body.modelId, "invalid_image").inc()
         return problem(request, 422, "INVALID_IMAGE", "Cannot process the supplied PNG.")
     finally:
         slot.release()
@@ -262,10 +319,12 @@ def metrics(body: Metrics, request: Request):
             restored = read_pixels(item.restoredPngBase64, canonical=True)
             items.append(dict(restorationId=str(item.restorationId), metrics=metric_set(reference, restored),
                               errorMapPngBase64=encode_pixels(error_map(reference, restored))))
+        METRICS_REQUESTS.labels("ok").inc()
         return dict(metricConfig=METRIC_CONFIG, canonicalReferencePngBase64=encode_pixels(reference),
                     noisyMetrics=metric_set(reference, noisy),
                     noisyErrorMapPngBase64=encode_pixels(error_map(reference, noisy)), items=items)
     except (ValueError, OSError, binascii.Error):
+        METRICS_REQUESTS.labels("invalid_image").inc()
         return problem(request, 422, "INVALID_IMAGE", "Cannot process the supplied PNG.")
     finally:
         slot.release()

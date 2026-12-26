@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: MedRestore Dashboards
+    orgId: 1
+    folder: MedRestore
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

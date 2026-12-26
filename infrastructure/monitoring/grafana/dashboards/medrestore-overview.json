@@ -1,0 +1,125 @@
+{
+  "id": null,
+  "uid": "medrestore-overview",
+  "title": "MedRestore Smart — Vue d'ensemble",
+  "tags": ["medrestore", "devops", "monitoring"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Statut des services (UP / DOWN)",
+      "gridPos": { "h": 5, "w": 16, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "up{job=~\"spring-services|inference|rabbitmq|postgres\"}", "legendFormat": "{{service}}" }
+      ],
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "reduceOptions": { "calcs": ["lastNotNull"] }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 1 } ] }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Modèles IA disponibles",
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "medrestore_models_available", "legendFormat": "{{model_id}} ({{model_version}})" }
+      ],
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "reduceOptions": { "calcs": ["lastNotNull"] }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            { "type": "value", "options": { "0": { "text": "OFF", "color": "red" }, "1": { "text": "READY", "color": "green" } } }
+          ],
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 1 } ] }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Mémoire JVM utilisée (Spring Boot)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "sum by (service) (jvm_memory_used_bytes{area=\"heap\"})", "legendFormat": "{{service}} (heap)" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "CPU Processus (Spring Boot)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "process_cpu_usage{job=\"spring-services\"} * 100", "legendFormat": "{{service}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0 } }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Trafic HTTP Spring Boot (req/s)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "sum by (service) (rate(http_server_requests_seconds_count{job=\"spring-services\"}[1m]))", "legendFormat": "{{service}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "min": 0 } }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Inférences IA & Calculs métriques (total)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "medrestore_inference_total", "legendFormat": "infer {{model_id}} ({{outcome}})" },
+        { "expr": "medrestore_metrics_requests_total", "legendFormat": "metrics ({{outcome}})" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "RabbitMQ — Messages en attente par queue",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 21 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "rabbitmq_queue_messages{queue=~\"restoration.*|comparison.*\"}", "legendFormat": "{{queue}}" }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "PostgreSQL — Connexions actives par base",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 21 },
+      "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
+      "targets": [
+        { "expr": "pg_stat_database_numbackends{datname=~\"image_db|restoration_db|comparison_db\"}", "legendFormat": "{{datname}}" }
+      ]
+    }
+  ]
+}

@@ -3,3 +3,4 @@ uvicorn==0.34.2
 numpy==2.2.5
 Pillow==11.2.1
 scikit-image==0.25.2
+prometheus-client==0.21.1

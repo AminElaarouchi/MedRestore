@@ -1,0 +1,45 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: spring-services
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["api-gateway:8080"]
+        labels:
+          service: api-gateway
+      - targets: ["image-service:8081"]
+        labels:
+          service: image-service
+      - targets: ["restoration-service:8082"]
+        labels:
+          service: restoration-service
+      - targets: ["comparison-service:8083"]
+        labels:
+          service: comparison-service
+
+  - job_name: inference
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["inference:8000"]
+        labels:
+          service: inference
+
+  - job_name: rabbitmq
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+        labels:
+          service: rabbitmq
+
+  - job_name: postgres
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["postgres-exporter:9187"]
+        labels:
+          service: postgres

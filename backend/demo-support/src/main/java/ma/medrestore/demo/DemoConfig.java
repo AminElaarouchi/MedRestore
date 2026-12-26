@@ -37,7 +37,7 @@ public class DemoConfig {
         JwtDecoder decoder = decoders.getIfAvailable();
         http.csrf(csrf -> csrf.disable()).sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         http.authorizeHttpRequests(auth -> {
-            auth.requestMatchers("/actuator/health/**").permitAll();
+            auth.requestMatchers("/actuator/health/**", "/actuator/prometheus").permitAll();
             if (decoder != null) auth.requestMatchers("/api/**").authenticated();
             auth.anyRequest().denyAll();
         });
