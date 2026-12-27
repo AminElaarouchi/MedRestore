@@ -174,7 +174,7 @@ export function Workspace() {
   const [source, setSource] = useState<File | null>(null)
   const [reference, setReference] = useState<File | null>(null)
   const [aligned, setAligned] = useState(false)
-  const [chosen, setChosen] = useState<ModelId[]>(['dncnn', 'unet'])
+  const [chosen, setChosen] = useState<ModelId[]>(['gaussian', 'autoencoder', 'dncnn', 'unet'])
   const [jobs, setJobs] = useState<Prediction[]>([])
   const [comparison, setComparison] = useState<Observation | null>(null)
   const [busy, setBusy] = useState(false)
@@ -261,7 +261,7 @@ export function Workspace() {
   const running = jobs.some(job => !terminal(job))
   const completed = jobs.filter(job => job.status === 'SUCCEEDED')
   const comparisonRunning = comparison !== null && !terminal(comparison)
-  // const hasFixture = models.some(model => fixture(model.modelVersion))
+  const hasFixture = models.some(model => fixture(model.modelVersion))
 
   async function restore() {
     if (!source || !selected.length) return
@@ -289,8 +289,9 @@ export function Workspace() {
     setIssue(null)
     try {
       const referenceId = reference ? (await upload(reference)).imageId : null
+      const comparisonJobs = completed.filter(job => chosen.includes(job.modelId))
       const observation = await create<Observation>('/api/comparisons', {
-        restorationIds: completed.filter(job => chosen.includes(job.modelId)).map(job => job.restorationId),
+        restorationIds: comparisonJobs.map(job => job.restorationId),
         referenceImageId: referenceId,
         alignmentAsserted: reference !== null && aligned,
       })
@@ -324,10 +325,10 @@ export function Workspace() {
         </div>
         <div className="hero-scan" aria-hidden="true"><span /><span /><span /></div>
       </header>
-      {/* {hasFixture && <p className="message fixture-note">
+      {hasFixture && <p className="message fixture-note">
         <strong>Fixture mode</strong>
-        <span>This demo uses deterministic image filters while the trained weights are being recovered.</span>
-      </p>} */}
+        <span>These deterministic demo outputs are for interface testing. Trained model bundles are required for neural model inference.</span>
+      </p>}
       <div className="workspace-grid">
         <aside className="card controls" aria-label="Restoration settings">
           <div className="panel-heading"><h2>Restoration settings</h2></div>

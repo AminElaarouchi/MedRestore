@@ -5912,7 +5912,7 @@
               "format": "uuid"
             },
             "minItems": 1,
-            "maxItems": 2,
+            "maxItems": 4,
             "uniqueItems": true
           },
           "referenceImageId": {
@@ -6034,7 +6034,7 @@
               "$ref": "#/components/schemas/ObservationItem"
             },
             "minItems": 1,
-            "maxItems": 2
+            "maxItems": 4
           },
           "metricConfig": {
             "$ref": "#/components/schemas/MetricConfig"
@@ -6482,7 +6482,7 @@
               "$ref": "#/components/schemas/MetricInput"
             },
             "minItems": 1,
-            "maxItems": 2
+            "maxItems": 4
           }
         },
         "required": [
@@ -6556,7 +6556,7 @@
               "$ref": "#/components/schemas/MetricOutput"
             },
             "minItems": 1,
-            "maxItems": 2
+            "maxItems": 4
           }
         },
         "required": [

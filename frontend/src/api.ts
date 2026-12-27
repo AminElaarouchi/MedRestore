@@ -6,7 +6,7 @@ export const identity = new Keycloak({
   clientId: 'medrestore-web',
 })
 
-export type ModelId = 'dncnn' | 'unet'
+export type ModelId = 'gaussian' | 'autoencoder' | 'dncnn' | 'unet'
 export type Status = 'QUEUED' | 'RUNNING' | 'SUCCEEDED' | 'FAILED'
 export type Model = {
   modelId: ModelId
@@ -158,4 +158,6 @@ export function fixture(version: string): boolean {
   return version.includes('-fixture-')
 }
 
-export const modelNames: Record<ModelId, string> = { dncnn: 'DnCNN-lite', unet: 'U-Net-lite' }
+export const modelNames: Record<ModelId, string> = {
+  gaussian: 'Gaussian filter', autoencoder: 'Autoencoder', dncnn: 'DnCNN-lite', unet: 'U-Net-lite',
+}

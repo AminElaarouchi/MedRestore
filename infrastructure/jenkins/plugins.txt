@@ -14,3 +14,5 @@ job-dsl:latest
 
 # Modern visual pipeline stage graph & logs view
 pipeline-graph-view:latest
+# Classic stage-by-stage visualization on the job page and build history
+pipeline-stage-view:latest

@@ -12,6 +12,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -29,15 +30,16 @@ class Comparisons implements Jobs.Processor {
     private final Provider ai;
     private final String imageToken;
 
-    Comparisons(JdbcTemplate db, @Value("${demo.cursor-key}") String cursorKey,
+    Comparisons(JdbcTemplate db, DiscoveryClient discoveryClient,
+                @Value("${demo.cursor-key}") String cursorKey,
                 @Value("${demo.comparison-token:}") String token, @Value("${demo.image-token:}") String imageToken,
                 @Value("${demo.image-url:http://localhost:8081}") String imageUrl,
                 @Value("${demo.restoration-url:http://localhost:8082}") String restorationUrl,
                 @Value("${demo.ai-url:http://localhost:8000}") String aiUrl) {
         this.jobs = new Jobs(db, cursorKey, "comparison");
-        this.images = new Provider(imageUrl, token, 10);
-        this.predictions = new Provider(restorationUrl, token, 2);
-        this.ai = new Provider(aiUrl, token, 20);
+        this.images = new Provider(imageUrl, token, 10, discoveryClient);
+        this.predictions = new Provider(restorationUrl, token, 2, discoveryClient);
+        this.ai = new Provider(aiUrl, token, 20, discoveryClient);
         this.imageToken = imageToken;
     }
 
@@ -50,7 +52,7 @@ class Comparisons implements Jobs.Processor {
             if (!REQUEST_FIELDS.contains(field)) throw invalid("Unexpected field " + field + ".");
         });
         JsonNode ids = request.path("restorationIds");
-        if (!ids.isArray() || ids.isEmpty() || ids.size() > 2) throw invalid("Select one or two restorations.");
+        if (!ids.isArray() || ids.isEmpty() || ids.size() > 4) throw invalid("Select one to four restorations.");
         var restorationIds = new ArrayList<String>();
         for (JsonNode id : ids) restorationIds.add(Wire.uuid(id.asText()).toString());
         if (new HashSet<>(restorationIds).size() != restorationIds.size()) throw invalid("Select distinct restorations.");
@@ -75,14 +77,17 @@ class Comparisons implements Jobs.Processor {
         ObjectNode primary = results.getFirst();
         String source = primary.path("imageId").asText();
         String canonical = primary.path("canonicalInputImageId").asText();
-        if (results.size() == 2) {
-            ObjectNode other = results.getLast();
-            if (!source.equals(other.path("imageId").asText())
-                    || !primary.path("preprocessingVersion").equals(other.path("preprocessingVersion"))
-                    || primary.path("modelId").equals(other.path("modelId"))
-                    || !images.image(owner, canonical).path("sha256").equals(
-                            images.image(owner, other.path("canonicalInputImageId").asText()).path("sha256"))) {
-                throw invalid("Select DnCNN and U-Net restorations of the same canonical input.");
+        String canonicalSha = images.image(owner, canonical).path("sha256").asText();
+        Set<String> modelIds = new HashSet<>();
+        for (ObjectNode result : results) {
+            if (!modelIds.add(result.path("modelId").asText())) {
+                throw invalid("Select at most one restoration for each model.");
+            }
+            if (!source.equals(result.path("imageId").asText())
+                    || !primary.path("preprocessingVersion").equals(result.path("preprocessingVersion"))
+                    || !canonicalSha.equals(images.image(owner, result.path("canonicalInputImageId").asText())
+                            .path("sha256").asText())) {
+                throw invalid("Select restorations from the same input image and preprocessing version.");
             }
         }
         if (referenceId != null) {

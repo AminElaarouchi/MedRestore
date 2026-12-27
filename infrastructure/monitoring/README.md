@@ -16,7 +16,7 @@ docker compose -f compose.monitoring.yaml up -d --build
 
 | Outil | URL locale | Identifiants |
 |---|---|---|
-| **Grafana** | `http://localhost:3000` | `admin` / `medrestore-grafana` |
+| **Grafana** | `http://localhost:3001` | `admin` / `medrestore-grafana` |
 | **Prometheus** | `http://localhost:9090` | *(sans authentification, lié à `127.0.0.1`)* |
 
 Le dashboard **`MedRestore Smart — Vue d'ensemble`** est provisionné automatiquement dès le démarrage.

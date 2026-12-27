@@ -11,21 +11,58 @@ spring:
         webmvc:
           routes:
             - id: image-service
-              uri: ${IMAGE_SERVICE_URL:http://localhost:8081}
+              uri: lb://image-service
               predicates:
                 - Path=/api/data/import,/api/images/{id},/api/images/{id}/content
+            - id: image-service-openapi
+              uri: lb://image-service
+              predicates:
+                - Path=/docs/image-service/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
             - id: restoration-service
-              uri: ${RESTORATION_SERVICE_URL:http://localhost:8082}
+              uri: lb://restoration-service
               predicates:
                 - Path=/api/models,/api/predictions,/api/predictions/{id}
+            - id: restoration-service-openapi
+              uri: lb://restoration-service
+              predicates:
+                - Path=/docs/restoration-service/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
             - id: comparison-service
-              uri: ${COMPARISON_SERVICE_URL:http://localhost:8083}
+              uri: lb://comparison-service
               predicates:
                 - Path=/api/comparisons,/api/observations,/api/observations/{id}
+            - id: comparison-service-openapi
+              uri: lb://comparison-service
+              predicates:
+                - Path=/docs/comparison-service/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
 
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: ${SERVER_PORT:8080}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    urls:
+      - name: Image service
+        url: /docs/image-service/v3/api-docs
+      - name: Restoration service
+        url: /docs/restoration-service/v3/api-docs
+      - name: Comparison service
+        url: /docs/comparison-service/v3/api-docs
 
 management:
   endpoints:

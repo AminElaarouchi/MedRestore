@@ -5,6 +5,7 @@ spring:
     multipart:
       max-file-size: 5MB
       max-request-size: 6MB
+
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/image_db}
     username: ${DATABASE_USER:med_image}
@@ -14,9 +15,19 @@ spring:
       mode: always
       schema-locations: classpath:schema.sql
 
+springdoc:
+  paths-to-match: /api/**
+
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: ${SERVER_PORT:8081}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
 
 management:
   endpoints:

@@ -33,7 +33,8 @@ class GatewaySecurity {
         http.csrf(AbstractHttpConfigurer::disable);
         http.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         http.authorizeHttpRequests(auth -> {
-            auth.requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/prometheus").permitAll();
+            auth.requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/prometheus",
+                    "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/docs/**").permitAll();
             if (decoder != null) {
                 auth.requestMatchers("/api/**").authenticated();
             }

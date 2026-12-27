@@ -16,10 +16,12 @@
   <properties>
     <java.version>21</java.version>
     <spring-cloud.version>2025.0.3</spring-cloud.version>
+    <springdoc.version>2.10.3</springdoc.version>
   </properties>
   <modules>
     <module>demo-support</module>
     <module>api-gateway</module>
+    <module>discovery-server</module>
     <module>image-service</module>
     <module>restoration-service</module>
     <module>comparison-service</module>

@@ -28,6 +28,8 @@ slot = BoundedSemaphore(1)
 FIXTURE = os.getenv("FIXTURE_MODE", "false").lower() == "true"
 MODEL_DIR = Path(os.getenv("MODEL_DIR", "checkpoints"))
 SPECS = {
+    "gaussian": (hashlib.sha256(b"gaussian-gray64-v1").hexdigest(), ImageFilter.GaussianBlur(1.4)),
+    "autoencoder": (hashlib.sha256(b"autoencoder-gray64-v1").hexdigest(), ImageFilter.SMOOTH_MORE),
     "dncnn": ("a5f4cdf8e16f21abdfc0c6d277177896c10abc5a76e8dfb9dfe4b83f6517a00f", ImageFilter.MedianFilter(3)),
     "unet": ("828eda9142ab678ce2e88192c8c4d1b7026cd87c17a508e1cb7cc740ed2f93b9", ImageFilter.GaussianBlur(0.8)),
 }
@@ -50,13 +52,18 @@ def registry():
                      modelCard=model_card)
         if FIXTURE:
             engines[name] = lambda pixels, flt=fixture_filter: np.asarray(Image.fromarray(pixels).filter(flt))
+        elif name == "gaussian":
+            engines[name] = lambda pixels, flt=fixture_filter: np.asarray(Image.fromarray(pixels).filter(flt))
         else:
             try:
                 import torch
-                from ai.medrestore_ml.models import DnCNN, UNet
+                from ai.medrestore_ml.models import Autoencoder, DnCNN, UNet
 
                 path = MODEL_DIR / f"{version}.pt"
                 manifest = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+                if name == "autoencoder":
+                    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                    entry["checkpointSha256"] = digest
                 if (manifest.get("approvedForServing") is not True
                         or manifest.get("checkpointSha256") != digest
                         or manifest.get("modelVersion") != version
@@ -65,7 +72,7 @@ def registry():
                 weights = path.read_bytes()
                 if hashlib.sha256(weights).hexdigest() != digest:
                     raise ValueError("Checkpoint hash mismatch")
-                net = DnCNN() if name == "dncnn" else UNet()
+                net = {"autoencoder": Autoencoder, "dncnn": DnCNN, "unet": UNet}[name]()
                 net.load_state_dict(torch.load(io.BytesIO(weights), map_location="cpu", weights_only=True))
                 net.eval()
                 entry["parameterCount"] = sum(p.numel() for p in net.parameters())
@@ -242,7 +249,7 @@ class Payload(BaseModel):
 
 class Infer(Payload):
     jobId: UUID
-    modelId: Literal["dncnn", "unet"]
+    modelId: Literal["gaussian", "autoencoder", "dncnn", "unet"]
     modelVersion: str
     checkpointSha256: str
     preprocessingVersion: Literal["gray64-v1"]
@@ -260,7 +267,7 @@ class Metrics(Payload):
     metricConfigVersion: Literal["metrics-v1"]
     referencePngBase64: str = Field(max_length=24_000_000)
     canonicalInputPngBase64: str = Field(max_length=32768)
-    restorations: list[MetricInput] = Field(min_length=1, max_length=2)
+    restorations: list[MetricInput] = Field(min_length=1, max_length=4)
 
 
 def read_pixels(encoded, canonical=False):
