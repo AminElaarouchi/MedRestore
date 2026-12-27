@@ -11,3 +11,6 @@ junit:latest
 # Declarative Configuration as Code & pre-seeded MedRestore pipeline
 configuration-as-code:latest
 job-dsl:latest
+
+# Modern visual pipeline stage graph & logs view
+pipeline-graph-view:latest

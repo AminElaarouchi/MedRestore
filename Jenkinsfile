@@ -34,6 +34,11 @@ pipeline {
             defaultValue: true,
             description: 'Démarrer le service inference en mode fixture déterministe.'
         )
+        booleanParam(
+            name: 'RUN_SONAR',
+            defaultValue: false,
+            description: 'Exécuter l\'analyse qualité SonarQube sur le backend Maven (nécessite compose.sonarqube.yaml et credential sonar-token).'
+        )
     }
 
     environment {
@@ -50,6 +55,8 @@ pipeline {
         RUN_ML_TESTS            = "${params.RUN_ML_TESTS == true ? 'true' : 'false'}"
         INSTALL_TORCH           = "${params.INSTALL_TORCH == true ? 'true' : 'false'}"
         FIXTURE_MODE            = "${params.FIXTURE_MODE == false ? 'false' : 'true'}"
+        RUN_SONAR               = "${params.RUN_SONAR == true ? 'true' : 'false'}"
+        SONAR_HOST_URL          = 'http://sonarqube:9000'
     }
 
     stages {
@@ -136,6 +143,25 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            when {
+                expression { env.RUN_SONAR == 'true' }
+            }
+            steps {
+                withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                    sh '''
+                        set -eu
+                        mvn -B -ntp -f backend/pom.xml \
+                            org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                            -Dsonar.projectKey=medrestore-backend \
+                            -Dsonar.projectName="MedRestore Smart Backend" \
+                            -Dsonar.host.url="${SONAR_HOST_URL}" \
+                            -Dsonar.token="${SONAR_TOKEN}"
+                    '''
+                }
+            }
+        }
+
         stage('Build Docker Images') {
             when {
                 expression { env.BUILD_IMAGES == 'true' }
@@ -189,6 +215,7 @@ pipeline {
                     echo "RUN_ML_TESTS=${RUN_ML_TESTS}"
                     echo "INSTALL_TORCH=${INSTALL_TORCH}"
                     echo "FIXTURE_MODE=${FIXTURE_MODE}"
+                    echo "RUN_SONAR=${RUN_SONAR}"
                 } > "${WORKSPACE}/ci-summary.txt"
             '''
             archiveArtifacts artifacts: 'ci-summary.txt', allowEmptyArchive: true
