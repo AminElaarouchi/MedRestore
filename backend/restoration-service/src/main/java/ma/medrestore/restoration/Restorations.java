@@ -10,6 +10,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -27,16 +28,17 @@ class Restorations implements Jobs.Processor {
     private final String compareToken;
     private final String imageToken;
 
-    Restorations(JdbcTemplate db, @Value("${demo.cursor-key}") String cursorKey,
+    Restorations(JdbcTemplate db, DiscoveryClient discoveryClient,
+                 @Value("${demo.cursor-key}") String cursorKey,
                  @Value("${demo.restoration-token:}") String token,
                  @Value("${demo.comparison-token:}") String compareToken,
                  @Value("${demo.image-token:}") String imageToken,
                  @Value("${demo.image-url:http://localhost:8081}") String imageUrl,
                  @Value("${demo.ai-url:http://localhost:8000}") String aiUrl) {
         this.jobs = new Jobs(db, cursorKey, "restoration");
-        this.images = new Provider(imageUrl, token, 10);
-        this.aiCatalog = new Provider(aiUrl, token, 2);
-        this.aiInference = new Provider(aiUrl, token, 65);
+        this.images = new Provider(imageUrl, token, 10, discoveryClient);
+        this.aiCatalog = new Provider(aiUrl, token, 2, discoveryClient);
+        this.aiInference = new Provider(aiUrl, token, 65, discoveryClient);
         this.compareToken = compareToken;
         this.imageToken = imageToken;
     }
@@ -55,8 +57,8 @@ class Restorations implements Jobs.Processor {
         String source = Wire.uuid(Wire.text(request, "imageId")).toString();
         String modelId = Wire.text(request, "modelId");
         String version = Wire.text(request, "modelVersion");
-        if (request.size() != 3 || !Set.of("dncnn", "unet").contains(modelId)) {
-            throw Wire.problem(422, "INVALID_MODEL", "Select an exact DnCNN or U-Net model version.");
+        if (request.size() != 3 || !Set.of("gaussian", "autoencoder", "dncnn", "unet").contains(modelId)) {
+            throw Wire.problem(422, "INVALID_MODEL", "Select an available model version from the catalog.");
         }
         String signature = Wire.hash(source + "|" + modelId + "|" + version);
         ObjectNode previous = jobs.replay(owner, key, signature);

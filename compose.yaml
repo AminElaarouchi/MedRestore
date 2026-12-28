@@ -8,9 +8,10 @@ x-jwt: &jwt
 x-services: &services
   <<: *jwt
   SERVER_ADDRESS: 0.0.0.0
-  IMAGE_SERVICE_URL: http://image-service:8081
-  RESTORATION_SERVICE_URL: http://restoration-service:8082
-  COMPARISON_SERVICE_URL: http://comparison-service:8083
+  EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
+  IMAGE_SERVICE_URL: lb://image-service
+  RESTORATION_SERVICE_URL: lb://restoration-service
+  COMPARISON_SERVICE_URL: lb://comparison-service
   AI_SERVICE_URL: http://inference:8000
   IMAGE_SERVICE_TOKEN: ${IMAGE_SERVICE_TOKEN:-local-image-service}
   RESTORATION_SERVICE_TOKEN: ${RESTORATION_SERVICE_TOKEN:-local-restoration-service}
@@ -21,6 +22,8 @@ x-services: &services
   RABBITMQ_PASSWORD: rabbit-local-dev
 
 x-job-dependencies: &job-dependencies
+  eureka-server:
+    condition: service_started
   postgres:
     condition: service_healthy
   rabbitmq:
@@ -46,13 +49,25 @@ services:
     environment:
       <<: *jwt
       SERVER_ADDRESS: 0.0.0.0
-      IMAGE_SERVICE_URL: http://image-service:8081
-      RESTORATION_SERVICE_URL: http://restoration-service:8082
-      COMPARISON_SERVICE_URL: http://comparison-service:8083
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
     depends_on:
-      - image-service
-      - restoration-service
-      - comparison-service
+      eureka-server:
+        condition: service_started
+      image-service:
+        condition: service_started
+      restoration-service:
+        condition: service_started
+      comparison-service:
+        condition: service_started
+
+  eureka-server:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        SERVICE: discovery-server
+    ports:
+      - "127.0.0.1:8761:8761"
 
   image-service:
     build:
@@ -62,10 +77,13 @@ services:
         SERVICE: image-service
     environment:
       <<: *services
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
       DATABASE_URL: jdbc:postgresql://postgres:5432/image_db
       DATABASE_USER: med_image
       DATABASE_PASSWORD: image-local-dev
     depends_on:
+      eureka-server:
+        condition: service_started
       postgres:
         condition: service_healthy
 
@@ -77,6 +95,7 @@ services:
         SERVICE: restoration-service
     environment:
       <<: *services
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
       DATABASE_URL: jdbc:postgresql://postgres:5432/restoration_db
       DATABASE_USER: med_restore
       DATABASE_PASSWORD: restore-local-dev
@@ -90,6 +109,7 @@ services:
         SERVICE: comparison-service
     environment:
       <<: *services
+      EUREKA_DEFAULT_ZONE: http://eureka-server:8761/eureka/
       DATABASE_URL: jdbc:postgresql://postgres:5432/comparison_db
       DATABASE_USER: med_compare
       DATABASE_PASSWORD: compare-local-dev
@@ -130,8 +150,10 @@ services:
       retries: 20
 
   rabbitmq:
-    image: rabbitmq:4.1-alpine
+    image: rabbitmq:4.1-management-alpine
     hostname: rabbitmq
+    ports:
+      - "127.0.0.1:15673:15672"
     volumes:
       - rabbit-data:/var/lib/rabbitmq
     environment:

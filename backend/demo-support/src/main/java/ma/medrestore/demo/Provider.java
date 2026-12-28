@@ -2,7 +2,11 @@ package ma.medrestore.demo;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.time.Duration;
+import java.net.URI;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
+import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.web.client.ResourceAccessException;
@@ -13,13 +17,18 @@ import org.springframework.web.client.RestClientResponseException;
 public final class Provider {
     private final RestClient client;
     private final String token;
+    private final String baseUrl;
+    private final DiscoveryClient discoveryClient;
+    private final AtomicInteger instanceCursor = new AtomicInteger();
 
-    public Provider(String baseUrl, String token, int seconds) {
+    public Provider(String baseUrl, String token, int seconds, DiscoveryClient discoveryClient) {
         var factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(2));
         factory.setReadTimeout(Duration.ofSeconds(seconds));
-        this.client = RestClient.builder().baseUrl(baseUrl).requestFactory(factory).build();
+        this.client = RestClient.builder().requestFactory(factory).build();
+        this.baseUrl = baseUrl;
         this.token = token;
+        this.discoveryClient = discoveryClient;
     }
 
     public ObjectNode get(String path, UUID owner) { return call(path, owner, null, ObjectNode.class); }
@@ -44,8 +53,9 @@ public final class Provider {
 
     private <T> T call(String path, UUID owner, ObjectNode body, Class<T> type) {
         try {
-            RestClient.RequestHeadersSpec<?> request = body == null ? client.get().uri(path) :
-                    client.post().uri(path).contentType(MediaType.APPLICATION_JSON).body(body);
+            URI uri = resolve(path);
+            RestClient.RequestHeadersSpec<?> request = body == null ? client.get().uri(uri) :
+                    client.post().uri(uri).contentType(MediaType.APPLICATION_JSON).body(body);
             request.header(Wire.CORRELATION, Wire.correlation()).headers(headers -> {
                 headers.setBearerAuth(token);
                 if (owner != null) headers.set(Wire.OWNER, owner.toString());
@@ -68,5 +78,17 @@ public final class Provider {
         } catch (RestClientException ex) {
             throw Wire.problem(502, "INVALID_PROVIDER_RESPONSE", "A provider returned an invalid response.");
         }
+    }
+
+    private URI resolve(String path) {
+        if (!baseUrl.startsWith("lb://")) return URI.create(baseUrl + path);
+        String serviceId = baseUrl.substring("lb://".length());
+        var instances = discoveryClient.getInstances(serviceId);
+        if (instances.isEmpty()) {
+            throw Wire.problem(503, "PROVIDER_UNAVAILABLE", "A required service is not registered in Eureka.");
+        }
+        int index = Math.floorMod(instanceCursor.getAndIncrement(), instances.size());
+        ServiceInstance instance = instances.get(index);
+        return instance.getUri().resolve(path);
     }
 }

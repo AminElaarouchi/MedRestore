@@ -39,7 +39,7 @@ class ServingTests(unittest.TestCase):
 
     def test_fixture_round_trip_and_infinite_psnr(self):
         catalog = self.client.get("/internal/v1/models", headers=self.restore_headers).json()["items"]
-        self.assertEqual({model["modelId"] for model in catalog}, {"dncnn", "unet"})
+        self.assertEqual({model["modelId"] for model in catalog}, {"gaussian", "autoencoder", "dncnn", "unet"})
         outputs = []
         for model in catalog:
             self.assertTrue(model["available"])
@@ -48,8 +48,8 @@ class ServingTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200, response.text)
             outputs.append(response.json())
         canonical = outputs[0]["canonicalInputPngBase64"]
-        self.assertEqual(canonical, outputs[1]["canonicalInputPngBase64"])
-        self.assertNotEqual(outputs[0]["restoredPngBase64"], outputs[1]["restoredPngBase64"])
+        self.assertTrue(all(output["canonicalInputPngBase64"] == canonical for output in outputs))
+        self.assertEqual(len({output["restoredPngBase64"] for output in outputs}), 4)
         restorations = [{"restorationId": str(uuid4()), "restoredPngBase64": output["restoredPngBase64"]}
                         for output in outputs]
         body = dict(jobId=str(uuid4()), preprocessingVersion="gray64-v1", metricConfigVersion="metrics-v1",
@@ -71,8 +71,9 @@ class ServingTests(unittest.TestCase):
     def test_missing_bundles_stay_unavailable(self):
         with patch.object(self.module, "FIXTURE", False), patch.object(self.module, "MODEL_DIR", Path("missing-models")):
             models, engines = self.module.registry()
-        self.assertEqual(engines, {})
-        self.assertTrue(all(not model["available"] for model in models.values()))
+        self.assertEqual(set(engines), {"gaussian"})
+        self.assertTrue(models["gaussian"]["available"])
+        self.assertTrue(all(not models[name]["available"] for name in ("autoencoder", "dncnn", "unet")))
 
 
 if __name__ == "__main__":

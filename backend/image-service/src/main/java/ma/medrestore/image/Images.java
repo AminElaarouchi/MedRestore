@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -37,7 +38,8 @@ class Images {
     private final Provider restoration;
     private final Provider comparison;
 
-    Images(JdbcTemplate db, @Value("${demo.restoration-token:}") String restorationToken,
+    Images(JdbcTemplate db, DiscoveryClient discoveryClient,
+           @Value("${demo.restoration-token:}") String restorationToken,
            @Value("${demo.comparison-token:}") String comparisonToken,
            @Value("${demo.image-token:}") String imageToken,
            @Value("${demo.restoration-url:http://localhost:8082}") String restorationUrl,
@@ -45,8 +47,8 @@ class Images {
         this.db = db;
         this.restorationToken = restorationToken;
         this.comparisonToken = comparisonToken;
-        this.restoration = new Provider(restorationUrl, imageToken, 2);
-        this.comparison = new Provider(comparisonUrl, imageToken, 2);
+        this.restoration = new Provider(restorationUrl, imageToken, 2, discoveryClient);
+        this.comparison = new Provider(comparisonUrl, imageToken, 2, discoveryClient);
     }
 
     @PostMapping(path = "/api/data/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

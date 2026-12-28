@@ -7,7 +7,11 @@ docker compose up --build -d
 docker compose ps
 ```
 
-Open [localhost:4730](http://localhost:4730) and sign in as **demo** with password **medrestore-demo**. The services take a short time to start on the first run. The demo publishes only the localhost frontend port. The bundled credentials and HTTP sign-in are for the local educational workspace.
+Open [localhost:4730](http://localhost:4730) and sign in as **demo** with password **medrestore-demo**. The services take a short time to start on the first run. The frontend and Eureka dashboard bind to localhost only. The bundled credentials and HTTP sign-in are for the local educational workspace.
+
+The Eureka dashboard is available at [localhost:8761](http://localhost:8761). It lists the registered Spring services. FastAPI inference remains on the private Compose network.
+
+The interactive [Swagger UI](http://localhost:4730/swagger-ui/index.html) groups the public image, restoration, and comparison APIs. Their OpenAPI JSON documents are also available at `/docs/image-service/v3/api-docs`, `/docs/restoration-service/v3/api-docs`, and `/docs/comparison-service/v3/api-docs` on the same origin.
 
 ## Sign-in theme
 
@@ -16,7 +20,7 @@ Compose builds the MedRestore login theme into Keycloak. A fresh `medrestore` re
 ## Demo walkthrough
 
 1. Click **Use sample pair** or choose a noisy PNG/JPEG. The sample pair uses procedurally generated grayscale images.
-2. Keep DnCNN-lite and U-Net-lite selected and click **Run restoration**. The two cards show live status and render the results after the jobs finish.
+2. Keep the models you want selected and click **Run restoration**. Each selected model gets a result card after its job finishes.
 3. Confirm the sample reference alignment and click **Compare results** to see PSNR, SSIM, MSE and absolute error maps. Remove the reference and compare again to see output images and compute times.
 4. Use **History** to reopen restorations or comparisons. PostgreSQL keeps images and history across normal Compose restarts.
 

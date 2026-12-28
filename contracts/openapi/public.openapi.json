@@ -5557,7 +5557,7 @@
               "format": "uuid"
             },
             "minItems": 1,
-            "maxItems": 2,
+            "maxItems": 4,
             "uniqueItems": true
           },
           "referenceImageId": {
@@ -5679,7 +5679,7 @@
               "$ref": "#/components/schemas/ObservationItem"
             },
             "minItems": 1,
-            "maxItems": 2
+            "maxItems": 4
           },
           "metricConfig": {
             "$ref": "#/components/schemas/MetricConfig"
