@@ -1,0 +1,982 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798486057172,88,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-2,text,true,,8270,383,2,2,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=MqKxBQgmEohb1RRpAvRH3GuydYrq9p5ZRT-sDibdmyw&code_challenge_method=S256,87,0,28
+1798486057543,35,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-1,text,true,,8268,383,2,2,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=snkSMXyucUyWphGcd6RgzQ3t-nIID7-303-Wi607SM4&code_challenge_method=S256,35,0,1
+1798486057933,81,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-1,,true,,1630,1787,2,2,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=v4puBj_7GNNZhd-qohQRPQx--r5z2YNikd6Dkbh7KEA&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=71aFhR-2qfU&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,81,0,0
+1798486058195,61,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-2,,true,,1630,1789,2,2,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=aTExDFzPMuwvuQsO42Vef_J3HsvU01bGcSOp_4a3qSs&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=_OxcAYJxsz0&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,61,0,0
+1798486058629,22,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-1,text,true,,3543,555,2,2,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,22,0,0
+1798486059003,16,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-2,text,true,,3543,555,3,3,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,16,0,0
+1798486059018,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,3,3,http://localhost:4730/,2,0,0
+1798486059362,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,3,3,http://localhost:4730/,1,0,0
+1798486059640,19,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,3,3,http://localhost:4730/api/models,17,0,0
+1798486059671,12,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,3,3,http://localhost:4730/api/models,12,0,0
+1798486059749,40,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-3,text,true,,8268,383,3,3,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=EXgaHA_N-DaculR2xWERUSedM0QZNJ_vUy-uqbZv9yI&code_challenge_method=S256,39,0,2
+1798486059842,83,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-3,,true,,1630,1787,3,3,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=QUbXEOtHMX3lsiMG3Ekbt6wExErFqB4rZUvEIVE6Htk&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=ppoqY0yHLHY&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,83,0,0
+1798486060262,36,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15532,3,3,http://localhost:4730/api/data/import,35,0,0
+1798486060464,43,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15517,3,3,http://localhost:4730/api/data/import,43,0,0
+1798486060728,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,4,4,http://localhost:4730/api/images/a4002229-c42c-4b0a-918e-6a01b1efae59,11,0,0
+1798486060789,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,4,4,http://localhost:4730/api/images/335f0b82-7b1b-4703-b48a-ef228e581fee,11,0,0
+1798486060993,11,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,4,4,http://localhost:4730/api/images/a4002229-c42c-4b0a-918e-6a01b1efae59/content,11,0,0
+1798486061024,23,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-3,text,true,,3543,555,4,4,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,23,0,0
+1798486061418,46,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,4,4,http://localhost:4730/api/images/335f0b82-7b1b-4703-b48a-ef228e581fee/content,46,0,0
+1798486061316,152,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-4,text,true,,8268,383,4,4,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=uVMFxAdkWLWZLwXDM3yp5EXA2YU1m-iFElCr0VKio9U&code_challenge_method=S256,151,0,3
+1798486061567,33,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,4,4,http://localhost:4730/api/predictions,32,0,0
+1798486061972,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,4,4,http://localhost:4730/,3,0,0
+1798486061902,80,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-4,,true,,1630,1787,4,4,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=4WlGby3FMdAy3fRXvH2YV-LCugNu6XaUWTTMI591IjU&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=vDnE71Vh5c4&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,80,0,0
+1798486062076,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,4,4,http://localhost:4730/api/predictions/1cf07276-2edc-4adc-a241-388769e163d8,9,0,0
+1798486062167,19,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,4,4,http://localhost:4730/api/predictions,19,0,0
+1798486062387,10,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,950,1390,4,4,http://localhost:4730/api/predictions/00f29c4f-a919-4691-9807-b5bf31fda642,10,0,0
+1798486062632,12,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,13152,1362,4,4,http://localhost:4730/api/predictions?limit=20,11,0,0
+1798486062631,15,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,4,4,http://localhost:4730/api/models,15,0,0
+1798486062626,29,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-4,text,true,,3543,555,4,4,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,29,0,0
+1798486062700,15,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,5,5,http://localhost:4730/api/observations?limit=20,15,0,0
+1798486062784,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,5,5,http://localhost:4730/,2,0,0
+1798486062851,23,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15523,5,5,http://localhost:4730/api/data/import,23,0,0
+1798486062888,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,13152,1362,5,5,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486063234,36,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-5,text,true,,8270,383,5,5,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=42UTyf-ARGbvktXUVKH2Zrj_8JpiVOF6-e7xd_jPwXI&code_challenge_method=S256,36,0,1
+1798486063329,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,5,5,http://localhost:4730/,1,0,0
+1798486063450,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,5,5,http://localhost:4730/api/images/1fb48681-d7bb-49ae-96b5-52df001b90d9,7,0,0
+1798486063639,9,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,5,5,http://localhost:4730/api/models,9,0,0
+1798486063668,43,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-5,,true,,1630,1789,5,5,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=yK-isJpkrpCPbgc8atZWLIjQ3pZgieZnS97iDjwNbBU&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=7jAegaDXGmQ&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,43,0,0
+1798486063722,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15538,5,5,http://localhost:4730/api/data/import,19,0,0
+1798486063795,9,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,5,5,http://localhost:4730/api/models,9,0,0
+1798486063842,9,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-5,text,true,,3543,555,5,5,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,9,0,0
+1798486063923,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,5,5,http://localhost:4730/api/images/1fb48681-d7bb-49ae-96b5-52df001b90d9/content,7,0,0
+1798486064012,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,5,5,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486064163,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,5,5,http://localhost:4730/api/images/6f65ae3d-11a9-4f17-9b90-e16c612b40df,7,0,0
+1798486064236,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,5,5,http://localhost:4730/api/predictions,18,0,0
+1798486064255,13,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15532,5,5,http://localhost:4730/api/data/import,13,0,0
+1798486064462,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,5,5,http://localhost:4730/,2,0,0
+1798486064592,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,5,5,http://localhost:4730/api/images/6f65ae3d-11a9-4f17-9b90-e16c612b40df/content,8,0,0
+1798486064751,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,6,6,http://localhost:4730/api/images/338d3001-88a5-4fb7-986b-f0ec5e651941,9,0,0
+1798486064782,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,6,6,http://localhost:4730/,1,0,0
+1798486064809,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,1075,1390,6,6,http://localhost:4730/api/predictions/7da3dda6-c761-49ad-b59d-e93d1ac9da1a,8,0,0
+1798486065043,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,6,6,http://localhost:4730/api/images/338d3001-88a5-4fb7-986b-f0ec5e651941/content,7,0,0
+1798486065108,8,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,6,6,http://localhost:4730/api/models,8,0,0
+1798486065250,17,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,6,6,http://localhost:4730/api/models,17,0,0
+1798486065284,30,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,6,6,http://localhost:4730/api/predictions,30,0,0
+1798486065327,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,6,6,http://localhost:4730/api/predictions,21,0,0
+1798486065427,34,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-6,text,true,,8268,383,6,6,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=9NZ5Ua3sotalrLRJlh192RJMabIO4O_XKMq_OJjsQfw&code_challenge_method=S256,34,0,2
+1798486065653,20,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,13151,1362,6,6,http://localhost:4730/api/predictions?limit=20,19,0,0
+1798486065701,24,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15523,6,6,http://localhost:4730/api/data/import,24,0,0
+1798486065765,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1075,1390,6,6,http://localhost:4730/api/predictions/af7e161a-e7ff-4efa-8452-6b2be3395527,11,0,0
+1798486065858,77,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-6,,true,,1630,1787,6,6,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=mjACN1WwB29xqMAwLkhIlCLEqjVqDTx_PCFFZ4C1eXA&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=5p-11ngVAH4&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,77,0,0
+1798486065989,23,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15538,6,6,http://localhost:4730/api/data/import,23,0,0
+1798486066109,16,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,1075,1390,6,6,http://localhost:4730/api/predictions/132fa019-c0a0-4dff-a703-32c4107175c0,16,0,0
+1798486066124,14,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,6,6,http://localhost:4730/api/images/7f2b059d-11df-4c9a-941b-96ab2a000d89,14,0,0
+1798486066176,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,6,6,http://localhost:4730/api/observations?limit=20,12,0,0
+1798486066338,10,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,6,6,http://localhost:4730/api/images/c1591b3f-d5e4-4d07-9d24-3acd56580964,10,0,0
+1798486066367,15,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,13151,1362,6,6,http://localhost:4730/api/predictions?limit=20,14,0,0
+1798486066351,33,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-6,text,true,,3543,555,6,6,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,33,0,0
+1798486066519,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,13151,1362,6,6,http://localhost:4730/api/predictions?limit=20,11,0,0
+1798486066583,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,6,6,http://localhost:4730/,2,0,0
+1798486066657,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,6,6,http://localhost:4730/,2,0,0
+1798486066702,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,7,7,http://localhost:4730/api/images/7f2b059d-11df-4c9a-941b-96ab2a000d89/content,9,0,0
+1798486066794,13,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,7,7,http://localhost:4730/api/images/c1591b3f-d5e4-4d07-9d24-3acd56580964/content,13,0,0
+1798486066812,21,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,7,7,http://localhost:4730/api/models,21,0,0
+1798486066825,26,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,7,7,http://localhost:4730/api/observations?limit=20,26,0,0
+1798486066930,31,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15529,7,7,http://localhost:4730/api/data/import,31,0,0
+1798486067019,38,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,7,7,http://localhost:4730/api/predictions,38,0,0
+1798486067115,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,7,7,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486067165,47,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-7,text,true,,8270,383,7,7,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=DbQvl3A2yG676wjL67txqOgN7Y7i5vnZ1LwhOqH0MgI&code_challenge_method=S256,47,0,2
+1798486067224,25,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,7,7,http://localhost:4730/api/predictions,25,0,0
+1798486067269,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,919,1390,7,7,http://localhost:4730/api/predictions/25a71c55-aca0-4a24-8871-07e64946fe5a,11,0,0
+1798486067281,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,7,7,http://localhost:4730/,3,0,0
+1798486067411,14,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,7,7,http://localhost:4730/api/predictions/c0a936eb-0436-4aa3-ab0c-d479f84849ac,14,0,0
+1798486067478,13,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,13154,1362,7,7,http://localhost:4730/api/predictions?limit=20,13,0,0
+1798486067506,10,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,7,7,http://localhost:4730/api/images/72f36e94-5ee3-4b6a-8511-011febe2f315,10,0,0
+1798486067518,14,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,13154,1362,7,7,http://localhost:4730/api/predictions?limit=20,13,0,0
+1798486067541,4,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,7,7,http://localhost:4730/,3,0,0
+1798486067593,19,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,7,7,http://localhost:4730/api/models,19,0,0
+1798486067684,91,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-7,,true,,1630,1789,7,7,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=bCQcosLnI3pBffbZvXPPbVLRA1EFjkcGI_SBLBvtWu8&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=TBpf7kx6TQE&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,91,0,0
+1798486067778,11,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,7,7,http://localhost:4730/api/images/72f36e94-5ee3-4b6a-8511-011febe2f315/content,11,0,0
+1798486067810,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,7,7,http://localhost:4730/api/observations?limit=20,12,0,0
+1798486068069,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,7,7,http://localhost:4730/api/observations?limit=20,12,0,0
+1798486068133,10,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,7,7,http://localhost:4730/api/models,10,0,0
+1798486068278,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,7,7,http://localhost:4730/,2,0,0
+1798486068310,11,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,7,7,http://localhost:4730/api/models,11,0,0
+1798486068444,28,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,7,7,http://localhost:4730/api/predictions,28,0,0
+1798486068465,34,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15517,7,7,http://localhost:4730/api/data/import,34,0,0
+1798486068481,27,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15514,7,7,http://localhost:4730/api/data/import,27,0,0
+1798486068488,41,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-7,text,true,,3543,555,7,7,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,41,0,0
+1798486068638,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,7,7,http://localhost:4730/,2,0,0
+1798486068776,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,919,1390,8,8,http://localhost:4730/api/predictions/cce99c9f-ea3f-422f-99ef-8fb265b48c01,9,0,0
+1798486068826,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15520,8,8,http://localhost:4730/api/data/import,17,0,0
+1798486068854,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,8,8,http://localhost:4730/api/images/633b1a3b-8bb7-42f2-82e1-01d6fe96418c,7,0,0
+1798486068948,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,8,8,http://localhost:4730/,2,0,0
+1798486068948,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,8,8,http://localhost:4730/api/images/9f126050-2db1-4183-9cd3-0f1fb736db16,9,0,0
+1798486068979,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12998,1362,8,8,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486069056,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,8,8,http://localhost:4730/api/images/f23ff7e4-0eec-4466-a998-b1cb7c1196ac,9,0,0
+1798486069134,7,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,8,8,http://localhost:4730/api/models,7,0,0
+1798486069259,8,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,8,8,http://localhost:4730/api/models,7,0,0
+1798486069399,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,8,8,http://localhost:4730/api/images/633b1a3b-8bb7-42f2-82e1-01d6fe96418c/content,6,0,0
+1798486069445,13,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,8,8,http://localhost:4730/api/images/f23ff7e4-0eec-4466-a998-b1cb7c1196ac/content,13,0,0
+1798486069445,13,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,8,8,http://localhost:4730/api/observations?limit=20,13,0,0
+1798486069554,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,8,8,http://localhost:4730/api/images/9f126050-2db1-4183-9cd3-0f1fb736db16/content,9,0,0
+1798486069709,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,8,8,http://localhost:4730/api/predictions,18,0,0
+1798486069724,11,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15526,8,8,http://localhost:4730/api/data/import,11,0,0
+1798486069786,9,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,8,8,http://localhost:4730/api/models,9,0,0
+1798486069894,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,8,8,http://localhost:4730/,2,0,0
+1798486069924,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,8,8,http://localhost:4730/api/predictions/2f14f269-d637-4933-9e02-51442098ff44,8,0,0
+1798486070003,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15520,8,8,http://localhost:4730/api/data/import,17,0,0
+1798486070096,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,8,8,http://localhost:4730/api/predictions,17,0,0
+1798486070205,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,8,8,http://localhost:4730/api/images/a0376554-3d7c-43cf-bdf7-93c3dd7f5421,7,0,0
+1798486070221,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15535,8,8,http://localhost:4730/api/data/import,16,0,0
+1798486070237,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,12844,1362,8,8,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486070252,13,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,8,8,http://localhost:4730/api/predictions,13,0,0
+1798486070362,23,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-8,text,true,,8268,383,8,8,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=Ap9ZO6f699_HYlkomF_bMrKByXvJlPoLlocMMJTQu9M&code_challenge_method=S256,23,0,1
+1798486070392,8,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,8,8,http://localhost:4730/api/models,8,0,0
+1798486070518,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15511,8,8,http://localhost:4730/api/data/import,19,0,0
+1798486070596,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,8,8,http://localhost:4730/api/images/9509ad92-e3e4-46c2-8c8e-665faf608a29,6,0,0
+1798486070658,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,8,8,http://localhost:4730/api/images/a0376554-3d7c-43cf-bdf7-93c3dd7f5421/content,7,0,0
+1798486070689,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,9,9,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486070766,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,9,9,http://localhost:4730/api/images/fc948c41-f188-44ce-b8ad-7181ea7c3f0c,7,0,0
+1798486070781,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1077,1390,9,9,http://localhost:4730/api/predictions/db6d81e5-ad2c-4d4f-a855-0e13b5476f29,7,0,0
+1798486070905,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,1076,1390,9,9,http://localhost:4730/api/predictions/92e63f92-8865-4bc2-ac76-0d2e7488fe1e,9,0,0
+1798486070921,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,9,9,http://localhost:4730/api/images/d6ad4c44-7733-4f2e-ae2a-5f3041ab0871,8,0,0
+1798486070874,55,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-8,,true,,1630,1787,9,9,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=jTYu36mr3C0vJXqT-iMQXgkk1iDbkjKTUlITxjocdHc&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=NP9ngBZQFBI&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,55,0,0
+1798486071110,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,9,9,http://localhost:4730/,2,0,0
+1798486071110,32,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-9,text,true,,8270,383,9,9,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=1f3QA_eeOwDOk-FcHTYR7w58TAkZjO5STbPlkbDbH4M&code_challenge_method=S256,32,0,1
+1798486071141,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,9,9,http://localhost:4730/api/predictions,21,0,0
+1798486071188,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,9,9,http://localhost:4730/api/images/9509ad92-e3e4-46c2-8c8e-665faf608a29/content,6,0,0
+1798486071195,15,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,9,9,http://localhost:4730/api/predictions,15,0,0
+1798486071250,19,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-8,text,true,,3543,555,9,9,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,19,0,0
+1798486071280,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,12845,1362,9,9,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486071311,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,9,9,http://localhost:4730/api/images/fc948c41-f188-44ce-b8ad-7181ea7c3f0c/content,7,0,0
+1798486071357,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,12845,1362,9,9,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486071357,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,9,9,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486071435,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,9,9,http://localhost:4730/api/images/d6ad4c44-7733-4f2e-ae2a-5f3041ab0871/content,7,0,0
+1798486071530,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,9,9,http://localhost:4730/api/predictions,17,0,0
+1798486071686,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,9,9,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486071733,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,9,9,http://localhost:4730/,2,0,0
+1798486071764,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,919,1390,9,9,http://localhost:4730/api/predictions/c901abc6-945c-4b87-a5dc-19cb8c9a930c,7,0,0
+1798486071733,49,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-9,,true,,1630,1789,9,9,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=_YhCFSbiYuOR2UDMj300AUw5LyRrZ1UKd32KoI04EMw&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=91vBFQWJpvM&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,49,0,0
+1798486071779,10,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,9,9,http://localhost:4730/api/models,10,0,0
+1798486071919,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,1076,1390,9,9,http://localhost:4730/api/predictions/a9d8e3bd-c74a-4151-8509-653853927355,8,0,0
+1798486072028,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,9,9,http://localhost:4730/api/predictions,17,0,0
+1798486072136,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,9,9,http://localhost:4730/,2,0,0
+1798486072199,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,1075,1390,9,9,http://localhost:4730/api/predictions/76526904-4bf0-4f57-87c0-f27e5b46fe62,7,0,0
+1798486072245,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15523,9,9,http://localhost:4730/api/data/import,15,0,0
+1798486072292,9,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,9,9,http://localhost:4730/api/models,9,0,0
+1798486072323,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15514,9,9,http://localhost:4730/api/data/import,17,0,0
+1798486072323,20,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-9,text,true,,3543,555,9,9,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,20,0,0
+1798486072415,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,12845,1362,9,9,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486072415,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12845,1362,9,9,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486072540,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,9,9,http://localhost:4730/,3,0,0
+1798486072664,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,13158,1362,10,10,http://localhost:4730/api/predictions?limit=20,11,0,0
+1798486072744,9,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486072806,10,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/5bd9c53b-6842-43f9-91dc-73a25a8f2297,10,0,0
+1798486072822,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486072837,13,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,13,0,0
+1798486072883,10,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/3dd8fc66-3c57-4272-814b-84a58f291296,10,0,0
+1798486072991,13,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,13,0,0
+1798486073054,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,12,0,0
+1798486073085,13,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,13158,1362,10,10,http://localhost:4730/api/predictions?limit=20,13,0,0
+1798486073116,13,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/96e706cd-2b6e-4d4d-ba10-f81a53a61cf8,13,0,0
+1798486073194,17,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/5bd9c53b-6842-43f9-91dc-73a25a8f2297/content,17,0,0
+1798486073194,21,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,21,0,0
+1798486073363,5,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,5,0,0
+1798486073394,14,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486073425,23,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,23,0,0
+1798486073473,13,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,13,0,0
+1798486073488,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486073581,35,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,35,0,0
+1798486073596,22,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,22,0,0
+1798486073596,25,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,25,0,0
+1798486073672,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/96e706cd-2b6e-4d4d-ba10-f81a53a61cf8/content,10,0,0
+1798486073783,24,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,24,0,0
+1798486073844,10,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,10,0,0
+1798486073859,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486073859,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/4a98172d-c179-42a7-85f7-04efd72c1322,9,0,0
+1798486073951,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486073967,36,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Load Thread Group 1-10,text,true,,8268,383,10,10,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=ErFBp9mQUsPeFAACmw8Bg3Ljz8XNkws6Nt45rmw6COQ&code_challenge_method=S256,36,0,1
+1798486074013,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/7211cb14-7728-424c-82ef-8836fc02c03f,8,0,0
+1798486074076,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/7fed0fc3-2ac2-45cc-b5e5-24d7a6c1e240,8,0,0
+1798486074107,9,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486074201,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15514,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486074310,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,13002,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486074341,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486074341,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486074388,12,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,12,0,0
+1798486074542,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/4a98172d-c179-42a7-85f7-04efd72c1322/content,6,0,0
+1798486074603,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/cb245a3f-7325-418e-917b-75949ebbdef7,8,0,0
+1798486074619,8,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486074680,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/cb245a3f-7325-418e-917b-75949ebbdef7/content,7,0,0
+1798486074696,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486074727,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/8d0335a3-1b99-4116-aa5b-ed7ea2303489,6,0,0
+1798486074743,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/66fa40ab-b57b-4e47-8804-d03666434ca5,11,0,0
+1798486074774,19,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,19,0,0
+1798486074945,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7211cb14-7728-424c-82ef-8836fc02c03f/content,8,0,0
+1798486074992,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486075007,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486075054,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/b1669411-45c8-4c0f-ab22-5fc61bb38ac3,8,0,0
+1798486075069,60,Keycloak 02 - POST Credentials,302,Found,Load Thread Group 1-10,,true,,1630,1787,10,10,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=hq68lWW9eqHhwT7rIDvNBhe6QLha37fC0Gg_t2IZSvI&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=CKbyKIqVmYo&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,60,0,0
+1798486075162,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/7d9893f1-598d-49f2-9f2e-7f3da73bb408,8,0,0
+1798486075224,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/66fa40ab-b57b-4e47-8804-d03666434ca5/content,8,0,0
+1798486075255,27,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,27,0,0
+1798486075270,15,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/8d0335a3-1b99-4116-aa5b-ed7ea2303489/content,15,0,0
+1798486075379,23,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,23,0,0
+1798486075425,33,Keycloak 03 - POST Token Exchange,200,OK,Load Thread Group 1-10,text,true,,3543,555,10,10,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,33,0,0
+1798486075471,10,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,949,1390,10,10,http://localhost:4730/api/predictions/3a502a89-aee8-4498-9553-28be378d2c2b,10,0,0
+1798486075502,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,12877,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486075549,27,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,27,0,0
+1798486075595,14,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,13,0,0
+1798486075734,12,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486075749,25,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,25,0,0
+1798486075828,10,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,1074,1390,10,10,http://localhost:4730/api/predictions/f04f25a3-0056-4fe1-8231-cd975ebea69c,10,0,0
+1798486075843,13,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12843,1362,10,10,http://localhost:4730/api/predictions?limit=20,12,0,0
+1798486075858,12,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/a808585b-7315-485b-ba32-5bedc1a2931b,12,0,0
+1798486076012,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486076058,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486076105,18,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7d9893f1-598d-49f2-9f2e-7f3da73bb408/content,18,0,0
+1798486076105,18,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/d10236a1-899c-4fee-b347-b670543f891e,18,0,0
+1798486076273,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/bdbd240b-a775-4099-b62d-a715158d374f,8,0,0
+1798486076319,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486076458,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/d7205a97-4f02-49e7-8e5c-d2e5bb519783,8,0,0
+1798486076521,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15511,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486076568,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,13155,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486076568,12,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486076645,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486076692,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,13155,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486076692,20,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486076723,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,13155,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486076723,9,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486076828,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486077030,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,21,0,0
+1798486077170,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486077201,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/d7205a97-4f02-49e7-8e5c-d2e5bb519783/content,6,0,0
+1798486077263,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486077357,11,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486077372,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486077389,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12999,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486077420,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/9c930b56-1cba-477f-9c70-469578e6df5e,11,0,0
+1798486077435,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486077451,14,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/025d4319-5228-442d-a453-c6a833a160c7,14,0,0
+1798486077559,15,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,949,1390,10,10,http://localhost:4730/api/predictions/76f71c9f-a2c6-4eb5-bef8-18021be40d61,15,0,0
+1798486077575,11,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486077653,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/9c930b56-1cba-477f-9c70-469578e6df5e/content,9,0,0
+1798486077653,22,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,22,0,0
+1798486077730,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,12,0,0
+1798486077761,20,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486077777,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486077872,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/120a75e8-4ee6-4dc2-b5b9-93358c2b116f,8,0,0
+1798486077950,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486078013,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486078029,13,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,13,0,0
+1798486078044,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486078044,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,12843,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486078075,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/025d4319-5228-442d-a453-c6a833a160c7/content,9,0,0
+1798486078151,9,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486078166,12,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/df831c02-f71a-459f-a673-a2a153adf701,12,0,0
+1798486078166,13,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486078291,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/7cf6cf36-19df-44b7-abee-b198d1420eac,7,0,0
+1798486078461,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/b7462f53-810b-40b0-9b18-3a56b08479c4,8,0,0
+1798486078508,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/120a75e8-4ee6-4dc2-b5b9-93358c2b116f/content,9,0,0
+1798486078508,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/6f9b43e9-9a7d-40c5-a7ba-6cf28550d994,9,0,0
+1798486078508,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486078571,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,13031,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486078772,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486078803,10,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486078834,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,13157,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486078834,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486078865,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7cf6cf36-19df-44b7-abee-b198d1420eac/content,7,0,0
+1798486078896,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486078911,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486079036,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/45007b9e-04b3-4c05-ae5a-d40cd9bf0ce4,9,0,0
+1798486079052,21,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,21,0,0
+1798486079037,43,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,43,0,0
+1798486079161,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486079223,17,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/6f9b43e9-9a7d-40c5-a7ba-6cf28550d994/content,17,0,0
+1798486079301,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486079317,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/45007b9e-04b3-4c05-ae5a-d40cd9bf0ce4/content,9,0,0
+1798486079379,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/2e999f1e-1a60-42bf-a26d-c695b746be53,9,0,0
+1798486079457,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486079472,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,21,0,0
+1798486079488,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/640b21fd-2c3e-45ac-9a12-404ced62cf7d,9,0,0
+1798486079488,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486079581,13,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/f402d9c6-285b-415c-b583-279804c560af,13,0,0
+1798486079689,12,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486079720,10,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/dd7d5873-ed7f-45d5-80fc-9621d1342553,10,0,0
+1798486079828,11,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486079906,10,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/82bc55aa-6311-4eb6-aa51-f6aa06465e50,10,0,0
+1798486079920,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/640b21fd-2c3e-45ac-9a12-404ced62cf7d/content,10,0,0
+1798486079950,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,13156,1362,10,10,http://localhost:4730/api/predictions?limit=20,11,0,0
+1798486079966,13,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486079996,26,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,26,0,0
+1798486080137,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486080152,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,12826,1362,10,10,http://localhost:4730/api/predictions?limit=20,11,0,0
+1798486080168,22,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,22,0,0
+1798486080321,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/b23294d7-da19-4c54-99f6-98a7f2a75255,8,0,0
+1798486080336,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486080352,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486080491,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/dd7d5873-ed7f-45d5-80fc-9621d1342553/content,9,0,0
+1798486080506,24,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,23,0,0
+1798486080585,20,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11589,1363,10,10,http://localhost:4730/api/observations?limit=20,20,0,0
+1798486080740,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/31a84df4-3447-4012-b474-4a620fde2950,9,0,0
+1798486080740,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/eefb6c0e-f10b-440d-8dd8-90f47cd6f679,9,0,0
+1798486080772,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,13154,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486080818,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/b23294d7-da19-4c54-99f6-98a7f2a75255/content,7,0,0
+1798486080911,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486080927,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486080943,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/af42bccf-674a-4485-8796-4765cc597d5e,8,0,0
+1798486081004,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/edbc0c70-f7fe-4c97-b4d6-d595d0666093,7,0,0
+1798486081049,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486081111,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486081126,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,12997,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486081158,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12997,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486081283,8,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486081330,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,21,0,0
+1798486081455,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/e8179c75-69ce-4f9e-afd5-1a224b668af3,7,0,0
+1798486081470,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12841,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486081485,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/def18cb2-4836-473a-814e-19a520dc0cbd,6,0,0
+1798486081562,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/470d1f94-b3bc-4cc0-aa77-5b6ae2043db3,8,0,0
+1798486081562,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486081703,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/edbc0c70-f7fe-4c97-b4d6-d595d0666093/content,7,0,0
+1798486081703,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,13154,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486081718,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486081749,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486081749,22,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,22,0,0
+1798486081795,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/e2062db2-9c5d-4ddc-9d15-840e05dc8c2c,9,0,0
+1798486081872,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486081872,10,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,10,0,0
+1798486082010,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/e8179c75-69ce-4f9e-afd5-1a224b668af3/content,8,0,0
+1798486082026,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486082041,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486082057,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486082072,16,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,16,0,0
+1798486082229,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486082337,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/4894ac8c-d942-44ed-9546-f3899cd76bb2,7,0,0
+1798486082368,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486082415,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/4894ac8c-d942-44ed-9546-f3899cd76bb2/content,7,0,0
+1798486082415,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486082491,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15532,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486082584,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486082600,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486082599,12,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486082615,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,21,0,0
+1798486082646,12,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,12995,1362,10,10,http://localhost:4730/api/predictions?limit=20,12,0,0
+1798486082692,28,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,28,0,0
+1798486082895,10,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486082926,10,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,10,0,0
+1798486082973,12,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486083035,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/91c6a3de-a32d-4b98-ad4c-e30748b363b4,7,0,0
+1798486083066,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486083160,9,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486083253,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/e8022837-5657-448d-9192-a5209ef81b93,7,0,0
+1798486083284,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/61770450-fc80-4d38-8264-24188e0c4b86,6,0,0
+1798486083331,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486083346,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486083425,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486083425,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15514,10,10,http://localhost:4730/api/data/import,21,0,0
+1798486083551,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,12838,1362,10,10,http://localhost:4730/api/predictions?limit=20,11,0,0
+1798486083582,8,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486083661,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/61770450-fc80-4d38-8264-24188e0c4b86/content,8,0,0
+1798486083739,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486083786,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15532,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486083818,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15511,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486083848,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/53b0ff06-0ca1-4310-bb82-46eb321d0751,8,0,0
+1798486083896,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,13152,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486084005,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/acab1c85-49bc-4aec-8829-dac606c2e083,7,0,0
+1798486084052,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/04550a3e-1a16-4e1e-857e-2544e476e3aa,7,0,0
+1798486084114,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486084191,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486084221,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/acab1c85-49bc-4aec-8829-dac606c2e083/content,8,0,0
+1798486084221,13,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,13,0,0
+1798486084237,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/91431243-c72d-46b9-9dab-fe6c34717ac4,6,0,0
+1798486084330,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/53b0ff06-0ca1-4310-bb82-46eb321d0751/content,7,0,0
+1798486084345,9,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486084361,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/1948d03e-7f06-4b94-b7b5-34bca7abf3cb,7,0,0
+1798486084439,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/a06858b1-d720-42ac-85ba-41a22a069dd5,8,0,0
+1798486084548,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486084579,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/04550a3e-1a16-4e1e-857e-2544e476e3aa/content,6,0,0
+1798486084594,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/91431243-c72d-46b9-9dab-fe6c34717ac4/content,6,0,0
+1798486084610,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486084672,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/9e57a761-cc23-4bf9-8c92-8f526e0daa38,6,0,0
+1798486084781,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,13152,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486084796,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486084889,14,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,14,0,0
+1798486084921,13,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,13,0,0
+1798486084983,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/1948d03e-7f06-4b94-b7b5-34bca7abf3cb/content,6,0,0
+1798486085014,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1074,1390,10,10,http://localhost:4730/api/predictions/956392c2-6ebe-4e2e-b1a6-184a083671d6,8,0,0
+1798486085170,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486085217,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/9e57a761-cc23-4bf9-8c92-8f526e0daa38/content,7,0,0
+1798486085263,37,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,37,0,0
+1798486085278,23,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,23,0,0
+1798486085340,16,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,15,0,0
+1798486085371,26,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,25,0,0
+1798486085402,20,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/07e9d852-38b6-434f-acac-33e52bb16135,20,0,0
+1798486085465,15,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,15,0,0
+1798486085481,40,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/97e34005-45ad-4714-9c2a-4195a05e777a,40,0,0
+1798486085512,23,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,12686,1362,10,10,http://localhost:4730/api/predictions?limit=20,23,0,0
+1798486085573,81,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,81,0,0
+1798486085573,82,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,82,0,0
+1798486085730,26,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/8539420a-eede-426f-a670-550fc9c1e6c8,26,0,0
+1798486085712,51,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,51,0,0
+1798486085835,46,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,950,1390,10,10,http://localhost:4730/api/predictions/149a7682-809a-441a-a146-13e9ce153d0c,46,0,0
+1798486085898,41,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,37,0,0
+1798486085976,48,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/41cd5287-ea73-43ae-b514-2266513876a4,48,0,0
+1798486086023,130,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,12983,1362,10,10,http://localhost:4730/api/predictions?limit=20,130,0,0
+1798486086070,95,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,95,0,0
+1798486086040,142,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,142,0,0
+1798486086147,43,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/a1372a40-8033-4e25-9069-57bba36c66b8,43,0,0
+1798486086085,108,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12842,1362,10,10,http://localhost:4730/api/predictions?limit=20,108,0,0
+1798486086240,16,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,16,0,0
+1798486086193,63,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,63,0,0
+1798486086223,70,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/8539420a-eede-426f-a670-550fc9c1e6c8/content,69,0,0
+1798486086472,20,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/41cd5287-ea73-43ae-b514-2266513876a4/content,20,0,0
+1798486086548,30,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,23,0,0
+1798486086564,23,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12842,1362,10,10,http://localhost:4730/api/predictions?limit=20,22,0,0
+1798486086625,48,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/256087ef-532e-456c-9f89-02b91df90322,48,0,0
+1798486086656,27,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/975fbf66-c955-4e13-a653-490e9805defb,27,0,0
+1798486086640,59,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,59,0,0
+1798486086811,31,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,31,0,0
+1798486086888,6,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,6,0,0
+1798486086888,30,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,29,0,0
+1798486086934,4,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,4,0,0
+1798486086980,48,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,48,0,0
+1798486087121,28,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,28,0,0
+1798486087166,16,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,16,0,0
+1798486087182,4,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486087245,15,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,15,0,0
+1798486087275,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486087307,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486087339,12,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/fb38b4fd-97fd-452b-a98c-9ce7500064a4,12,0,0
+1798486087354,13,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,12837,1362,10,10,http://localhost:4730/api/predictions?limit=20,13,0,0
+1798486087369,12,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/975fbf66-c955-4e13-a653-490e9805defb/content,12,0,0
+1798486087431,27,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,26,0,0
+1798486087462,11,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486087679,13,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486087743,24,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,24,0,0
+1798486087774,26,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,17,0,0
+1798486087805,17,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/a0997f2c-3a8b-429f-a543-a1e0680e2780,17,0,0
+1798486087820,20,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,12994,1362,10,10,http://localhost:4730/api/predictions?limit=20,20,0,0
+1798486087897,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486087914,14,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,14,0,0
+1798486087961,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486087961,24,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15511,10,10,http://localhost:4730/api/data/import,24,0,0
+1798486087992,12,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/2e3b2b60-6355-4ce5-9e57-509457d7e5b1,12,0,0
+1798486088038,26,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,26,0,0
+1798486088083,27,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,27,0,0
+1798486088239,11,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486088239,22,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,22,0,0
+1798486088255,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486088255,12,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/38e4d843-1b06-4ad1-9e85-06c277cfe540,12,0,0
+1798486088331,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,13150,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486088440,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486088503,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/38e4d843-1b06-4ad1-9e85-06c277cfe540/content,7,0,0
+1798486088533,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/3ea715ce-a295-4e74-9efd-fec58962094a,8,0,0
+1798486088595,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/63164f58-1d31-4636-84a1-cb4a3eb3a4b0,8,0,0
+1798486088688,13,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,13150,1362,10,10,http://localhost:4730/api/predictions?limit=20,13,0,0
+1798486088674,27,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,27,0,0
+1798486088827,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486088842,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/f9026142-3bd1-42d6-9401-d338e8fb2abc,6,0,0
+1798486088858,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/be99011e-85cf-4fd5-9f48-e5d323c0cf1f,6,0,0
+1798486088889,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486088951,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/008c82b1-8939-434f-9327-ca57cf2088cf,6,0,0
+1798486089169,14,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,14,0,0
+1798486089260,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/3ea715ce-a295-4e74-9efd-fec58962094a/content,10,0,0
+1798486089276,12,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/40674a0b-f6d1-4024-b5f0-fb2aa7413629,12,0,0
+1798486089431,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486089431,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/b073d1dd-3aa2-4e88-9060-8ee9288ff376,11,0,0
+1798486089478,12,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486089493,11,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/63164f58-1d31-4636-84a1-cb4a3eb3a4b0/content,11,0,0
+1798486089569,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/f9026142-3bd1-42d6-9401-d338e8fb2abc/content,9,0,0
+1798486089584,12,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/008c82b1-8939-434f-9327-ca57cf2088cf/content,12,0,0
+1798486089585,33,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,33,0,0
+1798486089803,4,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,4,0,0
+1798486089803,37,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,37,0,0
+1798486089833,16,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/40674a0b-f6d1-4024-b5f0-fb2aa7413629/content,16,0,0
+1798486089833,23,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/be99011e-85cf-4fd5-9f48-e5d323c0cf1f/content,23,0,0
+1798486089925,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486089954,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486090000,13,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486090000,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486090093,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,12678,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486090296,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,21,0,0
+1798486090296,23,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,23,0,0
+1798486090514,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,1074,1390,10,10,http://localhost:4730/api/predictions/becae555-66a7-4083-83dd-bf16c4f12338,7,0,0
+1798486090529,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/abdc4b06-cb4e-4677-aadf-eef86e781c42,7,0,0
+1798486090529,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/3cd71f90-636c-4795-98b5-82729225288b,7,0,0
+1798486090607,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/46ab20c4-b4a9-4407-bdb8-2ceca343fc6d,9,0,0
+1798486090623,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486090638,7,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486090669,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12357,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486090778,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486090794,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/01576c40-5669-4c69-bcc8-0975ed43fd34,7,0,0
+1798486090809,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/9cfe2725-9c2b-492d-b4d0-93d153d39ef9,6,0,0
+1798486090825,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/58f5e996-a8e7-45c3-8c20-854de768074e,6,0,0
+1798486090856,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486090903,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486090934,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,13150,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486091013,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,13150,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486091028,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/01576c40-5669-4c69-bcc8-0975ed43fd34/content,7,0,0
+1798486091090,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,13150,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486091152,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486091247,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,13150,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486091262,7,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486091277,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486091309,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486091356,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/ab61c05e-f24b-45fd-b85a-6ac8f4372f29,7,0,0
+1798486091418,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486091449,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12996,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486091480,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486091511,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486091698,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486091698,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486091729,7,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486091776,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486091854,5,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,5,0,0
+1798486091869,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486091869,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486091869,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/2baa9f87-dce0-4e1e-874d-7f15d8a7ddf3,11,0,0
+1798486091885,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/ab61c05e-f24b-45fd-b85a-6ac8f4372f29/content,9,0,0
+1798486092005,30,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,30,0,0
+1798486092063,13,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,13152,1362,10,10,http://localhost:4730/api/predictions?limit=20,13,0,0
+1798486092103,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486092165,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/bff73633-2c8d-4f26-941a-4a30c9dead0a,8,0,0
+1798486092180,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486092230,8,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486092339,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486092353,12,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,12,0,0
+1798486092366,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/7331ade8-4e37-498f-936e-007db940c68a,6,0,0
+1798486092370,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486092413,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/7c474c0d-2940-4849-ac16-4888b937f0e9,6,0,0
+1798486092421,8,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486092427,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486092463,14,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,14,0,0
+1798486092587,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7c474c0d-2940-4849-ac16-4888b937f0e9/content,8,0,0
+1798486092606,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7331ade8-4e37-498f-936e-007db940c68a/content,9,0,0
+1798486092681,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/22a8d93f-fea8-404a-a4e0-ebb69b21cccc,9,0,0
+1798486092691,11,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486092730,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/72d78284-0ead-4760-948f-49a8d72ac800,9,0,0
+1798486092851,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486092870,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/499a38d9-f51c-488d-a39a-e55e8d946b66,6,0,0
+1798486092927,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/bff73633-2c8d-4f26-941a-4a30c9dead0a/content,7,0,0
+1798486092985,24,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,24,0,0
+1798486092988,22,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,22,0,0
+1798486093115,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486093150,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,12683,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486093138,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486093183,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/3547bf7a-21af-4942-85f9-0e5f26fa88ae,8,0,0
+1798486093252,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/72d78284-0ead-4760-948f-49a8d72ac800/content,7,0,0
+1798486093268,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/499a38d9-f51c-488d-a39a-e55e8d946b66/content,7,0,0
+1798486093322,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/591f04ae-364c-4b09-8feb-f0c8546e7495,6,0,0
+1798486093330,7,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486093383,20,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486093481,9,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486093546,21,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,21,0,0
+1798486093663,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/77f88b39-3b53-48e6-a0e4-cf0ab1a16bbc,8,0,0
+1798486093665,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486093672,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486093699,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15532,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486093762,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486093770,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/591f04ae-364c-4b09-8feb-f0c8546e7495/content,9,0,0
+1798486093782,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/0567d13b-dba1-4240-87e4-06c2c2e1d2ac,11,0,0
+1798486093849,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,12400,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486093919,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/ea71ca43-f33b-4649-a445-187aa991bddc,8,0,0
+1798486093943,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,950,1390,10,10,http://localhost:4730/api/predictions/c83dcbf6-754b-4617-b497-de1f1d7b5a1b,8,0,0
+1798486093961,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,13028,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486093984,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486094004,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486094039,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12996,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486094062,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/a6ba6069-a86b-4cde-ae78-5ba8cdc7c109,8,0,0
+1798486094253,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1074,1390,10,10,http://localhost:4730/api/predictions/f6f70b6a-fed5-4177-865f-6e174c8875e5,8,0,0
+1798486094470,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/a6ba6069-a86b-4cde-ae78-5ba8cdc7c109/content,7,0,0
+1798486094492,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486094523,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/ea71ca43-f33b-4649-a445-187aa991bddc/content,9,0,0
+1798486094527,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,12996,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486094536,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/3eac82d6-e935-417e-8130-5a27606df3e6,8,0,0
+1798486094555,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486094564,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486094602,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/ebf19ac1-1ece-49e7-be3d-21eaed2ae648,7,0,0
+1798486094617,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,12996,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486094670,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486094701,8,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486094764,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/2c5129e0-f654-492b-a633-e2f35ee21098,9,0,0
+1798486094879,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486094907,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486094920,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486095067,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486095086,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,13001,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486095112,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486095154,5,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/3eac82d6-e935-417e-8130-5a27606df3e6/content,5,0,0
+1798486095258,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486095263,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,12986,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486095281,13,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486095295,12,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486095398,12,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486095395,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486095543,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486095583,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486095631,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486095703,20,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486095755,9,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/9002979f-7e88-4557-b395-e0201d370b76,9,0,0
+1798486095761,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486095781,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486095783,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486095848,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486096028,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/9b9068dd-b022-4374-a686-5fe36d90059a,11,0,0
+1798486096066,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/1d680d49-2cc9-49a4-a20f-965728f210e6,9,0,0
+1798486096081,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/91637dff-a30c-4615-b823-88d0b68f63e3,9,0,0
+1798486096161,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486096192,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486096216,12,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486096381,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/2820255c-3668-4a11-85a6-a7def59f705a,11,0,0
+1798486096482,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/9b9068dd-b022-4374-a686-5fe36d90059a/content,10,0,0
+1798486096493,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/ce3f25cd-7224-4d11-a07c-a6aff577d61d,8,0,0
+1798486096586,9,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486096598,9,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486096643,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,13156,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486096672,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15511,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486096724,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/1d680d49-2cc9-49a4-a20f-965728f210e6/content,7,0,0
+1798486096741,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486096858,20,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486096884,12,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,12,0,0
+1798486096910,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/91637dff-a30c-4615-b823-88d0b68f63e3/content,7,0,0
+1798486096944,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486096966,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/ce3f25cd-7224-4d11-a07c-a6aff577d61d/content,7,0,0
+1798486096972,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/49df55bb-1466-49bf-98a6-1c89ccdc40b8,6,0,0
+1798486097070,13,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,13,0,0
+1798486097088,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/eed693b7-3b38-44d6-a895-a60dba7991b8,7,0,0
+1798486097294,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,13157,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486097419,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/593ee142-6cb6-4d3a-aceb-b11f1b239c40,6,0,0
+1798486097451,19,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,19,0,0
+1798486097503,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/eed693b7-3b38-44d6-a895-a60dba7991b8/content,6,0,0
+1798486097570,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/7e122617-c379-4af7-ad0b-1baecf86adbb,7,0,0
+1798486097601,19,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,19,0,0
+1798486097617,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,12845,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486097675,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486097724,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486097742,13,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,13,0,0
+1798486097920,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7e122617-c379-4af7-ad0b-1baecf86adbb/content,6,0,0
+1798486097938,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,950,1390,10,10,http://localhost:4730/api/predictions/9c4b5466-1ef5-4f17-befd-c176bed54d02,8,0,0
+1798486098012,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486098007,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,1074,1390,10,10,http://localhost:4730/api/predictions/17ff7bb3-f850-4bb6-b852-039860c257bb,7,0,0
+1798486097998,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486098015,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486098141,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/a016753d-90b4-4a12-a82d-dc94406451c0,7,0,0
+1798486098156,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/593ee142-6cb6-4d3a-aceb-b11f1b239c40/content,6,0,0
+1798486098195,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486098196,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/abb40026-d4d9-48ff-aa28-3269274f96ea,9,0,0
+1798486098415,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,13002,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486098483,8,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486098489,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,13002,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486098676,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486098744,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486098748,8,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486098757,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486098750,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486098787,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/1e4b3a6e-68e5-4f13-b0d0-383df01bf6d6,6,0,0
+1798486098813,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/abb40026-d4d9-48ff-aa28-3269274f96ea/content,6,0,0
+1798486098834,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486098875,13,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,13,0,0
+1798486098891,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12530,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486098945,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486099052,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486099061,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,13156,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486099169,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/a9a7c4ed-f8df-4c7c-abc6-23f4d044bc8d,6,0,0
+1798486099232,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,13156,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486099326,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/c543d0a1-712d-47ac-b478-bf9c5d915eb3,6,0,0
+1798486099437,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/c80c46cd-31f1-4419-8aa8-6b0a9206c9c9,6,0,0
+1798486099434,9,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486099493,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/c92cd2ac-4a3f-42e6-9f42-c67146caab20,8,0,0
+1798486099494,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486099613,6,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,6,0,0
+1798486099640,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486099661,11,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486099754,14,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,14,0,0
+1798486099810,3,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,3,0,0
+1798486099823,12,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486099826,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/c543d0a1-712d-47ac-b478-bf9c5d915eb3/content,10,0,0
+1798486099832,23,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,23,0,0
+1798486099908,22,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,22,0,0
+1798486099990,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,21,0,0
+1798486100026,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,13000,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486100024,11,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,13000,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486100067,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486100169,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/9eaeb46e-fc7d-40d9-8a90-641bfce2795a,8,0,0
+1798486100171,10,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,10,0,0
+1798486100305,16,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,16,0,0
+1798486100326,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486100456,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/bfc90246-34c2-4097-80c8-b3d1eb87c8c4,6,0,0
+1798486100499,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486100565,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486100611,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/a80796dd-aa28-4803-bd42-9cbb74ea2509,8,0,0
+1798486100623,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/2f75de3f-1c56-4cc0-a942-8126f03ef0f8,7,0,0
+1798486100625,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486100698,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486100751,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/2f75de3f-1c56-4cc0-a942-8126f03ef0f8/content,6,0,0
+1798486100790,9,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,9,0,0
+1798486100896,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486100901,5,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/bfc90246-34c2-4097-80c8-b3d1eb87c8c4/content,5,0,0
+1798486100975,8,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486101038,8,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486101070,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/d068ccd8-01e6-4a4c-b5d0-5399824e78b6,7,0,0
+1798486101157,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486101203,6,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,6,0,0
+1798486101236,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/9eaeb46e-fc7d-40d9-8a90-641bfce2795a/content,6,0,0
+1798486101239,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,13158,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486101234,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15511,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486101249,12,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,12,0,0
+1798486101327,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/bae08bbe-2f0c-4d96-ab10-808b34a28aa8,6,0,0
+1798486101360,14,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,14,0,0
+1798486101382,5,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/24947ebd-8ab4-459e-8607-93f619a732df,5,0,0
+1798486101415,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/24947ebd-8ab4-459e-8607-93f619a732df/content,6,0,0
+1798486101463,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/d068ccd8-01e6-4a4c-b5d0-5399824e78b6/content,6,0,0
+1798486101485,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15514,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486101572,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/2d15949a-4dd8-42f7-861b-bb7ec72bc2f3,7,0,0
+1798486101637,45,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/2a0f1696-8a81-4caa-9ebe-a27e5df8f7a6,45,0,0
+1798486101658,33,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/88a6888f-baa4-401e-8502-c3c2838fd403,33,0,0
+1798486101625,76,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,76,0,0
+1798486101761,24,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,24,0,0
+1798486101774,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/b534c86d-e1c1-449a-ad75-dc20ea7e3584,11,0,0
+1798486101765,23,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,23,0,0
+1798486101806,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486101963,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/b534c86d-e1c1-449a-ad75-dc20ea7e3584/content,9,0,0
+1798486101980,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/2a0f1696-8a81-4caa-9ebe-a27e5df8f7a6/content,7,0,0
+1798486102063,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486102094,11,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,11,0,0
+1798486102130,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/bae08bbe-2f0c-4d96-ab10-808b34a28aa8/content,8,0,0
+1798486102195,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,12999,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486102378,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/964b7ab8-0f9c-4e41-bfe6-bf55d40a79f8,8,0,0
+1798486102424,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/d75deefe-6803-4f77-96fb-f8b0bf9c8dd1,7,0,0
+1798486102466,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486102461,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/93460e4e-3f86-4609-8986-9ad2d736105c,7,0,0
+1798486102483,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/2d15949a-4dd8-42f7-861b-bb7ec72bc2f3/content,6,0,0
+1798486102578,19,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,19,0,0
+1798486102602,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486102605,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486102742,23,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,23,0,0
+1798486102809,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486102868,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,12529,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486102915,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12529,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486102937,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/a01455b9-d1dc-4b2a-914b-7eb0a9656db6,6,0,0
+1798486102991,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/7db06ac9-2a20-4c0d-b0bf-0e97a82483d8,6,0,0
+1798486103034,14,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,14,0,0
+1798486103068,7,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486103073,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486103167,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/9ca0f65d-c484-4543-963f-5e710dcf19e4,7,0,0
+1798486103173,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486103311,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486103328,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/edec2be6-2bfa-494e-84eb-d09a60f16228,6,0,0
+1798486103396,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486103456,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486103513,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486103521,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,12998,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486103534,6,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,6,0,0
+1798486103611,6,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,6,0,0
+1798486103671,7,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486103728,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/09bfaac7-5f3b-44e1-b903-a96ca99ffb2c,6,0,0
+1798486103905,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486103919,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486103944,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486104014,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486104091,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486104095,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486104134,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486104268,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486104341,6,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,6,0,0
+1798486104376,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486104427,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486104440,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/994e4a00-12fd-460a-a8bb-b91265b4eafd,6,0,0
+1798486104456,6,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,6,0,0
+1798486104492,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486104509,14,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,14,0,0
+1798486104525,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,13155,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486104587,8,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486104720,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486104788,6,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/994e4a00-12fd-460a-a8bb-b91265b4eafd/content,6,0,0
+1798486104853,8,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486104923,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,21,0,0
+1798486105010,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/c50aa2a0-9666-41cc-bf3f-3bdee63af33e,6,0,0
+1798486105035,7,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486105064,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/b2f46bb4-5f4e-4557-9c4e-01e9d3740c9e,6,0,0
+1798486105078,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486105156,7,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486105204,19,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,19,0,0
+1798486105378,10,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,10,0,0
+1798486105400,52,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,52,0,0
+1798486105455,17,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/7847a89e-d134-4d36-9a81-7757c9b7fcb1,17,0,0
+1798486105590,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486105602,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486105608,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15523,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486105631,10,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/b2f46bb4-5f4e-4557-9c4e-01e9d3740c9e/content,10,0,0
+1798486105663,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486105760,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/dbacd3d8-6a1f-402a-8bab-726791f2e112,9,0,0
+1798486105818,9,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/c50aa2a0-9666-41cc-bf3f-3bdee63af33e/content,9,0,0
+1798486105913,20,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15520,10,10,http://localhost:4730/api/data/import,20,0,0
+1798486105971,22,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,22,0,0
+1798486105985,15,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/bf2d1f68-6651-4cf8-893e-09a99a6190e1,15,0,0
+1798486105994,11,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/71d466d2-256c-451e-84f8-eac8b0d8e62c,11,0,0
+1798486106081,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/fbf41c57-118a-4464-baae-8e04a971bfb4,9,0,0
+1798486106152,23,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,23,0,0
+1798486106190,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/e5a259f9-d1c5-4ee4-8fca-b2011c2ae2f5,9,0,0
+1798486106327,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/7847a89e-d134-4d36-9a81-7757c9b7fcb1/content,8,0,0
+1798486106407,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,13000,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486106458,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/dbacd3d8-6a1f-402a-8bab-726791f2e112/content,7,0,0
+1798486106470,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/fbf41c57-118a-4464-baae-8e04a971bfb4/content,8,0,0
+1798486106521,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486106529,15,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,15,0,0
+1798486106549,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486106580,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/71d466d2-256c-451e-84f8-eac8b0d8e62c/content,7,0,0
+1798486106575,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486106676,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/e5a259f9-d1c5-4ee4-8fca-b2011c2ae2f5/content,7,0,0
+1798486106768,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/e8727cb9-a83c-4c5c-8792-b9c4d322789a,7,0,0
+1798486106806,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/1ad14400-d289-4b1f-b7b8-cb64e4b7554c,7,0,0
+1798486106949,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486106967,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486107023,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/2722c1c5-17f5-4a8a-a296-39a77c0918bb,6,0,0
+1798486107150,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/186f074f-b5f4-4406-b6de-aae6db2673d1,7,0,0
+1798486107161,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/772826f0-f833-4a2b-b098-5b1515ae9e2c,7,0,0
+1798486107222,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/e8727cb9-a83c-4c5c-8792-b9c4d322789a/content,8,0,0
+1798486107240,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/1d296034-beaa-4a2e-9578-b606b99db4dc,8,0,0
+1798486107259,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/b7e33ed4-58cd-4e52-8398-34b743d458b6,6,0,0
+1798486107273,23,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,23,0,0
+1798486107351,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486107506,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/772826f0-f833-4a2b-b098-5b1515ae9e2c/content,7,0,0
+1798486107564,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,12844,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486107583,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/d6813370-3bcc-4cf7-b2d9-8f3d3a9ce857,7,0,0
+1798486107681,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,12844,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486107725,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486107751,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,12844,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486107940,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,12844,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486107948,5,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/b7c60edf-ae0b-456c-aa65-bbf5348c8fa3,5,0,0
+1798486108042,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486108054,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12875,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486108088,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,19,0,0
+1798486108255,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486108305,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486108320,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,12845,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486108324,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486108449,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,12838,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486108461,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/e56aef0e-4258-4588-869b-a2cd7981e438,7,0,0
+1798486108547,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486108558,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486108627,7,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486108629,6,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,6,0,0
+1798486108667,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486108680,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486108709,6,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,6,0,0
+1798486108787,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486108788,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/3c2ad382-9d1b-44a1-bb7d-6a533b96897b,7,0,0
+1798486108938,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486108951,6,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,6,0,0
+1798486109054,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,12876,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486109142,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486109203,17,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15514,10,10,http://localhost:4730/api/data/import,17,0,0
+1798486109252,7,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486109269,7,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,13158,1362,10,10,http://localhost:4730/api/predictions?limit=20,7,0,0
+1798486109298,7,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486109340,7,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486109350,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486109337,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486109459,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486109505,15,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,15,0,0
+1798486109537,5,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/960f9474-0178-4a75-bdd8-a5674b9d252c,5,0,0
+1798486109560,7,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486109565,6,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,6,0,0
+1798486109579,5,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/960f9474-0178-4a75-bdd8-a5674b9d252c/content,5,0,0
+1798486109580,6,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,6,0,0
+1798486109585,10,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,10,10,http://localhost:4730/api/images/f922a622-70b3-4218-8bb2-c06db40af794,10,0,0
+1798486109744,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486109731,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,21,0,0
+1798486109818,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/052f3098-ed62-423e-a570-2b5e9a02ef01,8,0,0
+1798486109864,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486109943,17,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-8,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,17,0,0
+1798486109959,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-6,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486109964,7,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486109973,11,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-5,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,11,0,0
+1798486109976,8,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486110144,12,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15535,10,10,http://localhost:4730/api/data/import,12,0,0
+1798486110169,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-7,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/f922a622-70b3-4218-8bb2-c06db40af794/content,8,0,0
+1798486110256,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/052f3098-ed62-423e-a570-2b5e9a02ef01/content,8,0,0
+1798486110370,9,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,10,10,http://localhost:4730/api/images/50cd42cf-7cea-4243-a523-507c7e610466,9,0,0
+1798486110449,53,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-8,text,true,,1074,1390,10,10,http://localhost:4730/api/predictions/06ea3893-8ad5-4b6d-bbb4-cf98140b4c3b,53,0,0
+1798486110427,75,API 03 - GET /api/images/{id},200,,Load Thread Group 1-5,text,true,,895,1385,10,10,http://localhost:4730/api/images/15de3b96-9ddd-4858-9be5-5d7c963dd8da,75,0,0
+1798486110575,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-3,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486110589,19,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,19,0,0
+1798486110629,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-10,text,true,,895,1385,10,10,http://localhost:4730/api/images/dff060a6-565c-4a32-9bac-239b58750144,7,0,0
+1798486110717,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/50cd42cf-7cea-4243-a523-507c7e610466/content,7,0,0
+1798486110725,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,10,10,http://localhost:4730/api/images/ede044a0-2cea-4e88-b5a5-4ad373d0eff3,6,0,0
+1798486110840,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-5,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/15de3b96-9ddd-4858-9be5-5d7c963dd8da/content,7,0,0
+1798486110881,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-6,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486110880,18,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-4,text,true,,955,15517,10,10,http://localhost:4730/api/data/import,18,0,0
+1798486110931,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-8,text,true,,12999,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486110941,18,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-7,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,18,0,0
+1798486110949,13,API 01 - GET /api/models,200,,Load Thread Group 1-6,text,true,,1211,1348,10,10,http://localhost:4730/api/models,13,0,0
+1798486111062,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/9112f685-9d2c-41fc-b2c1-e1034fc4d95c,7,0,0
+1798486111151,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-2,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/ede044a0-2cea-4e88-b5a5-4ad373d0eff3/content,7,0,0
+1798486111205,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-4,text,true,,895,1385,10,10,http://localhost:4730/api/images/61754e67-d16c-416e-a693-8c4263790b4f,8,0,0
+1798486111259,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-3,text,true,,895,1385,10,10,http://localhost:4730/api/images/70ea6cd3-f4e2-40f3-b9a1-12cb76bf6ca0,6,0,0
+1798486111272,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-10,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/dff060a6-565c-4a32-9bac-239b58750144/content,8,0,0
+1798486111347,13,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-8,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,12,0,0
+1798486111428,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-9,text,true,,13157,1362,10,10,http://localhost:4730/api/predictions?limit=20,10,0,0
+1798486111413,25,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-1,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,25,0,0
+1798486111474,13,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-6,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,13,0,0
+1798486111486,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-5,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486111490,15,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-2,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,15,0,0
+1798486111561,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-1,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/fd82355c-2bf4-4739-a5ce-d261ee2cd383,7,0,0
+1798486111575,7,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-7,text,true,,1076,1390,10,10,http://localhost:4730/api/predictions/79a4281b-9d1e-4236-a1c2-46076557dc94,7,0,0
+1798486111572,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-10,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486111644,8,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-9,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,8,0,0
+1798486111731,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-3,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/70ea6cd3-f4e2-40f3-b9a1-12cb76bf6ca0/content,8,0,0
+1798486111736,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-4,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/61754e67-d16c-416e-a693-8c4263790b4f/content,8,0,0
+1798486111815,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-2,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/90f42cd5-8e2d-42cb-b266-3b1844fe1f4f,8,0,0
+1798486111829,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-9,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486111905,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-8,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486111939,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-5,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/abdbb13f-0e99-49df-a9c7-af4021cf5c7f,8,0,0
+1798486111981,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-7,text,true,,12532,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486112036,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-1,text,true,,12532,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486112069,8,API 03 - GET /api/images/{id},200,,Load Thread Group 1-6,text,true,,895,1385,10,10,http://localhost:4730/api/images/23390e37-eca2-49d5-99ac-62e7655c3d67,8,0,0
+1798486112081,22,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-4,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,22,0,0
+1798486112184,20,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-3,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,20,0,0
+1798486112227,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-2,text,true,,12841,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486112257,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-10,text,true,,1075,1390,10,10,http://localhost:4730/api/predictions/4ed38391-d855-4688-b8de-d58f3eec0aa7,8,0,0
+1798486112347,11,API 01 - GET /api/models,200,,Load Thread Group 1-9,text,true,,1211,1348,10,10,http://localhost:4730/api/models,11,0,0
+1798486112363,10,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-10,text,true,,12841,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486112391,10,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-1,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,10,0,0
+1798486112473,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-7,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486112499,10,API 01 - GET /api/models,200,,Load Thread Group 1-8,text,true,,1211,1348,10,10,http://localhost:4730/api/models,10,0,0
+1798486112510,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-5,text,true,,12841,1362,10,10,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486112644,11,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-4,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/77bcef2c-059f-4b84-969d-cc432c50a915,11,0,0
+1798486112666,21,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-9,text,true,,955,15508,10,10,http://localhost:4730/api/data/import,21,0,0
+1798486112838,8,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-3,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/34eeff85-892f-4d14-ada8-f26623d6fe47,8,0,0
+1798486112846,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-10,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486112858,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-1,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486112874,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-2,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486112957,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-10,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486112983,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-2,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486112986,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-8,text,true,,955,15538,10,10,http://localhost:4730/api/data/import,16,0,0
+1798486113033,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-9,text,true,,895,1385,10,10,http://localhost:4730/api/images/762c7d4d-d878-4598-b6fa-920dcd812008,6,0,0
+1798486113123,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-7,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486113226,7,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-5,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,7,0,0
+1798486113290,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-6,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/23390e37-eca2-49d5-99ac-62e7655c3d67/content,7,0,0
+1798486113338,9,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-4,text,true,,13157,1362,10,10,http://localhost:4730/api/predictions?limit=20,9,0,0
+1798486113406,6,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-3,text,true,,13157,1362,10,10,http://localhost:4730/api/predictions?limit=20,6,0,0
+1798486113492,7,API 01 - GET /api/models,200,,Load Thread Group 1-2,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486113497,8,API 01 - GET /api/models,200,,Load Thread Group 1-10,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486113508,6,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-3,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,6,0,0
+1798486113540,7,API 01 - GET /api/models,200,,Load Thread Group 1-7,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486113647,7,API 03 - GET /api/images/{id},200,,Load Thread Group 1-8,text,true,,895,1385,10,10,http://localhost:4730/api/images/34eb0a3a-e300-4d79-b907-f3957912fd53,7,0,0
+1798486113684,9,API 13 - GET /api/observations?limit=20,200,,Load Thread Group 1-4,text,true,,11596,1363,10,10,http://localhost:4730/api/observations?limit=20,9,0,0
+1798486113705,7,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-9,bin,true,,14361,1393,10,10,http://localhost:4730/api/images/762c7d4d-d878-4598-b6fa-920dcd812008/content,7,0,0
+1798486113813,1,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-5,text,true,,758,143,10,10,http://localhost:4730/,1,0,0
+1798486113803,16,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-6,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,16,0,0
+1798486113837,11,API 05 - POST /api/predictions (DnCNN),202,,Load Thread Group 1-9,text,true,,1000,1564,10,10,http://localhost:4730/api/predictions,11,0,0
+1798486113975,14,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-2,text,true,,955,15532,10,10,http://localhost:4730/api/data/import,14,0,0
+1798486114010,11,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-7,text,true,,955,15529,10,10,http://localhost:4730/api/data/import,11,0,0
+1798486114084,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-3,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486114105,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-6,text,true,,919,1390,10,10,http://localhost:4730/api/predictions/c3926af9-1e9a-4b5a-8ff4-4ed61e7fcc30,6,0,0
+1798486114117,2,Public 01 - GET / (Frontend),200,OK,Load Thread Group 1-4,text,true,,758,143,10,10,http://localhost:4730/,2,0,0
+1798486114117,8,API 01 - GET /api/models,200,,Load Thread Group 1-1,text,true,,1211,1348,10,10,http://localhost:4730/api/models,8,0,0
+1798486114179,11,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-1,text,true,,955,15526,10,10,http://localhost:4730/api/data/import,11,0,0
+1798486114199,7,API 01 - GET /api/models,200,,Load Thread Group 1-5,text,true,,1211,1348,10,10,http://localhost:4730/api/models,7,0,0
+1798486114309,6,API 06 - GET /api/predictions/{id},200,,Load Thread Group 1-9,text,true,,1075,1390,9,9,http://localhost:4730/api/predictions/c3d51509-b86a-4013-870c-844e467f4a2f,6,0,0
+1798486114301,16,API 02 - POST /api/data/import (Noisy PNG),201,,Load Thread Group 1-10,text,true,,955,15508,8,8,http://localhost:4730/api/data/import,16,0,0
+1798486114366,10,API 03 - GET /api/images/{id},200,,Load Thread Group 1-1,text,true,,895,1385,7,7,http://localhost:4730/api/images/fcaa2144-50b6-42bc-8f0e-fb7b374c32f7,10,0,0
+1798486114396,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-8,bin,true,,14361,1393,7,7,http://localhost:4730/api/images/34eb0a3a-e300-4d79-b907-f3957912fd53/content,8,0,0
+1798486114429,8,API 04 - GET /api/images/{id}/content,200,,Load Thread Group 1-1,bin,true,,14361,1393,6,6,http://localhost:4730/api/images/fcaa2144-50b6-42bc-8f0e-fb7b374c32f7/content,8,0,0
+1798486114429,8,API 12 - GET /api/predictions?limit=20,200,,Load Thread Group 1-6,text,true,,13155,1362,6,6,http://localhost:4730/api/predictions?limit=20,8,0,0
+1798486114471,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-7,text,true,,895,1385,4,4,http://localhost:4730/api/images/49143784-3881-4b26-8d7f-212c7f057006,6,0,0
+1798486114493,6,API 03 - GET /api/images/{id},200,,Load Thread Group 1-2,text,true,,895,1385,3,3,http://localhost:4730/api/images/b6048d67-e4d2-4bd7-93dd-a362d517d87f,6,0,0
+1798486114491,8,API 01 - GET /api/models,200,,Load Thread Group 1-3,text,true,,1211,1348,3,3,http://localhost:4730/api/models,8,0,0
+1798486114660,8,API 01 - GET /api/models,200,,Load Thread Group 1-4,text,true,,1211,1348,1,1,http://localhost:4730/api/models,8,0,0

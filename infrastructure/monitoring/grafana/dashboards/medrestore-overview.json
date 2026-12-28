@@ -104,11 +104,15 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "RabbitMQ — Messages en attente par queue",
+      "title": "RabbitMQ — Messages (total, prêts, débit pub/ack)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 21 },
       "datasource": { "type": "prometheus", "uid": "medrestore-prometheus" },
       "targets": [
-        { "expr": "rabbitmq_queue_messages{queue=~\"restoration.*|comparison.*\"}", "legendFormat": "{{queue}}" }
+        { "expr": "rabbitmq_queue_messages", "legendFormat": "Messages en attente (total)" },
+        { "expr": "rabbitmq_queue_messages_ready", "legendFormat": "Prêts (ready)" },
+        { "expr": "rabbitmq_queue_messages_unacked", "legendFormat": "En cours (unacked)" },
+        { "expr": "rate(rabbitmq_queue_messages_published_total[1m])", "legendFormat": "Publiés / s" },
+        { "expr": "rate(rabbitmq_queue_messages_acked_total[1m])", "legendFormat": "Traités (ack) / s" }
       ]
     },
     {

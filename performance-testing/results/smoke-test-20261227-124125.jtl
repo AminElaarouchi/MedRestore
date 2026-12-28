@@ -1,0 +1,404 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798375297083,38,Public 01 - GET / (Frontend),200,OK,Smoke Thread Group (1 User) 1-1,text,true,,758,143,1,1,http://localhost:4730/,38,0,30
+1798375297125,19,Public 02 - GET Keycloak OIDC Discovery,200,OK,Smoke Thread Group (1 User) 1-1,text,true,,6956,198,1,1,http://localhost:4730/auth/realms/medrestore/.well-known/openid-configuration,19,0,0
+1798375297144,54,Security 03 - GET /api/models (Unauthenticated -> 401),401,,Smoke Thread Group (1 User) 1-1,text,true,,604,153,1,1,http://localhost:4730/api/models,54,0,0
+1798375298497,241,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Smoke Thread Group (1 User) 1-1,text,true,,8268,383,1,1,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=ZazZ7U2c5_1VfCMK4XKwjQrX-ohyikmcBmcjmRb3hyI&code_challenge_method=S256,240,0,0
+1798375298819,78,Keycloak 02 - POST Credentials,400,Bad Request,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[400]]]
+
+****** comparison: [[[302]]]
+
+/",587,548,1,1,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=oww0_GO1zZaK3cg8TSmGctIvP2IQTzEl4NTIBWcA8k0&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=TbkqRbM3skc&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,78,0,0
+1798375298899,22,Keycloak 03 - POST Token Exchange,400,Bad Request,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[4]]]00
+
+****** comparison: [[[2]]]00
+
+/",424,463,1,1,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,22,0,0
+1798375298986,195,API 01 - GET /api/models,401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,186,1,1,http://localhost:4730/api/models,195,0,0
+1798375299200,22,API 02 - POST /api/data/import (Noisy PNG),401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[4]]]01
+
+****** comparison: [[[2]]]01
+
+/",604,14364,1,1,http://localhost:4730/api/data/import,22,0,0
+1798375299224,7,API 03 - GET /api/images/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,196,1,1,http://localhost:4730/api/images/NOT_FOUND,7,0,0
+1798375299233,6,API 04 - GET /api/images/{id}/content,401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,204,1,1,http://localhost:4730/api/images/NOT_FOUND/content,6,0,0
+1798375299241,7,API 05 - POST /api/predictions (DnCNN),401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[202]]]
+
+/",604,374,1,1,http://localhost:4730/api/predictions,6,0,0
+1798375299249,7,API 06 - POST /api/data/import (Reference PNG),401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[4]]]01
+
+****** comparison: [[[2]]]01
+
+/",604,3532,1,1,http://localhost:4730/api/data/import,7,0,0
+1798375299258,5,API 07 - POST /api/predictions (U-Net),401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[202]]]
+
+/",604,372,1,1,http://localhost:4730/api/predictions,5,0,0
+1798375300317,6,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,6,0,0
+1798375301346,7,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,7,0,0
+1798375302358,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375303370,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375304385,4,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375305397,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375306408,6,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375307421,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375308434,4,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375309442,6,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,6,0,0
+1798375310456,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375311470,6,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375312478,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375313489,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375314504,5,API 08 - GET /api/predictions/{dncnnId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375315534,6,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,6,0,0
+1798375316546,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375317560,3,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,3,0,0
+1798375318578,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375319594,5,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375320605,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375321613,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375322634,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375323646,5,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375324666,5,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375325685,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375326701,5,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375327710,4,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,4,0,0
+1798375328723,5,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,5,0,0
+1798375329732,3,API 09 - GET /api/predictions/{unetId},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/predictions/NOT_FOUND,3,0,0
+1798375329738,7,API 10 - POST /api/comparisons,401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[202]]]
+
+/",604,400,1,1,http://localhost:4730/api/comparisons,7,0,0
+1798375330792,5,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,5,0,0
+1798375331800,4,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,4,0,0
+1798375332810,4,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,4,0,0
+1798375333824,5,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,5,0,0
+1798375334838,4,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,3,0,0
+1798375335850,5,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,5,0,0
+1798375336868,4,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,4,0,0
+1798375337880,5,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,5,0,0
+1798375338888,4,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,4,0,0
+1798375339899,5,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,5,0,0
+1798375340911,6,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,6,0,0
+1798375341922,6,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,6,0,0
+1798375342935,4,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,4,0,0
+1798375343949,3,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,3,0,0
+1798375344957,6,API 11 - GET /api/observations/{id},401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,202,1,1,http://localhost:4730/api/observations/NOT_FOUND,6,0,0
+1798375344964,5,API 12 - GET /api/predictions?limit=20,401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,200,1,1,http://localhost:4730/api/predictions?limit=20,5,0,0
+1798375344970,5,API 13 - GET /api/observations?limit=20,401,,Smoke Thread Group (1 User) 1-1,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[401]]]
+
+****** comparison: [[[200]]]
+
+/",604,201,1,1,http://localhost:4730/api/observations?limit=20,4,0,0

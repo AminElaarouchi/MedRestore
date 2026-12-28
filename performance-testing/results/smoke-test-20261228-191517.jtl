@@ -1,0 +1,23 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798485326826,67,Public 01 - GET / (Frontend),200,OK,Smoke Thread Group (1 User) 1-1,text,true,,758,143,1,1,http://localhost:4730/,67,0,50
+1798485326899,17,Public 02 - GET Keycloak OIDC Discovery,200,OK,Smoke Thread Group (1 User) 1-1,text,true,,6956,198,1,1,http://localhost:4730/auth/realms/medrestore/.well-known/openid-configuration,16,0,0
+1798485326917,12,Security 03 - GET /api/models (Unauthenticated -> 401),401,,Smoke Thread Group (1 User) 1-1,text,true,,604,153,1,1,http://localhost:4730/api/models,12,0,0
+1798485329585,238,Keycloak 01 - GET OIDC Authorize (PKCE S256),200,OK,Smoke Thread Group (1 User) 1-1,text,true,,8270,383,1,1,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/auth?client_id=medrestore-web&redirect_uri=http%3A%2F%2Flocalhost%3A4730%2F&response_type=code&scope=openid&code_challenge=Qz05R30CY4uNgeWHe0Ke6qJ4ARpu6nKxyhA8d_gdp6I&code_challenge_method=S256,238,0,0
+1798485330371,388,Keycloak 02 - POST Credentials,302,Found,Smoke Thread Group (1 User) 1-1,,true,,1630,1789,1,1,http://localhost:4730/auth/realms/medrestore/login-actions/authenticate?session_code=2jsiBvBuGPQKn4NzqZs2K4XitXJZqFT7X_35o46LS7c&execution=7f2654c3-da70-45f6-af99-2e8ad6d18383&client_id=medrestore-web&tab_id=kPtjbMER3fg&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6NDczMC8iLCJydCI6ImNvZGUifQ,388,0,0
+1798485330762,116,Keycloak 03 - POST Token Exchange,200,OK,Smoke Thread Group (1 User) 1-1,text,true,,3543,555,1,1,http://localhost:4730/auth/realms/medrestore/protocol/openid-connect/token,116,0,0
+1798485331004,360,API 01 - GET /api/models,200,,Smoke Thread Group (1 User) 1-1,text,true,,1211,1348,1,1,http://localhost:4730/api/models,358,0,0
+1798485331410,461,API 02 - POST /api/data/import (Noisy PNG),201,,Smoke Thread Group (1 User) 1-1,text,true,,955,15538,1,1,http://localhost:4730/api/data/import,461,0,0
+1798485331874,140,API 03 - GET /api/images/{id},200,,Smoke Thread Group (1 User) 1-1,text,true,,895,1385,1,1,http://localhost:4730/api/images/84fffd9e-e25d-45de-af8b-0768a8e2162f,140,0,0
+1798485332016,48,API 04 - GET /api/images/{id}/content,200,,Smoke Thread Group (1 User) 1-1,bin,true,,14361,1393,1,1,http://localhost:4730/api/images/84fffd9e-e25d-45de-af8b-0768a8e2162f/content,48,0,0
+1798485332066,89,API 05 - POST /api/predictions (DnCNN),202,,Smoke Thread Group (1 User) 1-1,text,true,,1000,1564,1,1,http://localhost:4730/api/predictions,89,0,0
+1798485332158,56,API 06 - POST /api/data/import (Reference PNG),201,,Smoke Thread Group (1 User) 1-1,text,true,,954,4712,1,1,http://localhost:4730/api/data/import,56,0,0
+1798485332218,63,API 07 - POST /api/predictions (U-Net),202,,Smoke Thread Group (1 User) 1-1,text,true,,998,1562,1,1,http://localhost:4730/api/predictions,63,0,0
+1798485333379,38,API 08 - GET /api/predictions/{dncnnId},200,,Smoke Thread Group (1 User) 1-1,text,true,,1076,1390,1,1,http://localhost:4730/api/predictions/6f19ac8a-274e-4e3e-b14f-c888b5c69994,38,0,0
+1798485334603,73,API 09 - GET /api/predictions/{unetId},200,,Smoke Thread Group (1 User) 1-1,text,true,,1074,1390,1,1,http://localhost:4730/api/predictions/4fb31d7a-b839-4e71-9d35-a4434c2ae01d,73,0,0
+1798485334686,389,API 10 - POST /api/comparisons,202,,Smoke Thread Group (1 User) 1-1,text,true,,1517,1643,1,1,http://localhost:4730/api/comparisons,389,0,0
+1798485336133,21,API 11 - GET /api/observations/{id},200,,Smoke Thread Group (1 User) 1-1,text,true,,1436,1391,1,1,http://localhost:4730/api/observations/91beb97e-a0e6-48ad-a6a0-cfff65e26701,21,0,0
+1798485337178,63,API 11 - GET /api/observations/{id},200,,Smoke Thread Group (1 User) 1-1,text,true,,1436,1391,1,1,http://localhost:4730/api/observations/91beb97e-a0e6-48ad-a6a0-cfff65e26701,63,0,0
+1798485338251,86,API 11 - GET /api/observations/{id},200,,Smoke Thread Group (1 User) 1-1,text,true,,1436,1391,1,1,http://localhost:4730/api/observations/91beb97e-a0e6-48ad-a6a0-cfff65e26701,86,0,0
+1798485339349,70,API 11 - GET /api/observations/{id},200,,Smoke Thread Group (1 User) 1-1,text,true,,2023,1391,1,1,http://localhost:4730/api/observations/91beb97e-a0e6-48ad-a6a0-cfff65e26701,70,0,0
+1798485339428,195,API 12 - GET /api/predictions?limit=20,200,,Smoke Thread Group (1 User) 1-1,text,true,,10429,1362,1,1,http://localhost:4730/api/predictions?limit=20,194,0,0
+1798485339625,466,API 13 - GET /api/observations?limit=20,200,,Smoke Thread Group (1 User) 1-1,text,true,,10026,1363,1,1,http://localhost:4730/api/observations?limit=20,465,0,0
