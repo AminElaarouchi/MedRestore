@@ -14,6 +14,7 @@ MedRestore is an educational web platform that restores noisy 2D medical images 
 - [Technical Stack](#technical-stack-)
 - [Project Structure](#project-structure-)
 - [Getting Started](#getting-started-)
+- [Screenshots](#screenshots-)
 - [Results](#results-)
 - [Contributors](#contributors-)
 - [Contact](#contact-)
@@ -155,6 +156,28 @@ mvn -f backend/pom.xml verify
 python -m pip install -r ai/serving/requirements.txt httpx==0.28.1
 python -m unittest ai.tests.test_serving
 ```
+
+## Screenshots 📸
+
+The results shown below come from fixture mode (deterministic filters), not from the trained networks.
+
+### Sign-in
+![Sign-in page](docs/screenshots/login.png)
+
+### Restoration workspace
+![Restoration workspace](docs/screenshots/workspace.png)
+
+### Comparison of results
+![Comparison with metrics and error maps](docs/screenshots/comparison.png)
+
+### History
+![History of comparisons](docs/screenshots/history.png)
+
+### Monitoring (Grafana)
+![Grafana dashboard](docs/screenshots/grafana.png)
+
+### CI/CD pipeline (Jenkins)
+![Jenkins pipeline](docs/screenshots/jenkins.png)
 
 ## Results 📊
 
