@@ -1,50 +1,206 @@
-# MedRestore Smart
+<p align="center"><img src="frontend/public/medrestore-mark.png" alt="MedRestore logo" width="120"></p>
 
-Projet pédagogique de restauration d'images 2D de **MedMNIST** par débruitage supervisé. Le frontend permet de comparer le filtre gaussien, l'autoencodeur, **DnCNN-lite** et **U-Net-lite**, avec évaluation par **PSNR, SSIM et MSE**.
+# MedRestore: Medical Image Denoising Platform 🩻
 
-## Démo locale
+MedRestore is an educational web platform that restores noisy 2D medical images and compares denoising methods on identical inputs. A user uploads an image, runs a Gaussian filter, an autoencoder, DnCNN-lite or U-Net-lite, and compares the outputs with PSNR, SSIM, MSE and absolute error maps.
 
-Lancer `docker compose up --build -d` puis ouvrir [localhost:4730](http://localhost:4730). La [procédure de démonstration](docs/LOCAL_DEMO.md) présente les identifiants, les modèles de test et le passage aux checkpoints évalués.
+> ⚠️ Educational project. It uses MedMNIST images with synthetic noise and is **not** clinically validated.
 
-## État initial vérifié le 3 décembre 2026
+## Table of Contents
 
-Ce dossier contenait seulement [`README_MEDRESTORE_SMART.md`](README_MEDRESTORE_SMART.md) au début de cette étape. Les spécifications et contrats antérieurs se trouvaient dans le dossier frère `../medvision/`; l'ancien travail exécuté sous `../medvision/research/medvision/` concerne la segmentation Kvasir-SEG et ne fournit aucun résultat MedRestore. L'arbre Git montre les anciens fichiers suivis comme supprimés à la racine du dépôt et le dossier `../medvision/` comme non suivi. Aucun code de service MedRestore, notebook de débruitage exécuté, checkpoint DnCNN/U-Net entraîné ou score expérimental PSNR/SSIM/MSE n'a été constaté. Aucun entraînement ni test applicatif n'a été exécuté pendant cette étape documentaire.
+- [Software Architecture](#software-architecture-️)
+- [Docker Configuration](#docker-configuration-)
+- [Features](#features-)
+- [Technical Stack](#technical-stack-)
+- [Project Structure](#project-structure-)
+- [Getting Started](#getting-started-)
+- [Results](#results-)
+- [Contributors](#contributors-)
+- [Contact](#contact-)
+- [Contributing](#contributing-)
+- [License](#license-)
+- [Acknowledgments](#acknowledgments-)
 
-Les documents de référence de **ce dossier** sont :
+## Software Architecture 🏗️
 
-- [`docs/ML_EXPERIMENT_PROTOCOL.md`](docs/ML_EXPERIMENT_PROTOCOL.md) : données, bruit, quatre comparateurs, entraînement, sélection, métriques et artefacts.
-- [`docs/API_CONTRACTS.md`](docs/API_CONTRACTS.md) : règles de requête, cycle de vie, erreurs, métriques absentes et compatibilité.
-- [`contracts/openapi/public.openapi.json`](contracts/openapi/public.openapi.json) et [`contracts/openapi/internal.openapi.json`](contracts/openapi/internal.openapi.json) : formes des opérations et schémas réseau.
-- [`contracts/examples/`](contracts/examples/) : exemples **synthétiques** de contrat, sans mesure de modèle.
-- [`docs/WORK_LOG.md`](docs/WORK_LOG.md) : vérifications exécutées, limites et prochaine étape.
-- [`docs/DATA_AUDIT.md`](docs/DATA_AUDIT.md) : archive réellement téléchargée, empreintes, doublons et partitions effectives.
+![MedRestore architecture](docs/assets/architecture.png)
 
-Le [cadrage détaillé initial](README_MEDRESTORE_SMART.md) reste utile pour les étapes du projet. Les documents dans `../medvision/` sont des antécédents et ne gouvernent pas le choix du frontend de ce dossier.
+The React frontend and the Keycloak login share one browser origin through Nginx. Spring Cloud Gateway validates the access token and routes requests to three Spring Boot services, found through Eureka. Each service owns a PostgreSQL database. Restoration and comparison run as asynchronous jobs through RabbitMQ, and a FastAPI service executes the models and computes the metrics.
 
-## Parcours prévu
+| Service | Role |
+|---|---|
+| `frontend` | React application served by Nginx |
+| `api-gateway` | Single entry point, JWT validation, routing |
+| `eureka-server` | Service registry |
+| `image-service` | Image upload, storage and retrieval |
+| `restoration-service` | Restoration jobs |
+| `comparison-service` | Comparison jobs and history |
+| `inference` | FastAPI model execution and metrics |
+| `postgres`, `rabbitmq`, `keycloak` | Data, messaging and identity |
 
-1. Importer une image bruitée et, éventuellement, une référence propre alignée.
-2. Choisir une version **exacte et disponible** de DnCNN ou U-Net, puis créer un traitement asynchrone.
-3. Récupérer les images restaurées et comparer jusqu'à quatre restaurations sur la même entrée.
-4. Calculer PSNR, SSIM, MSE et cartes d'erreur absolue seulement avec une référence compatible. Sans référence, afficher la comparaison visuelle et la latence, avec métriques explicitement indisponibles.
+## Docker Configuration 🐳
 
-Les [livrables des sprints 1 et 2](docs/sprints/README.md) détaillent l'architecture et la conception. Le [socle Spring Boot](backend/README.md) regroupe Eureka, la gateway et les modules `image-service`, `restoration-service` et `comparison-service`. La démo relie les traitements Spring au service FastAPI et au frontend React. Elle démarre avec des modèles de test déterministes en attendant les poids approuvés. Chaque service possède ses données et seul `image-service` lit ou écrit les images.
+The whole application is described in [`compose.yaml`](compose.yaml). Optional stacks are kept in separate files.
 
-L'archive officielle 64×64 est dans `data/` (ignoré par Git), avec un manifeste audité et les exclusions de doublons appliquées. Après les 10 tests du socle, le pilote, les essais de taux et les [neuf entraînements GPU de 100 époques](docs/CAMPAIGN_RESULTS.md), l'[évaluation finale gelée](docs/TEST_RESULTS.md) est terminée : **28 080 lignes test** aux bruits 15/25/50, PNG et hashes conservés, comparaisons appariées et latences mesurées. U-Net obtient les meilleures moyennes des trois métriques à chaque bruit. Les poids restent non approuvés pour le service en attente des bundles documentés et du notebook exécuté.
+| File | Purpose |
+|---|---|
+| `compose.yaml` | Application |
+| `compose.monitoring.yaml` | Prometheus and Grafana |
+| `compose.jenkins.yaml` | Jenkins CI ([guide](infrastructure/jenkins/README.md)) |
+| `compose.sonarqube.yaml` | SonarQube analysis ([guide](infrastructure/sonarqube/README.md)) |
 
-Le [manuscrit scientifique MedRestore](output/pdf/MedRestore_Smart_Article_Scientifique.pdf) synthétise les méthodes, résultats exécutés et limites dans un PDF de projet. Il est généré par `tools/build_scientific_report.py` à partir des artefacts gelés, sans nouvel entraînement ni nouvelle évaluation.
+### Run the application
 
-Pour reprendre le développement, lire le [guide des contributeurs](CONTRIBUTING.md) et les [preuves expérimentales publiables](docs/evidence/README.md). Les résumés figés permettent de reconstruire l'article sans les gros fichiers locaux. Les poids et archives PNG/CSV complets ne figurent pas dans Git; aucun modèle n'est encore approuvé pour le service.
+```bash
+docker compose up --build -d
+docker compose ps
+```
 
-**Historique Git :** le dépôt parent ignore `/MedRestore/`. Ce projet est préparé comme un dépôt Git autonome afin de publier ses sources et sa documentation sans inclure `data/`, `.venv/`, `runs/` ou les checkpoints.
+### Access points
 
-## Ordre de réalisation
+| Service | URL |
+|---|---|
+| Web application | http://localhost:4730 |
+| Swagger UI | http://localhost:4730/swagger-ui/index.html |
+| Eureka dashboard | http://localhost:8761 |
+| RabbitMQ management | http://localhost:15673 |
 
-1. Vérifier et figer la provenance, les partitions et le manifeste MedMNIST.
-2. Implémenter et tester les primitives de préparation, de bruit et de métriques sur cas contrôlés.
-3. Entraîner et comparer filtre gaussien, autoencodeur, DnCNN et U-Net avec les mêmes entrées et un budget déclaré.
-4. Verrouiller la sélection sur validation, puis évaluer une fois sur le test; conserver résultats, configurations, versions et empreintes réels.
-5. Implémenter FastAPI et les microservices contre les contrats vérifiés, puis choisir et construire le frontend sans Flutter.
-6. Intégrer et tester le parcours complet avec Docker Compose.
+Demo sign-in: user `demo`, password `medrestore-demo`.
 
-Ne pas réutiliser des scores Dice/IoU, poids ou figures de segmentation comme résultats de débruitage. MedMNIST et le bruit synthétique ne constituent pas une validation clinique.
+### Monitoring
+
+```bash
+docker compose -f compose.monitoring.yaml up -d --build
+```
+
+Grafana runs on http://localhost:3001 and Prometheus on http://localhost:9090. See the [monitoring guide](infrastructure/monitoring/README.md).
+
+### Logs and shutdown
+
+```bash
+docker compose logs -f
+docker compose down
+```
+
+> The passwords and tokens in the Compose files are for local demonstration only. Replace them before any other use.
+
+## Features 🌟
+
+- **Four restoration methods**: Gaussian filter, autoencoder, DnCNN-lite and U-Net-lite
+- **Objective comparison**: PSNR, SSIM, MSE and absolute error maps when a clean reference is provided
+- **Visual comparison** and compute times without a reference
+- **Asynchronous processing** with RabbitMQ
+- **History** of restorations and comparisons
+- **Secure sign-in** with Keycloak
+- **Traceability**: model versions and SHA-256 hashes
+
+## Technical Stack 🛠
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, keycloak-js, Nginx |
+| Backend | Java 21, Spring Boot 3.5, Spring Cloud Gateway, Eureka, Maven |
+| AI | Python, PyTorch, FastAPI, scikit-image |
+| Data and messaging | PostgreSQL 16, RabbitMQ 4.1 |
+| DevOps | Docker Compose, Jenkins, SonarQube, Prometheus, Grafana |
+
+## Project Structure 📂
+
+```text
+MedRestore/
+├── ai/               # Models, training, inference service and tests
+├── backend/          # Spring Boot multi-module project
+├── contracts/        # OpenAPI contracts and examples
+├── docs/             # Protocols, results and UML/BPMN diagrams
+├── frontend/         # React application
+├── infrastructure/   # Keycloak, PostgreSQL, Jenkins, monitoring, SonarQube
+├── test-images/      # Sample noisy and reference images
+├── tools/            # Utility scripts
+└── compose.yaml
+```
+
+## Getting Started 🚀
+
+### Prerequisites
+
+- [Git](https://git-scm.com/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (enough to run the application)
+- For development only: JDK 21, Maven 3.9, Node.js and Python 3.12
+
+### Installation
+
+```bash
+git clone https://github.com/AminElaarouchi/MedRestore.git
+cd MedRestore
+docker compose up --build -d
+```
+
+Open http://localhost:4730 and sign in with the demo account. The first start takes some time.
+
+### Try it
+
+1. Click **Use sample pair**, or choose a noisy PNG/JPEG image.
+2. Select the models and click **Run restoration**.
+3. Confirm the reference alignment and click **Compare results**.
+4. Use **History** to reopen previous runs.
+
+### Fixture mode and trained models
+
+By default the application runs in **fixture mode**: deterministic filters stand in for the models so that the full workflow can be tested. Those measurements do not describe the trained networks. Model weights are not stored in Git. To use your own checkpoints, follow the [local demo guide](docs/LOCAL_DEMO.md#checkpoints).
+
+### Tests
+
+```bash
+mvn -f backend/pom.xml verify
+python -m pip install -r ai/serving/requirements.txt httpx==0.28.1
+python -m unittest ai.tests.test_serving
+```
+
+## Results 📊
+
+Mean test results on 624 PneumoniaMNIST 64×64 source images, three seeds. Noise level 50 was not seen during training.
+
+| Method | PSNR (dB) σ=15 | σ=25 | σ=50 | SSIM σ=15 | σ=25 | σ=50 |
+|---|---:|---:|---:|---:|---:|---:|
+| Noisy input | 24.63 | 20.24 | 14.60 | 0.636 | 0.434 | 0.201 |
+| Gaussian | 31.02 | 28.75 | 24.40 | 0.887 | 0.815 | 0.630 |
+| Autoencoder | 31.82 | 30.13 | 26.66 | 0.908 | 0.873 | 0.776 |
+| DnCNN-lite | 32.69 | 30.14 | 24.97 | 0.920 | 0.870 | 0.668 |
+| **U-Net-lite** | **33.32** | **31.14** | **27.02** | **0.935** | **0.900** | **0.794** |
+
+![Test results by noise level](docs/evidence/figures/test-by-noise.png)
+
+![Restoration examples at noise level 50](docs/evidence/figures/fixed-sigma50.png)
+
+Details are in [the test report](docs/TEST_RESULTS.md) (French).
+
+## Contributors 👥
+
+- Amin El Aarouchi ([@AminElaarouchi](https://github.com/AminElaarouchi))
+- Youness Benbakka ([@younessbakka7](https://github.com/younessbakka7))
+- Yassir Moulzim El Alaoui ([@yassir003](https://github.com/yassir003))
+
+École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech, Morocco.
+
+## Contact 📧
+
+Questions and feedback: alarrouchi@gmail.com
+
+## Contributing 🤝
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push the branch
+5. Open a pull request
+
+See the [contributor guide](CONTRIBUTING.md).
+
+## License 📄
+
+This project is released under the [MIT License](LICENSE).
+
+## Acknowledgments 🙏
+
+- [MedMNIST](https://medmnist.com/) (PneumoniaMNIST, CC BY 4.0)
+- The DnCNN and U-Net authors, whose architectures inspired the lightweight models
