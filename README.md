@@ -30,6 +30,12 @@ L'archive officielle 64×64 est dans `data/` (ignoré par Git), avec un manifest
 
 Le [manuscrit scientifique MedRestore](output/pdf/MedRestore_Smart_Article_Scientifique.pdf) synthétise les méthodes, résultats exécutés et limites dans un PDF de projet. Il est généré par `tools/build_scientific_report.py` à partir des artefacts gelés, sans nouvel entraînement ni nouvelle évaluation.
 
+La [présentation MedRestore Smart](output/presentation/final/MedRestore_Smart_Presentation_2026-12-16.pptx) expose l'application cible, les architectures et les résultats réellement exécutés de la campagne 64 × 64. La campagne 256 × 256 y est explicitement indiquée comme en cours.
+
+## Nouvelle campagne 256 × 256 (déclarée, non exécutée)
+
+Le [protocole expérimental v2](docs/EXPERIMENT_V2_PROTOCOL.md) déclare une nouvelle campagne sur l'archive officielle PneumoniaMNIST+ 224 × 224, redimensionnée à 256 × 256 : entraînement/validation aux bruits 10/15/25/35/50, bruit 75 non vu, checkpoints après 150 puis 200 époques sur les mêmes runs GPU, et figures étiquetées par niveau. L'[audit des données v2](docs/DATA_AUDIT_V2.md), le chargement des paires 256 × 256 et la [vérification GPU d'une époque par réseau](docs/SMOKE_V2.md) ont été exécutés le 15 décembre 2026. Le 16 décembre, la sauvegarde Drive vérifiée contenait l'autoencodeur et DnCNN seed 17 à l'époque 150, et U-Net seed 17 à l'époque 3. L'entraînement Colab est interrompu ; aucun entraînement Kaggle n'a encore été exécuté. Le [paquet et le notebook Kaggle](docs/KAGGLE_V2.md) sont préparés pour une reprise par sessions GPU. Le jalon de validation complet, le gel de sélection et le test sigma 75 restent à exécuter. Les résultats 64 × 64 ci-dessus restent les seuls scores finaux de modèles observés.
+
 Pour reprendre le développement, lire le [guide des contributeurs](CONTRIBUTING.md) et les [preuves expérimentales publiables](docs/evidence/README.md). Les résumés figés permettent de reconstruire l'article sans les gros fichiers locaux. Les poids et archives PNG/CSV complets ne figurent pas dans Git; aucun modèle n'est encore approuvé pour le service.
 
 **Historique Git :** le dépôt parent ignore `/MedRestore/`. Ce projet est préparé comme un dépôt Git autonome afin de publier ses sources et sa documentation sans inclure `data/`, `.venv/`, `runs/` ou les checkpoints.

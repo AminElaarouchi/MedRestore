@@ -66,7 +66,7 @@ def validate(model, name, loader, device):
     return result
 
 
-def train_model(name, train, val_loader, config, output):
+def train_model(name, train, val_loader, config, output, *, stop_after=None):
     random.seed(config["seed"])
     np.random.seed(config["seed"])
     torch.manual_seed(config["seed"])
@@ -102,7 +102,10 @@ def train_model(name, train, val_loader, config, output):
         print(f"RESUME {name}: epoch {start_epoch}", flush=True)
     if config.get("earlyStopping", False) and stale >= 15:
         start_epoch = config["epochs"]
-    for epoch in range(start_epoch, config["epochs"]):
+    if stop_after is not None and not 1 <= stop_after <= config["epochs"]:
+        raise ValueError("stop_after must be within the declared epoch budget")
+    target_epoch = config["epochs"] if stop_after is None else stop_after
+    for epoch in range(start_epoch, target_epoch):
         begin = time.perf_counter()
         train.epoch = epoch
         model.train()
@@ -189,7 +192,7 @@ def evaluate(models, val, config, output):
         writer.writerows(rows)
     summaries = []
     for name in ("noisy", "gaussian", *FACTORIES):
-        for sigma in (15, 25, "all"):
+        for sigma in (*val.sigmas, "all"):
             group = [row for row in rows if row["model"] == name and (sigma == "all" or row["noiseSigma"] == sigma)]
             summary = {"model": name, "noiseSigma": sigma, "n": len(group)}
             for metric in ("mse", "psnrDb", "ssim"):

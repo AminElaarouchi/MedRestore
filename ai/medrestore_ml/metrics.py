@@ -10,8 +10,8 @@ import numpy as np
 def metric_set(reference_uint8: np.ndarray, prediction_uint8: np.ndarray, *, include_ssim: bool = True) -> dict:
     reference = np.asarray(reference_uint8)
     prediction = np.asarray(prediction_uint8)
-    if reference.shape != (64, 64) or prediction.shape != (64, 64):
-        raise ValueError("Expected aligned 64x64 images")
+    if reference.shape not in {(64, 64), (256, 256)} or prediction.shape != reference.shape:
+        raise ValueError("Expected aligned 64x64 or 256x256 images")
     if reference.dtype != np.uint8 or prediction.dtype != np.uint8:
         raise ValueError("Metrics require exported uint8 pixels")
     reference_float = reference.astype(np.float64) / 255.0
@@ -42,8 +42,8 @@ def metric_set(reference_uint8: np.ndarray, prediction_uint8: np.ndarray, *, inc
 def error_map(reference_uint8: np.ndarray, prediction_uint8: np.ndarray) -> np.ndarray:
     reference = np.asarray(reference_uint8)
     prediction = np.asarray(prediction_uint8)
-    if reference.shape != (64, 64) or prediction.shape != (64, 64):
-        raise ValueError("Expected aligned 64x64 images")
+    if reference.shape not in {(64, 64), (256, 256)} or prediction.shape != reference.shape:
+        raise ValueError("Expected aligned 64x64 or 256x256 images")
     if reference.dtype != np.uint8 or prediction.dtype != np.uint8:
         raise ValueError("Error map requires exported uint8 pixels")
     return np.abs(reference.astype(np.int16) - prediction.astype(np.int16)).astype(np.uint8)

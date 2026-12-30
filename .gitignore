@@ -10,6 +10,9 @@ secrets/
 /data/
 /checkpoints/
 /runs/
+/output/colab-v2/
+/output/kaggle-v2/
+/output/presentation/.build/
 ai/data/
 ai/checkpoints/
 ai/runs/

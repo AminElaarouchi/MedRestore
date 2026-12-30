@@ -25,6 +25,27 @@ class TinyData:
 
 
 class ResumeTests(unittest.TestCase):
+    def test_milestone_resume_reaches_same_state_as_uninterrupted_run(self):
+        torch.set_num_threads(1)
+        config = {"seed": 17, "batchSize": 2, "device": "cpu", "epochs": 3}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            uninterrupted, staged = root / "full", root / "staged"
+            uninterrupted.mkdir()
+            staged.mkdir()
+            with patch("ai.training.pilot.FACTORIES", {"dncnn": lambda: torch.nn.Conv2d(1, 1, 1)}):
+                train_model("dncnn", TinyData(), DataLoader(TinyData(), batch_size=2), config, uninterrupted)
+                _, at_two = train_model("dncnn", TinyData(), DataLoader(TinyData(), batch_size=2), config, staged, stop_after=2)
+                self.assertEqual(at_two["completedEpochs"], 2)
+                _, at_three = train_model("dncnn", TinyData(), DataLoader(TinyData(), batch_size=2), config, staged, stop_after=3)
+                self.assertEqual(at_three["completedEpochs"], 3)
+            left = torch.load(uninterrupted / "dncnn/last.pt", weights_only=False)
+            right = torch.load(staged / "dncnn/last.pt", weights_only=False)
+            for key in left["model"]:
+                torch.testing.assert_close(left["model"][key], right["model"][key], rtol=0, atol=0)
+            self.assertEqual([row["validationMse"] for row in left["history"]],
+                             [row["validationMse"] for row in right["history"]])
+
     def test_cumulative_minimum_improvement_and_persisted_early_stop(self):
         torch.set_num_threads(1)
         config = {"seed": 17, "batchSize": 2, "device": "cpu", "epochs": 100,

@@ -1,4 +1,4 @@
-"""gray64-v1 deterministic synthetic noise and uint8 quantization."""
+"""Deterministic synthetic noise and uint8 quantization for 64/256 pixels."""
 
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ def quantize_half_up(image: np.ndarray) -> np.ndarray:
 
 def noisy_pair(clean_uint8: np.ndarray, sigma: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
     clean = np.asarray(clean_uint8)
-    if clean.dtype != np.uint8 or clean.shape != (64, 64):
-        raise ValueError("Expected a grayscale uint8 image of shape (64, 64)")
+    if clean.dtype != np.uint8 or clean.shape not in {(64, 64), (256, 256)}:
+        raise ValueError("Expected a grayscale uint8 image of shape 64x64 or 256x256")
     if sigma < 0:
         raise ValueError("sigma must be nonnegative")
     reference = clean.astype(np.float32) / np.float32(255.0)

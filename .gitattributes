@@ -1,4 +1,8 @@
 # Preserve the exact bytes of published experiment evidence across platforms.
 docs/evidence/** -text whitespace=cr-at-eol
+
+# Campaign freezes record SHA-256 of these sources; keep LF on every checkout.
+ai/**/*.py text eol=lf
+tools/*.py text eol=lf
 *.png binary
 *.pdf binary

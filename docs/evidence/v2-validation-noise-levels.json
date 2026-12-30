@@ -1,0 +1,19 @@
+{
+  "status": "Executed validation noise preview; no model restoration or test data",
+  "sourceIndex": 0,
+  "runSeed": 17,
+  "split": "val",
+  "sigmas": [
+    10,
+    15,
+    25,
+    35,
+    50
+  ],
+  "resolution": [
+    256,
+    256
+  ],
+  "archiveSha256": "2a6faaca43872b4bcf4154a79625631ab29683b41e265ab7936d0513351fe591",
+  "imageSha256": "d463de08bc4c459c3642e4eb913c07c964843c83d38eec5d151af3fb8ac6e09b"
+}
